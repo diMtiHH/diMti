@@ -37,8 +37,20 @@
 ## Проверки и передача
 
 Новые сценарии восстановления и основной путь: 17/17 целевых Flutter-тестов.
-Итог полного локального прогона, CI на одном коммите и проверенной IPA будет
-записан сюда после завершения. До этого файл не подтверждает готовность IPA.
+Полный локальный прогон и Windows CI: **454/454**, анализатор чистый.
+Нативные группы: **86/86**. XCTest: **8/8**, без ошибок, пропусков и повторов.
+Python **23/23**, API **10/10** на Windows и macOS; публичная конфигурация **9/9**.
+[Полный CI](https://github.com/diMtiHH/diMti/actions/runs/46173580099) и [сборка iPhone](https://github.com/diMtiHH/diMti/actions/runs/46173579970) прошли с первой попытки
+на исходном коммите `4f06abaa3fd23c46c7be5bbd65f1bb4965942eab`.
+
+IPA `Ask-the-Universe-1.0.0-build16.ipa` сохранена в Downloads /
+Ask-the-Universe-Personal-1.0.0. Размер **304,727,801 байт**,
+SHA-256 `b57dfb4c5b76862175263db22c4c2c73cd889e7030a828b6f58f1603cf066df4`. Архив, исходники, версия и встроенные ресурсы проверены.
+Установка поверх текущего приложения через Sideloadly с тем же Apple ID;
+идентификатор приложения и схема хранения сохранены. Установка на телефон
+этой версии ещё не подтверждена.
+
+[Машиночитаемый итог](device-reports/2026-11-28-personal-100-public-summary.json).
 
 Нативный переход использует только
 [UIApplication.openSettingsURLString](https://developer.apple.com/documentation/uikit/uiapplication/opensettingsurlstring);
