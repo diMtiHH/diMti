@@ -4,6 +4,20 @@ import 'session_core.dart';
 
 const diagnosticFixture = 'stage3-fixed-fixture-v1';
 
+enum NotificationPermission { unknown, notDetermined, denied, allowed }
+
+/// Opens only this application's system settings, following an explicit tap.
+Future<bool> openIosAppSettings() async {
+  try {
+    return await IosSessionBackend.channel
+            .invokeMethod<bool>('openSettings', {'scope': 'real'})
+            .timeout(const Duration(seconds: 4)) ??
+        false;
+  } catch (_) {
+    return false;
+  }
+}
+
 /// This validator has no editable question path. It is used only by the clearly
 /// labelled diagnostic screen, with separate storage and notification identity.
 Future<Admission> validateDiagnosticFixture(
@@ -17,10 +31,12 @@ class SessionPreferences {
   final String language;
   final bool notifications;
   final bool englishNotifications;
+  final NotificationPermission notificationPermission;
   const SessionPreferences(
     this.language,
     this.notifications, {
     this.englishNotifications = false,
+    this.notificationPermission = NotificationPermission.unknown,
   });
 }
 
@@ -79,6 +95,12 @@ class IosSessionBackend implements SessionBackend {
       values['language'] as String,
       values['notifications'] as bool,
       englishNotifications: values['englishNotifications'] == true,
+      notificationPermission: switch (values['notificationPermission']) {
+        'allowed' => NotificationPermission.allowed,
+        'denied' => NotificationPermission.denied,
+        'notDetermined' => NotificationPermission.notDetermined,
+        _ => NotificationPermission.unknown,
+      },
     );
   }
 

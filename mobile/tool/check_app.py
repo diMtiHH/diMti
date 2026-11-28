@@ -29,9 +29,9 @@ for name, expected in {
     print(f'{name}: verified in Runner.app')
 print('App bytes:', sum(p.stat().st_size for p in app.rglob('*') if p.is_file()))
 info = plistlib.loads((app / 'Info.plist').read_bytes())
-assert info.get('CFBundleShortVersionString') == '0.8.1', 'Wrong app version'
-assert str(info.get('CFBundleVersion')) == '15', 'Wrong app build number'
-assert personal['app_version'] == '0.8.1+15'
+assert info.get('CFBundleShortVersionString') == '1.0.0', 'Wrong app version'
+assert str(info.get('CFBundleVersion')) == '16', 'Wrong app build number'
+assert personal['app_version'] == '1.0.0+16'
 assert personal['public_release_enabled'] is False
 assert info.get('UniverseEnglishNoticeApproved') is True
 assert info.get('UniversePersonalTestBuild') is True

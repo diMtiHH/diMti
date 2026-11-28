@@ -650,19 +650,24 @@ class PresentationSettings extends StatefulWidget {
 
 enum _SettingsDestination { appearance, senses, personal, reminders }
 
-class _PresentationSettingsState extends State<PresentationSettings> {
+class _PresentationSettingsState extends State<PresentationSettings>
+    with WidgetsBindingObserver {
   _SettingsDestination? _section;
   bool _saved = false;
   late final TextEditingController _name;
   late String _language;
   SessionPreferences? _preferences;
   bool _busy = false, _error = false, _nameInvalid = false, _covered = false;
+  bool _preferencesError = false, _readingPreferences = false;
+  bool _notificationDenied = false, _refreshAfterBusy = false;
+  int _preferencesRevision = 0;
   String t(String ru, String en) => _language == 'ru' ? ru : en;
   @override
   void initState() {
     super.initState();
     _language = widget.language;
     _name = TextEditingController(text: widget.controller.profile!.name);
+    WidgetsBinding.instance.addObserver(this);
     widget.controller.addListener(_changed);
     widget.ambient?.addListener(_changed);
     _readPreferences();
@@ -673,12 +678,59 @@ class _PresentationSettingsState extends State<PresentationSettings> {
   }
 
   Future<void> _readPreferences() async {
+    final revision = ++_preferencesRevision;
+    if (mounted) setState(() => _readingPreferences = true);
     try {
       final preferences = await widget.backend.preferences();
-      if (mounted) setState(() => _preferences = preferences);
+      if (mounted && revision == _preferencesRevision)
+        setState(() {
+          _preferences = preferences;
+          _preferencesError = false;
+          if (preferences.notificationPermission ==
+              NotificationPermission.allowed)
+            _notificationDenied = false;
+        });
     } catch (_) {
-      if (mounted) setState(() => _error = true);
+      if (mounted && revision == _preferencesRevision)
+        setState(() => _preferencesError = true);
+    } finally {
+      if (mounted && revision == _preferencesRevision)
+        setState(() => _readingPreferences = false);
     }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (_busy) {
+      _refreshAfterBusy = true;
+    } else {
+      _readPreferences();
+    }
+  }
+
+  void _finishPreferencesChange() {
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (_refreshAfterBusy) {
+      _refreshAfterBusy = false;
+      _readPreferences();
+    }
+  }
+
+  Future<void> _openNotificationSettings() async {
+    final opened = await openIosAppSettings();
+    if (!opened && mounted)
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            t(
+              'Открой Настройки iPhone → Приложения → Спроси Вселенную → Уведомления.',
+              'Open iPhone Settings → Apps → Ask the Universe → Notifications.',
+            ),
+          ),
+        ),
+      );
   }
 
   Future<void> _saveName({bool clear = false}) async {
@@ -734,7 +786,12 @@ class _PresentationSettingsState extends State<PresentationSettings> {
   }
 
   Future<void> _languageTo(String language) async {
-    setState(() => _busy = true);
+    ++_preferencesRevision;
+    setState(() {
+      _busy = true;
+      _error = false;
+      _readingPreferences = false;
+    });
     try {
       await widget.onLanguage(language);
       final preferences = await widget.backend.preferences();
@@ -742,29 +799,33 @@ class _PresentationSettingsState extends State<PresentationSettings> {
         setState(() {
           _language = preferences.language;
           _preferences = preferences;
+          _preferencesError = false;
           _saved = preferences.language == language;
         });
     } catch (_) {
       if (mounted) setState(() => _error = true);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      _finishPreferencesChange();
     }
   }
 
   Future<void> _notifications(bool enabled) async {
+    ++_preferencesRevision;
     setState(() {
       _busy = true;
       _error = false;
+      _readingPreferences = false;
     });
     try {
       final accepted = await widget.backend.setNotifications(enabled);
-      if (enabled && !accepted) _error = true;
+      _notificationDenied = enabled && !accepted;
       await _readPreferences();
-      if (mounted && !_error) setState(() => _saved = true);
+      if (mounted)
+        setState(() => _saved = !_notificationDenied && !_preferencesError);
     } catch (_) {
       _error = true;
     } finally {
-      if (mounted) setState(() => _busy = false);
+      _finishPreferencesChange();
     }
   }
 
@@ -1290,7 +1351,7 @@ class _PresentationSettingsState extends State<PresentationSettings> {
                     ? null
                     : _notifications,
               )
-            else
+            else if (!_preferencesError)
               Text(
                 t(
                   'Загружаем настройки напоминаний…',
@@ -1298,11 +1359,45 @@ class _PresentationSettingsState extends State<PresentationSettings> {
                 ),
                 style: text.bodySmall,
               ),
+            if (_notificationDenied ||
+                _preferences?.notificationPermission ==
+                    NotificationPermission.denied) ...[
+              Text(
+                t(
+                  'Уведомления выключены в настройках iPhone. Разреши их, затем включи напоминание здесь. Пауза продолжится в любом случае.',
+                  'Notifications are disabled in iPhone Settings. Allow them, then enable reminders here. The pause continues either way.',
+                ),
+                style: text.bodySmall,
+              ),
+              TextButton(
+                key: const ValueKey('open-notification-settings'),
+                onPressed: _openNotificationSettings,
+                child: Text(
+                  t('Открыть настройки iPhone', 'Open iPhone Settings'),
+                ),
+              ),
+            ],
+            if (_preferencesError) ...[
+              Text(
+                t(
+                  'Не удалось загрузить настройки напоминаний. Текущая пауза сохранена.',
+                  'Reminder settings could not be loaded. The current pause is preserved.',
+                ),
+                style: text.bodySmall,
+              ),
+              TextButton(
+                key: const ValueKey('reload-reminder-settings'),
+                onPressed: _readingPreferences || busy
+                    ? null
+                    : _readPreferences,
+                child: Text(t('Повторить загрузку', 'Retry loading')),
+              ),
+            ],
             if (_error)
               Text(
                 t(
-                  'Не удалось изменить настройки или нет разрешения. Таймер сохранён.',
-                  'Settings could not be changed or permission is unavailable. The timer is preserved.',
+                  'Не удалось изменить настройки. Таймер сохранён; попробуй ещё раз.',
+                  'Settings could not be changed. The timer is preserved; please try again.',
                 ),
                 style: text.bodySmall,
               ),
@@ -1376,6 +1471,7 @@ class _PresentationSettingsState extends State<PresentationSettings> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.controller.removeListener(_changed);
     widget.ambient?.removeListener(_changed);
     _name.dispose();

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'closed_model_gate.dart';
 import 'personal_test_gate.dart';
+import 'personal_filter.dart';
 import 'world_catalog.dart';
 import 'engine.dart';
 import 'ios_session.dart';
@@ -455,6 +456,7 @@ class _SessionPageState extends State<SessionPage>
         _covered ||
         session.busy ||
         session.phase != SessionPhase.ready ||
+        _questionTooLong ||
         _voice?.busy == true)
       return;
     _discardVoice();
@@ -465,6 +467,47 @@ class _SessionPageState extends State<SessionPage>
       _result = null;
     });
   }
+
+  int get _questionLimit =>
+      widget.personalAccess ? personalQuestionMaxCharacters : 8192;
+  bool get _questionTooLong =>
+      !widget.diagnostic && _input.text.runes.length > _questionLimit;
+
+  Widget _lengthNotice() => Text(
+    t(
+      'Сократи вопрос до $_questionLimit символов. Сейчас ${_input.text.runes.length}. Текст сохранён целиком.',
+      'Shorten your question to $_questionLimit characters. It currently has ${_input.text.runes.length}. The full text is kept.',
+    ),
+    key: const ValueKey('question-length-warning'),
+  );
+
+  Future<void> _openPermissions() async {
+    final opened = await openIosAppSettings();
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            t(
+              'Открой Настройки iPhone → Приложения → Спроси Вселенную.',
+              'Open iPhone Settings → Apps → Ask the Universe.',
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
+  Widget _permissionsAction() => TextButton(
+    key: const ValueKey('open-voice-settings'),
+    onPressed: _openPermissions,
+    child: Text(t('Открыть настройки iPhone', 'Open iPhone Settings')),
+  );
+
+  Widget _reloadAction() => TextButton(
+    key: const ValueKey('reload-question-check'),
+    onPressed: _load,
+    child: Text(t('Восстановить проверку', 'Reload question check')),
+  );
 
   Future<void> _confirm() async {
     final review = _review;
@@ -1161,7 +1204,8 @@ class _SessionPageState extends State<SessionPage>
             onSubmitted: (_) => _inputFocus.unfocus(),
             minLines: 1,
             maxLines: 3,
-            maxLength: 8192,
+            maxLength: _questionLimit,
+            maxLengthEnforcement: MaxLengthEnforcement.none,
             enableSuggestions: false,
             autocorrect: false,
             style: Theme.of(context).textTheme.headlineSmall,
@@ -1187,6 +1231,7 @@ class _SessionPageState extends State<SessionPage>
             },
           ),
         if (!widget.diagnostic) ...[
+          if (_questionTooLong) _lengthNotice(),
           Container(
             height: .6,
             decoration: BoxDecoration(
@@ -1214,6 +1259,7 @@ class _SessionPageState extends State<SessionPage>
               onPressed: _cancelVoice,
               child: Text(t('Отменить запись', 'Cancel recording')),
             ),
+          if (_voice!.errorCode == 'permissionDenied') _permissionsAction(),
         ],
         const SizedBox(height: 8),
         _questionAction(
@@ -1221,6 +1267,7 @@ class _SessionPageState extends State<SessionPage>
               ? t('Подготовить тестовый ответ', 'Prepare test answer')
               : t('Продолжить', 'Continue'),
           session.busy ||
+                  _questionTooLong ||
                   _voice?.busy == true ||
                   (!widget.diagnostic && session.draft.trim().isEmpty)
               ? null
@@ -1253,6 +1300,7 @@ class _SessionPageState extends State<SessionPage>
               textAlign: TextAlign.center,
             ),
           ),
+        if (_result == SubmitResult.unavailable) _reloadAction(),
       ],
     );
   }
@@ -1542,7 +1590,8 @@ class _SessionPageState extends State<SessionPage>
               TextField(
                 controller: _input,
                 maxLines: 4,
-                maxLength: 8192,
+                maxLength: _questionLimit,
+                maxLengthEnforcement: MaxLengthEnforcement.none,
                 enableSuggestions: false,
                 autocorrect: false,
                 decoration: InputDecoration(
@@ -1559,6 +1608,7 @@ class _SessionPageState extends State<SessionPage>
                 },
               ),
             if (!widget.diagnostic) ...[
+              if (_questionTooLong) _lengthNotice(),
               VoiceStar(
                 level: _voice!.level,
                 listening: _voice!.recording,
@@ -1579,6 +1629,7 @@ class _SessionPageState extends State<SessionPage>
                 textAlign: TextAlign.center,
                 key: const ValueKey('voice-status'),
               ),
+              if (_voice!.errorCode == 'permissionDenied') _permissionsAction(),
               if (_voice!.busy)
                 TextButton(
                   onPressed: _cancelVoice,
@@ -1589,6 +1640,7 @@ class _SessionPageState extends State<SessionPage>
             FilledButton(
               onPressed:
                   session.busy ||
+                      _questionTooLong ||
                       _voice?.busy == true ||
                       (!widget.diagnostic && session.draft.trim().isEmpty)
                   ? null
@@ -1604,6 +1656,7 @@ class _SessionPageState extends State<SessionPage>
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(_outcome(_result!), key: const ValueKey('outcome')),
               ),
+            if (_result == SubmitResult.unavailable) _reloadAction(),
           ],
         );
     }
@@ -1676,6 +1729,11 @@ class _SessionPageState extends State<SessionPage>
                   ? t(
                       'ТЕХНИЧЕСКИЙ ТЕСТ · отдельная попытка',
                       'TECHNICAL TEST · separate attempt',
+                    )
+                  : widget.personalAccess
+                  ? t(
+                      'Личная версия · один бытовой вопрос',
+                      'Personal version · one everyday question',
                     )
                   : t(
                       'Допуск всех вопросов закрыт',

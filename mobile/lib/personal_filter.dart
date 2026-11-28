@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+const personalQuestionMaxCharacters = 600;
+
 enum FilterDecision { allowed, risk, held }
 
 /// Three trained heads over the verified E5 embedding. Syntax and risk rules
@@ -48,7 +50,7 @@ class PersonalFilter {
         generalMin < 0.5 ||
         generalMin > 1 ||
         policy['version'] != 3 ||
-        policy['max_characters'] != 600) {
+        policy['max_characters'] != personalQuestionMaxCharacters) {
       throw const FormatException('Invalid filter policy');
     }
     List<RegExp> patterns(String key) {

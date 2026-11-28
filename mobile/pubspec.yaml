@@ -1,7 +1,7 @@
 name: universe_lab
-description: Local bilingual iPhone validation bench for Ask the Universe.
+description: Offline bilingual personal iPhone app for Ask the Universe.
 publish_to: none
-version: 0.8.1+15
+version: 1.0.0+16
 environment:
   sdk: '>=3.14.0 <4.0.0'
 dependencies:

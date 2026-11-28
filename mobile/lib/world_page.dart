@@ -127,6 +127,7 @@ class _WorldPageState extends State<WorldPage> {
   Widget _content(BuildContext context) {
     final model = widget.controller;
     final snapshot = model.cache['$_period/$_filter'];
+    final showStatistics = model.transport.configured || model.cache.isNotEmpty;
     final text = Theme.of(context).textTheme;
     return ListView(
       key: const ValueKey('world-page'),
@@ -156,96 +157,100 @@ class _WorldPageState extends State<WorldPage> {
             ),
           ),
         ),
-        Wrap(
-          spacing: 4,
-          children: [
-            for (final entry in [
-              ('day', t('Сутки', 'Day')),
-              ('week', t('Неделя', 'Week')),
-              ('month', t('Месяц', 'Month')),
-            ])
-              _choice(entry.$2, _period == entry.$1, () {
-                setState(() => _period = entry.$1);
+        if (showStatistics) ...[
+          Wrap(
+            spacing: 4,
+            children: [
+              for (final entry in [
+                ('day', t('Сутки', 'Day')),
+                ('week', t('Неделя', 'Week')),
+                ('month', t('Месяц', 'Month')),
+              ])
+                _choice(entry.$2, _period == entry.$1, () {
+                  setState(() => _period = entry.$1);
+                  unawaited(_refresh());
+                }),
+            ],
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              _choice(t('На моём языке', 'My language'), _ownLanguage, () {
+                setState(() => _ownLanguage = true);
                 unawaited(_refresh());
               }),
-          ],
-        ),
-        Wrap(
-          spacing: 8,
-          children: [
-            _choice(t('На моём языке', 'My language'), _ownLanguage, () {
-              setState(() => _ownLanguage = true);
-              unawaited(_refresh());
-            }),
-            _choice(t('Весь мир', 'Worldwide'), !_ownLanguage, () {
-              setState(() => _ownLanguage = false);
-              unawaited(_refresh());
-            }),
-          ],
-        ),
-        const SizedBox(height: 18),
-        if (snapshot != null) ...[
-          if (snapshot.testing)
-            Text(
-              t(
-                'Тестовые данные сервера — не статистика людей',
-                'Server test data — not community statistics',
-              ),
-              style: text.bodyMedium,
-            ),
-          Text(
-            '${t('По данным за полные дни до', 'Complete days through')} ${snapshot.through}',
-            style: text.bodySmall,
+              _choice(t('Весь мир', 'Worldwide'), !_ownLanguage, () {
+                setState(() => _ownLanguage = false);
+                unawaited(_refresh());
+              }),
+            ],
           ),
-          if (model.offline)
-            Text(
-              t(
-                'Сеть недоступна. Показана сохранённая статистика.',
-                'Offline. Showing saved statistics.',
+          const SizedBox(height: 18),
+          if (snapshot != null) ...[
+            if (snapshot.testing)
+              Text(
+                t(
+                  'Тестовые данные сервера — не статистика людей',
+                  'Server test data — not community statistics',
+                ),
+                style: text.bodyMedium,
               ),
+            Text(
+              '${t('По данным за полные дни до', 'Complete days through')} ${snapshot.through}',
               style: text.bodySmall,
             ),
-          const SizedBox(height: 18),
-          for (final item in snapshot.items) _topic(item.$1, count: item.$2),
-          if (snapshot.items.isEmpty)
-            Text(
-              t(
-                'Пока недостаточно данных для публикации.',
-                'There is not enough data to publish yet.',
+            if (model.offline)
+              Text(
+                t(
+                  'Сеть недоступна. Показана сохранённая статистика.',
+                  'Offline. Showing saved statistics.',
+                ),
+                style: text.bodySmall,
               ),
+            const SizedBox(height: 18),
+            for (final item in snapshot.items) _topic(item.$1, count: item.$2),
+            if (snapshot.items.isEmpty)
+              Text(
+                t(
+                  'Пока недостаточно данных для публикации.',
+                  'There is not enough data to publish yet.',
+                ),
+                style: text.bodyMedium,
+              ),
+          ] else
+            Text(
+              model.transport.configured
+                  ? t(
+                      'Статистика пока недоступна. Каталог работает без сети.',
+                      'Statistics are unavailable. The catalog works offline.',
+                    )
+                  : t(
+                      'Сервис статистики ещё не подключён. Здесь нет вымышленных счётчиков.',
+                      'The statistics service is not connected yet. No invented counts are shown.',
+                    ),
               style: text.bodyMedium,
             ),
-        ] else
-          Text(
-            model.transport.configured
-                ? t(
-                    'Статистика пока недоступна. Каталог работает без сети.',
-                    'Statistics are unavailable. The catalog works offline.',
-                  )
-                : t(
-                    'Сервис статистики ещё не подключён. Здесь нет вымышленных счётчиков.',
-                    'The statistics service is not connected yet. No invented counts are shown.',
-                  ),
-            style: text.bodyMedium,
-          ),
-        if (model.transport.configured)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: _busy ? null : _refresh,
-              child: Text(
-                _busy ? t('Обновляем…', 'Updating…') : t('Обновить', 'Refresh'),
+          if (model.transport.configured)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: _busy ? null : _refresh,
+                child: Text(
+                  _busy
+                      ? t('Обновляем…', 'Updating…')
+                      : t('Обновить', 'Refresh'),
+                ),
               ),
             ),
+          const SizedBox(height: 12),
+          Text(
+            t(
+              'Считаются вопросы, не люди. Публикация от 10 вопросов за завершённые дни; числа округлены вниз до 5.',
+              'Counts refer to questions, not people. Publication starts at 10 questions across completed days; counts round down to 5.',
+            ),
+            style: text.bodySmall,
           ),
-        const SizedBox(height: 12),
-        Text(
-          t(
-            'Считаются вопросы, не люди. Публикация от 10 вопросов за завершённые дни; числа округлены вниз до 5.',
-            'Counts refer to questions, not people. Publication starts at 10 questions across completed days; counts round down to 5.',
-          ),
-          style: text.bodySmall,
-        ),
+        ],
         const SizedBox(height: 30),
         Semantics(
           header: true,
@@ -257,8 +262,8 @@ class _WorldPageState extends State<WorldPage> {
         const SizedBox(height: 10),
         Text(
           t(
-            'Это подготовленные примеры, а не рейтинг. Касание откроет редактор; ответ появится только после подтверждения и проверки.',
-            'These are prepared examples, not a ranking. Tap to open the editor; an answer requires confirmation and a safety check.',
+            'Выбери близкий пример или напиши свой вопрос. Касание откроет редактор; ответ появится после подтверждения и проверки. Все примеры доступны без сети.',
+            'Choose a starting point or write your own question. Tap to open the editor; an answer follows confirmation and a safety check. Every example is available offline.',
           ),
           style: text.bodySmall,
         ),

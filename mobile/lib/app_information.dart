@@ -119,8 +119,8 @@ class _AppInformationPageState extends State<AppInformationPage> {
       ],
       InformationSection.terms => [
         t(
-          'Личная тестовая версия. Приложение предлагает независимый случайный ответ ДА или НЕТ, а не прогноз, знание фактов или совет специалиста. Решение и его последствия остаются за тобой.',
-          'Personal test version. The app offers an independent random YES or NO, not a prediction, factual knowledge or professional advice. The decision and its consequences remain yours.',
+          'Личная версия. Приложение предлагает независимый случайный ответ ДА или НЕТ, а не прогноз, знание фактов или совет специалиста. Решение и его последствия остаются за тобой.',
+          'Personal version. The app offers an independent random YES or NO, not a prediction, factual knowledge or professional advice. The decision and its consequences remain yours.',
         ),
         t(
           'Можно задавать собственные вопросы об одном бытовом действии с небольшими последствиями. Вопрос целиком проверяет локальная модель. При сомнении ответ не выбирается. Опасные, медицинские, юридические и финансовые решения не допускаются.',
@@ -129,10 +129,6 @@ class _AppInformationPageState extends State<AppInformationPage> {
         t(
           'После показа ответа начинается пауза 30 минут. В личной тестовой сборке есть временный сброс паузы. Он не выбирает новый ответ и не отключает проверку вопроса. Для публичной сборки этот инструмент отключается.',
           'A 30-minute pause starts after the answer is shown. Personal test builds include a temporary pause reset. It does not choose a new answer or disable question checks. The tool is disabled for public builds.',
-        ),
-        t(
-          'Это условия личного тестирования. Публичный выпуск, окончательные юридические документы и звуковой образ ещё не приняты основателем.',
-          'These terms cover personal testing. Public release, final legal documents and the sonic identity have not yet been accepted by the founder.',
         ),
       ],
       InformationSection.help => [
@@ -162,10 +158,10 @@ class _AppInformationPageState extends State<AppInformationPage> {
         ),
       ],
       InformationSection.about => [
-        'Спроси Вселенную · Ask the Universe\n0.8.1 (15)',
+        'Спроси Вселенную · Ask the Universe\n1.0.0 (16)',
         t(
-          'Этапы 7–8. Личная сборка для проверки. Все основные действия работают без сети. Для статистики необходим отдельно подключённый сервер.',
-          'Stages 7–8. Personal test build. Core features work offline. Statistics require a separately connected server.',
+          'Личная версия. Проверка вопроса, ответ, пауза и каталог работают без сети. Текст вопроса остаётся на устройстве и не записывается в историю.',
+          'Personal version. Question checks, answers, pauses and the catalog work offline. Your question stays on the device and is not saved in a history.',
         ),
         t(
           'Четыре оригинальные звуковые среды и три звуковых события созданы процедурно для проекта. Звуки появления ДА и НЕТ одинаковы. Вся музыка встроена; потоковых сервисов нет.',
@@ -245,27 +241,34 @@ class _AppInformationPageState extends State<AppInformationPage> {
                     : model.setReduceMotion,
               ),
               const SizedBox(height: 24),
-              SwitchListTile.adaptive(
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  t('Добровольная статистика', 'Optional statistics'),
-                ),
-                subtitle: Text(
-                  t(
-                    'Только тема из каталога и счётчик. Можно отказаться в любой момент.',
-                    'Only a catalog topic and count. You can withdraw at any time.',
+              if ((!model.personalBuild && model.transport.configured) ||
+                  model.consent)
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    t('Добровольная статистика', 'Optional statistics'),
                   ),
+                  subtitle: Text(
+                    t(
+                      'Только тема из каталога и счётчик. Можно отказаться в любой момент.',
+                      'Only a catalog topic and count. You can withdraw at any time.',
+                    ),
+                  ),
+                  value: model.consent,
+                  onChanged: _busy || !model.loaded || model.failed
+                      ? null
+                      : (enabled) {
+                          if (!enabled ||
+                              (!model.personalBuild &&
+                                  model.transport.configured))
+                            _consent(enabled);
+                        },
                 ),
-                value: model.consent,
-                onChanged: _busy || !model.loaded || model.failed
-                    ? null
-                    : _consent,
-              ),
               if (personalTestBuild)
                 Text(
                   t(
-                    'В этой личной сборке тестовые вопросы не отправляются в рейтинг.',
-                    'In this personal build, test questions are not sent to the ranking.',
+                    'В личной версии вопросы и счётчики не отправляются с устройства.',
+                    'In the personal version, questions and counts never leave your device.',
                   ),
                   style: style.bodySmall,
                 ),
@@ -309,7 +312,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
                 onPressed: () => showLicensePage(
                   context: context,
                   applicationName: 'Ask the Universe',
-                  applicationVersion: '0.8.1',
+                  applicationVersion: '1.0.0',
                 ),
                 child: Text(t('Лицензии компонентов', 'Component licenses')),
               ),

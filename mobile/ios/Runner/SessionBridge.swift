@@ -1,6 +1,7 @@
 import Darwin
 import Flutter
 import Foundation
+import UIKit
 import UserNotifications
 
 // Operations are serialized; every OS notification callback has a deadline.
@@ -138,7 +139,29 @@ final class SessionBridge {
     case "preferences":
       var prefs = try preferences(scope)
       prefs["englishNotifications"] = englishNoticeApproved
+      // Permission can change outside the app. Keep the saved preference, but
+      // report its effective state without prompting or failing session loading.
+      if let settings = try? await BoundedCallback<UNNotificationSettings>.wait(seconds: 2, start: { reply in
+        center.getNotificationSettings { reply(.success($0)) }
+      }) {
+        switch settings.authorizationStatus {
+        case .authorized, .provisional, .ephemeral: prefs["notificationPermission"] = "allowed"
+        case .denied: prefs["notificationPermission"] = "denied"; prefs["notifications"] = false
+        case .notDetermined: prefs["notificationPermission"] = "notDetermined"; prefs["notifications"] = false
+        @unknown default: prefs["notificationPermission"] = "unknown"; prefs["notifications"] = false
+        }
+      } else {
+        prefs["notificationPermission"] = "unknown"
+        prefs["notifications"] = false
+      }
       return prefs
+    case "openSettings":
+      guard scope == .real, Set(args.keys) == Set(["scope"]),
+        UIApplication.shared.applicationState == .active,
+        let url = URL(string: UIApplication.openSettingsURLString) else { throw BridgeError.invalid }
+      return try await BoundedCallback<Bool>.wait(seconds: 3) { reply in
+        UIApplication.shared.open(url, options: [:]) { reply(.success($0)) }
+      }
     case "setLanguage":
       guard let language = args["language"] as? String, ["ru", "en"].contains(language) else { throw BridgeError.invalid }
       var prefs = try preferences(scope)

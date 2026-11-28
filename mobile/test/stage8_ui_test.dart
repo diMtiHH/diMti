@@ -93,6 +93,13 @@ void main() {
         await frames(tester);
         expect(tester.takeException(), null);
         expect(find.textContaining('≈'), findsNothing);
+        expect(find.text(language == 'ru' ? 'Сутки' : 'Day'), findsNothing);
+        expect(
+          find.textContaining(
+            language == 'ru' ? 'не подключён' : 'not connected',
+          ),
+          findsNothing,
+        );
         await click(tester, find.text(worldCatalog.first.text(language)));
         expect(selected, 'read_novel');
         expect(tester.takeException(), null);
@@ -125,6 +132,16 @@ void main() {
           );
           await frames(tester);
           expect(tester.takeException(), null, reason: section.name);
+          if (section == InformationSection.accessibility) {
+            expect(
+              find.text(
+                language == 'ru'
+                    ? 'Добровольная статистика'
+                    : 'Optional statistics',
+              ),
+              findsNothing,
+            );
+          }
           expect(
             find.text(informationTitle(section, language)),
             findsOneWidget,

@@ -25,6 +25,24 @@ void main() {
       final originalReal = await real.read();
       await backend.resetDiagnostic();
       expect(await backend.setNotifications(false), isFalse);
+      final preferences = await real.preferences();
+      expect(
+        preferences.notificationPermission,
+        isNot(NotificationPermission.unknown),
+      );
+      // Reject alternate URLs and diagnostic calls without leaving the test app.
+      for (final arguments in [
+        {'scope': 'real', 'url': 'https://example.invalid'},
+        {'scope': 'diagnostic'},
+      ]) {
+        await expectLater(
+          IosSessionBackend.channel.invokeMethod<bool>(
+            'openSettings',
+            arguments,
+          ),
+          throwsA(isA<PlatformException>()),
+        );
+      }
       final firstClock = await backend.readClock();
       expect(
         firstClock.bootToken,
