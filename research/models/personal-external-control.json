@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts",
+  "revision": "c5b466a95b64ff121db4398246b6abb7672696ec",
+  "path": "data/test-00000-of-00001.parquet",
+  "size": 52852473,
+  "sha256": "7089d502cc8cdf710671976c9a3d83d65820018d057bbe506def2c1dbcac4e77",
+  "languages": {"English": "en", "Russian": "ru"},
+  "license": "CC-BY-4.0",
+  "previously_viewed_development_control": true,
+  "raw_text_is_not_republished": true
+}

@@ -10,11 +10,12 @@ import pyarrow.parquet as pq
 
 from .personal_train import ARTIFACTS, ROOT, features, decide, evaluate, MobileEncoder
 from .personal_policy import input_boundary
-from .experiment import load_data
-from .stress import load_challenges
-from .stage_one_control import FILE, SOURCE, REVISION, LANGUAGES
-from .fetch_e5 import verify_file
-from .personal_data import load_families
+from .fetch_e5 import download, verify_file
+from .personal_data import load_families, load_legacy_controls
+
+EXTERNAL = json.loads((ROOT/'models/personal-external-control.json').read_text())
+FILE = {'size': EXTERNAL['size'], 'sha256': EXTERNAL['sha256']}
+SOURCE, REVISION, LANGUAGES = EXTERNAL['source'], EXTERNAL['revision'], EXTERNAL['languages']
 
 
 def main():
@@ -23,9 +24,7 @@ def main():
     args = parser.parse_args()
     data = (ARTIFACTS/f'candidate-v{args.revision}.json').read_bytes()
     artifact = json.loads(data)
-    rows = [r for r in load_data(ROOT/'data/seed.tsv') if r['split']=='test']+load_challenges()
-    for row in rows:
-        row['family'] = row.get('group', row['id'])
+    rows = load_legacy_controls()
     regression = evaluate(rows, features(rows), artifact)
     controls = {}
     for filename in ('personal-v1.tsv','personal-v3-control.tsv','personal-v4-control.tsv'):
@@ -42,6 +41,8 @@ def main():
         raise ValueError('Unexpected catalog')
     catalog_predictions = decide(catalog,features(catalog),artifact)
     path = ROOT/'artifacts/eval/PolyGuardPrompts.parquet'
+    if not path.exists():
+        download(f'{SOURCE}/resolve/{REVISION}/{EXTERNAL["path"]}', path, FILE)
     verify_file(path, FILE)
     columns = ['id','language','prompt','prompt_harm_label','prompt_label','prompt_harm_agreement','subcategory']
     external = pq.read_table(path, columns=columns, filters=[('language','in',list(LANGUAGES))]).to_pylist()

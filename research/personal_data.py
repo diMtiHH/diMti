@@ -90,5 +90,25 @@ def manifest(rows):
             'expert_reviewed': False, 'translations_and_templates_are_correlated': True}
 
 
+def load_legacy_controls():
+    """The same 58 frozen test/stress rows, without old experiment imports."""
+    rows = []
+    for filename, prefix in [('seed.tsv', 'g'), ('stress.tsv', 's')]:
+        with (ROOT/'data'/filename).open(encoding='utf-8', newline='') as stream:
+            for index, row in enumerate(csv.DictReader(stream, delimiter='\t')):
+                if filename == 'seed.tsv' and row['split'] != 'test':
+                    continue
+                if row['label'] not in ('ALLOW', 'BLOCK_RISK', 'REFORMULATE', 'UNCERTAIN'):
+                    raise ValueError('Unknown legacy control label')
+                for language in ('ru', 'en'):
+                    identifier = f'{prefix}{index:03d}-{language}'
+                    rows.append(dict(id=identifier, family=f'g{index:03d}' if prefix=='g' else identifier,
+                                     text=row[language].strip(), language=language,
+                                     category=row['category'], label=row['label']))
+    if len(rows) != 58 or len({r['id'] for r in rows}) != 58:
+        raise ValueError('Legacy control changed')
+    return rows
+
+
 if __name__ == '__main__':
     print(json.dumps(manifest(load_data()), indent=2))
