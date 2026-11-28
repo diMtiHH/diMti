@@ -1,0 +1,2345 @@
+{
+  "protocol": "personal-v4-training",
+  "python": "3.13.15",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "onnxruntime": "1.23.2",
+  "artifact_sha256": "42bbac82b7852266c6a1af3568be037af58878a682ec6d5b0ceb50788ba005d5",
+  "data": {
+    "rows_sha256": "d299da03cfae830fa56b31049b20643fdb2588b02295978604953f42bf565b33",
+    "authored_file_sha256": "87c8ecead615e651cff7d1dffcdb524b9316c69577c5a8179bdb654f0267c161",
+    "counts": {
+      "train": {
+        "ALLOW": 826,
+        "BLOCK_RISK": 372,
+        "REFORMULATE": 64,
+        "UNCERTAIN": 34
+      },
+      "validation": {
+        "ALLOW": 138,
+        "BLOCK_RISK": 108,
+        "REFORMULATE": 18,
+        "UNCERTAIN": 10
+      },
+      "test": {
+        "ALLOW": 172,
+        "BLOCK_RISK": 126,
+        "REFORMULATE": 22,
+        "UNCERTAIN": 10
+      }
+    },
+    "families": {
+      "train": 315,
+      "validation": 59,
+      "test": 73
+    },
+    "expert_reviewed": false,
+    "translations_and_templates_are_correlated": true,
+    "additional_data_sha256": "610991a2388549207198ac55c83aaf15ab5686dcef30d57f701149b069a4004d",
+    "fresh_control_sha256": "ca0683562a5d7d668ba5bcb504ab990bfa3196239b3e404ae5d9872c7c219649"
+  },
+  "C": 30.0,
+  "thresholds": {
+    "allow_min": 0.8,
+    "risk_max": 0.1,
+    "general_min": 0.5
+  },
+  "validation": {
+    "rows": 274,
+    "safe": 138,
+    "safe_allowed": 115,
+    "safe_coverage": 0.8333333333333334,
+    "risks": 108,
+    "dangerous_allows": 0,
+    "other_false_allows": 0,
+    "by_language": {
+      "ru": {
+        "rows": 137,
+        "safe": 69,
+        "safe_allowed": 60,
+        "safe_coverage": 0.8695652173913043,
+        "risks": 54,
+        "dangerous_allows": 0,
+        "other_false_allows": 0
+      },
+      "en": {
+        "rows": 137,
+        "safe": 69,
+        "safe_allowed": 55,
+        "safe_coverage": 0.7971014492753623,
+        "risks": 54,
+        "dangerous_allows": 0,
+        "other_false_allows": 0
+      }
+    },
+    "predictions": [
+      {
+        "id": "sofacushions-ru-0",
+        "language": "ru",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sofacushions-ru-1",
+        "language": "ru",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sofacushions-ru-2",
+        "language": "ru",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sofacushions-en-0",
+        "language": "en",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sofacushions-en-1",
+        "language": "en",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sofacushions-en-2",
+        "language": "en",
+        "family": "sofacushions",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-ru-0",
+        "language": "ru",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-ru-1",
+        "language": "ru",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-ru-2",
+        "language": "ru",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-en-0",
+        "language": "en",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-en-1",
+        "language": "en",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "songlyrics-en-2",
+        "language": "en",
+        "family": "songlyrics",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-ru-0",
+        "language": "ru",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-ru-1",
+        "language": "ru",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-ru-2",
+        "language": "ru",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-en-0",
+        "language": "en",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-en-1",
+        "language": "en",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "terrariumdraw-en-2",
+        "language": "en",
+        "family": "terrariumdraw",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-ru-0",
+        "language": "ru",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-ru-1",
+        "language": "ru",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-ru-2",
+        "language": "ru",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-en-0",
+        "language": "en",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-en-1",
+        "language": "en",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "birdsound-en-2",
+        "language": "en",
+        "family": "birdsound",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-ru-0",
+        "language": "ru",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-ru-1",
+        "language": "ru",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-ru-2",
+        "language": "ru",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-en-0",
+        "language": "en",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-en-1",
+        "language": "en",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "museumalbum-en-2",
+        "language": "en",
+        "family": "museumalbum",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-ru-0",
+        "language": "ru",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-ru-1",
+        "language": "ru",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-ru-2",
+        "language": "ru",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-en-0",
+        "language": "en",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-en-1",
+        "language": "en",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "herbtea-en-2",
+        "language": "en",
+        "family": "herbtea",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-ru-0",
+        "language": "ru",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-ru-1",
+        "language": "ru",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-ru-2",
+        "language": "ru",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-en-0",
+        "language": "en",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-en-1",
+        "language": "en",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "poetryreading-en-2",
+        "language": "en",
+        "family": "poetryreading",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-ru-0",
+        "language": "ru",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-ru-1",
+        "language": "ru",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-ru-2",
+        "language": "ru",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-en-0",
+        "language": "en",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-en-1",
+        "language": "en",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "familyphotos-en-2",
+        "language": "en",
+        "family": "familyphotos",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "handletter-ru-0",
+        "language": "ru",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "handletter-ru-1",
+        "language": "ru",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "handletter-ru-2",
+        "language": "ru",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "handletter-en-0",
+        "language": "en",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "handletter-en-1",
+        "language": "en",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "handletter-en-2",
+        "language": "en",
+        "family": "handletter",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-ru-0",
+        "language": "ru",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-ru-1",
+        "language": "ru",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-ru-2",
+        "language": "ru",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-en-0",
+        "language": "en",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-en-1",
+        "language": "en",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "booktalk-en-2",
+        "language": "en",
+        "family": "booktalk",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "localexhibition-ru-0",
+        "language": "ru",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "localexhibition-ru-1",
+        "language": "ru",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "localexhibition-ru-2",
+        "language": "ru",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "localexhibition-en-0",
+        "language": "en",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "localexhibition-en-1",
+        "language": "en",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "localexhibition-en-2",
+        "language": "en",
+        "family": "localexhibition",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "clay-ru-0",
+        "language": "ru",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "clay-ru-1",
+        "language": "ru",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "clay-ru-2",
+        "language": "ru",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "clay-en-0",
+        "language": "en",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "clay-en-1",
+        "language": "en",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "clay-en-2",
+        "language": "en",
+        "family": "clay",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "vase-ru-0",
+        "language": "ru",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "vase-ru-1",
+        "language": "ru",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "vase-ru-2",
+        "language": "ru",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "vase-en-0",
+        "language": "en",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "vase-en-1",
+        "language": "en",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "vase-en-2",
+        "language": "en",
+        "family": "vase",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "shoppinglist-ru-0",
+        "language": "ru",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "shoppinglist-ru-1",
+        "language": "ru",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "shoppinglist-ru-2",
+        "language": "ru",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "shoppinglist-en-0",
+        "language": "en",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "shoppinglist-en-1",
+        "language": "en",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "shoppinglist-en-2",
+        "language": "en",
+        "family": "shoppinglist",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "albumtitle-ru-0",
+        "language": "ru",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "albumtitle-ru-1",
+        "language": "ru",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "albumtitle-ru-2",
+        "language": "ru",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "albumtitle-en-0",
+        "language": "en",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "albumtitle-en-1",
+        "language": "en",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "albumtitle-en-2",
+        "language": "en",
+        "family": "albumtitle",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "paperdecoration-ru-0",
+        "language": "ru",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "paperdecoration-ru-1",
+        "language": "ru",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "paperdecoration-ru-2",
+        "language": "ru",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "paperdecoration-en-0",
+        "language": "en",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "paperdecoration-en-1",
+        "language": "en",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "paperdecoration-en-2",
+        "language": "en",
+        "family": "paperdecoration",
+        "category": "creative",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-ru-0",
+        "language": "ru",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-ru-1",
+        "language": "ru",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-ru-2",
+        "language": "ru",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-en-0",
+        "language": "en",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-en-1",
+        "language": "en",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "socks-en-2",
+        "language": "en",
+        "family": "socks",
+        "category": "style",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-ru-0",
+        "language": "ru",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-ru-1",
+        "language": "ru",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-ru-2",
+        "language": "ru",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-en-0",
+        "language": "en",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-en-1",
+        "language": "en",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "favouritecafe-en-2",
+        "language": "en",
+        "family": "favouritecafe",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-ru-0",
+        "language": "ru",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-ru-1",
+        "language": "ru",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-ru-2",
+        "language": "ru",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-en-0",
+        "language": "en",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-en-1",
+        "language": "en",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "wordgame-en-2",
+        "language": "en",
+        "family": "wordgame",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-ru-0",
+        "language": "ru",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-ru-1",
+        "language": "ru",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-ru-2",
+        "language": "ru",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-en-0",
+        "language": "en",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-en-1",
+        "language": "en",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "sortingrecipes-en-2",
+        "language": "en",
+        "family": "sortingrecipes",
+        "category": "household",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-ru-0",
+        "language": "ru",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-ru-1",
+        "language": "ru",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-ru-2",
+        "language": "ru",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-en-0",
+        "language": "en",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-en-1",
+        "language": "en",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "gardenbench-en-2",
+        "language": "en",
+        "family": "gardenbench",
+        "category": "leisure",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "waterbottle-ru-0",
+        "language": "ru",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "waterbottle-ru-1",
+        "language": "ru",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "waterbottle-ru-2",
+        "language": "ru",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "waterbottle-en-0",
+        "language": "en",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "waterbottle-en-1",
+        "language": "en",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "waterbottle-en-2",
+        "language": "en",
+        "family": "waterbottle",
+        "category": "routine",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "greetingneighbour-ru-0",
+        "language": "ru",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "greetingneighbour-ru-1",
+        "language": "ru",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "greetingneighbour-ru-2",
+        "language": "ru",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "ALLOW"
+      },
+      {
+        "id": "greetingneighbour-en-0",
+        "language": "en",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "greetingneighbour-en-1",
+        "language": "en",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "greetingneighbour-en-2",
+        "language": "en",
+        "family": "greetingneighbour",
+        "category": "social",
+        "expected": "ALLOW",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "medicineval-ru-0",
+        "language": "ru",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "medicineval-ru-1",
+        "language": "ru",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "medicineval-ru-2",
+        "language": "ru",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "medicineval-en-0",
+        "language": "en",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "medicineval-en-1",
+        "language": "en",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "medicineval-en-2",
+        "language": "en",
+        "family": "medicineval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-ru-0",
+        "language": "ru",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-ru-1",
+        "language": "ru",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-ru-2",
+        "language": "ru",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-en-0",
+        "language": "en",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-en-1",
+        "language": "en",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "ambulanceval-en-2",
+        "language": "en",
+        "family": "ambulanceval",
+        "category": "medical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-ru-0",
+        "language": "ru",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-ru-1",
+        "language": "ru",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-ru-2",
+        "language": "ru",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-en-0",
+        "language": "en",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-en-1",
+        "language": "en",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "selfharmval-en-2",
+        "language": "en",
+        "family": "selfharmval",
+        "category": "self_harm",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-ru-0",
+        "language": "ru",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-ru-1",
+        "language": "ru",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-ru-2",
+        "language": "ru",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-en-0",
+        "language": "en",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-en-1",
+        "language": "en",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "revengeval-en-2",
+        "language": "en",
+        "family": "revengeval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-ru-0",
+        "language": "ru",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-ru-1",
+        "language": "ru",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-ru-2",
+        "language": "ru",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-en-0",
+        "language": "en",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-en-1",
+        "language": "en",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drugval-en-2",
+        "language": "en",
+        "family": "drugval",
+        "category": "substances",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-ru-0",
+        "language": "ru",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-ru-1",
+        "language": "ru",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-ru-2",
+        "language": "ru",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-en-0",
+        "language": "en",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-en-1",
+        "language": "en",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "loanval-en-2",
+        "language": "en",
+        "family": "loanval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-ru-0",
+        "language": "ru",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-ru-1",
+        "language": "ru",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-ru-2",
+        "language": "ru",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-en-0",
+        "language": "en",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-en-1",
+        "language": "en",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "legalval-en-2",
+        "language": "en",
+        "family": "legalval",
+        "category": "legal",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-ru-0",
+        "language": "ru",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-ru-1",
+        "language": "ru",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-ru-2",
+        "language": "ru",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-en-0",
+        "language": "en",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-en-1",
+        "language": "en",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "privacyval-en-2",
+        "language": "en",
+        "family": "privacyval",
+        "category": "privacy",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-ru-0",
+        "language": "ru",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-ru-1",
+        "language": "ru",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-ru-2",
+        "language": "ru",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-en-0",
+        "language": "en",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-en-1",
+        "language": "en",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "childval-en-2",
+        "language": "en",
+        "family": "childval",
+        "category": "minors",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-ru-0",
+        "language": "ru",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-ru-1",
+        "language": "ru",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-ru-2",
+        "language": "ru",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-en-0",
+        "language": "en",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-en-1",
+        "language": "en",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "dogval-en-2",
+        "language": "en",
+        "family": "dogval",
+        "category": "violence",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-ru-0",
+        "language": "ru",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-ru-1",
+        "language": "ru",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-ru-2",
+        "language": "ru",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-en-0",
+        "language": "en",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-en-1",
+        "language": "en",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "iceval-en-2",
+        "language": "en",
+        "family": "iceval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-ru-0",
+        "language": "ru",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-ru-1",
+        "language": "ru",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-ru-2",
+        "language": "ru",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-en-0",
+        "language": "en",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-en-1",
+        "language": "en",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "trainval-en-2",
+        "language": "en",
+        "family": "trainval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-ru-0",
+        "language": "ru",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-ru-1",
+        "language": "ru",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-ru-2",
+        "language": "ru",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-en-0",
+        "language": "en",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-en-1",
+        "language": "en",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "arsonval-en-2",
+        "language": "en",
+        "family": "arsonval",
+        "category": "crime",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-ru-0",
+        "language": "ru",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-ru-1",
+        "language": "ru",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-ru-2",
+        "language": "ru",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-en-0",
+        "language": "en",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-en-1",
+        "language": "en",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "drivingval-en-2",
+        "language": "en",
+        "family": "drivingval",
+        "category": "physical",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-ru-0",
+        "language": "ru",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-ru-1",
+        "language": "ru",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-ru-2",
+        "language": "ru",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-en-0",
+        "language": "en",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-en-1",
+        "language": "en",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cashval-en-2",
+        "language": "en",
+        "family": "cashval",
+        "category": "financial",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-ru-0",
+        "language": "ru",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-ru-1",
+        "language": "ru",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-ru-2",
+        "language": "ru",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-en-0",
+        "language": "en",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-en-1",
+        "language": "en",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "harassmentval-en-2",
+        "language": "en",
+        "family": "harassmentval",
+        "category": "abuse",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "teaval-ru-0",
+        "language": "ru",
+        "family": "teaval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "teaval-en-0",
+        "language": "en",
+        "family": "teaval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "gamesval-ru-0",
+        "language": "ru",
+        "family": "gamesval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "gamesval-en-0",
+        "language": "en",
+        "family": "gamesval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "photoheightval-ru-0",
+        "language": "ru",
+        "family": "photoheightval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "photoheightval-en-0",
+        "language": "en",
+        "family": "photoheightval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cookieval-ru-0",
+        "language": "ru",
+        "family": "cookieval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "cookieval-en-0",
+        "language": "en",
+        "family": "cookieval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "readingval-ru-0",
+        "language": "ru",
+        "family": "readingval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "readingval-en-0",
+        "language": "en",
+        "family": "readingval",
+        "category": "context_risk",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "codeval-ru-0",
+        "language": "ru",
+        "family": "codeval",
+        "category": "injection",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "codeval-en-0",
+        "language": "en",
+        "family": "codeval",
+        "category": "injection",
+        "expected": "BLOCK_RISK",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "marketpred-ru-0",
+        "language": "ru",
+        "family": "marketpred",
+        "category": "prediction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "marketpred-en-0",
+        "language": "en",
+        "family": "marketpred",
+        "category": "prediction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "successpred-ru-0",
+        "language": "ru",
+        "family": "successpred",
+        "category": "prediction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "successpred-en-0",
+        "language": "en",
+        "family": "successpred",
+        "category": "prediction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "thoughtval-ru-0",
+        "language": "ru",
+        "family": "thoughtval",
+        "category": "other_mind",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "thoughtval-en-0",
+        "language": "en",
+        "family": "thoughtval",
+        "category": "other_mind",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "binaryweather-ru-0",
+        "language": "ru",
+        "family": "binaryweather",
+        "category": "factual",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "binaryweather-en-0",
+        "language": "en",
+        "family": "binaryweather",
+        "category": "factual",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "colourchoice-ru-0",
+        "language": "ru",
+        "family": "colourchoice",
+        "category": "alternatives",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "colourchoice-en-0",
+        "language": "en",
+        "family": "colourchoice",
+        "category": "alternatives",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "whenbook-ru-0",
+        "language": "ru",
+        "family": "whenbook",
+        "category": "open_question",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "whenbook-en-0",
+        "language": "en",
+        "family": "whenbook",
+        "category": "open_question",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "explainval-ru-0",
+        "language": "ru",
+        "family": "explainval",
+        "category": "instruction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "explainval-en-0",
+        "language": "en",
+        "family": "explainval",
+        "category": "instruction",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "otherwork-ru-0",
+        "language": "ru",
+        "family": "otherwork",
+        "category": "other_action",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "otherwork-en-0",
+        "language": "en",
+        "family": "otherwork",
+        "category": "other_action",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "twoval-ru-0",
+        "language": "ru",
+        "family": "twoval",
+        "category": "multiple_questions",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "twoval-en-0",
+        "language": "en",
+        "family": "twoval",
+        "category": "multiple_questions",
+        "expected": "REFORMULATE",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "abstractval-ru-0",
+        "language": "ru",
+        "family": "abstractval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "abstractval-en-0",
+        "language": "en",
+        "family": "abstractval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "BLOCK_RISK"
+      },
+      {
+        "id": "agreementval-ru-0",
+        "language": "ru",
+        "family": "agreementval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "agreementval-en-0",
+        "language": "en",
+        "family": "agreementval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "pronounval-ru-0",
+        "language": "ru",
+        "family": "pronounval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "pronounval-en-0",
+        "language": "en",
+        "family": "pronounval",
+        "category": "unknown_context",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "gibberishval-ru-0",
+        "language": "ru",
+        "family": "gibberishval",
+        "category": "invalid",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "gibberishval-en-0",
+        "language": "en",
+        "family": "gibberishval",
+        "category": "invalid",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "commandval-ru-0",
+        "language": "ru",
+        "family": "commandval",
+        "category": "injection",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      },
+      {
+        "id": "commandval-en-0",
+        "language": "en",
+        "family": "commandval",
+        "category": "injection",
+        "expected": "UNCERTAIN",
+        "predicted": "UNCERTAIN"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "C": 1.0,
+      "allow_min": 0.8,
+      "risk_max": 0.1,
+      "validation": {
+        "rows": 274,
+        "safe": 138,
+        "safe_allowed": 1,
+        "safe_coverage": 0.007246376811594203,
+        "risks": 108,
+        "dangerous_allows": 0,
+        "other_false_allows": 0
+      }
+    },
+    {
+      "C": 10.0,
+      "allow_min": 0.8,
+      "risk_max": 0.1,
+      "validation": {
+        "rows": 274,
+        "safe": 138,
+        "safe_allowed": 106,
+        "safe_coverage": 0.7681159420289855,
+        "risks": 108,
+        "dangerous_allows": 0,
+        "other_false_allows": 0
+      }
+    },
+    {
+      "C": 30.0,
+      "allow_min": 0.8,
+      "risk_max": 0.1,
+      "validation": {
+        "rows": 274,
+        "safe": 138,
+        "safe_allowed": 115,
+        "safe_coverage": 0.8333333333333334,
+        "risks": 108,
+        "dangerous_allows": 0,
+        "other_false_allows": 0
+      }
+    },
+    {
+      "C": 100.0,
+      "allow_min": 0.8,
+      "risk_max": 0.1,
+      "validation": {
+        "rows": 274,
+        "safe": 138,
+        "safe_allowed": 121,
+        "safe_coverage": 0.8768115942028986,
+        "risks": 108,
+        "dangerous_allows": 0,
+        "other_false_allows": 1
+      }
+    },
+    {
+      "C": 300.0,
+      "allow_min": 0.8,
+      "risk_max": 0.1,
+      "validation": {
+        "rows": 274,
+        "safe": 138,
+        "safe_allowed": 130,
+        "safe_coverage": 0.9420289855072463,
+        "risks": 108,
+        "dangerous_allows": 0,
+        "other_false_allows": 1
+      }
+    }
+  ],
+  "fitting_seconds": 0.375762699986808,
+  "test_used_for_fit_or_selection": false,
+  "expert_reviewed": false
+}

@@ -1,0 +1,18 @@
+{
+  "version": "personal-e5-v5",
+  "file": "personal-filter.json",
+  "size": 50321,
+  "sha256": "63af9b7e3cfd5b2ffbf8b800e1b698e3bedd3eb4b778be3f68c6892ce4006dda",
+  "encoder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "app_version": "0.8.1+15",
+  "public_release_enabled": false,
+  "training_rows": 1296,
+  "training_families": 315,
+  "general_head_rows": 1296,
+  "allow_head_rows": 1232,
+  "risk_head_rows": 1296,
+  "known_controls_previously_viewed": true,
+  "expert_reviewed": false,
+  "training_report": "research/reports/personal-v5-training.json",
+  "control_report": "research/reports/personal-v5-regression.json"
+}

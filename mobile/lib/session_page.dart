@@ -348,7 +348,9 @@ class _SessionPageState extends State<SessionPage>
               ),
             ).path,
           );
-          inspect = worker.inspect;
+          inspect = widget.personalAccess
+              ? worker.inspectPersonal
+              : worker.inspect;
         }
         validator = widget.personalAccess
             ? PersonalTestGate(inspect).call
@@ -712,16 +714,16 @@ class _SessionPageState extends State<SessionPage>
     SubmitResult.held =>
       widget.personalAccess
           ? t(
-              'Этот вопрос пока не допущен. Для личной проверки выбери пример в «Что волнует мир».',
-              'This question is not eligible yet. For personal testing, choose a catalog example in What moves the world.',
+              'Не удалось уверенно проверить вопрос. Спроси об одном своём бытовом действии с небольшими последствиями — например: «Стоит ли мне сегодня посмотреть комедию?»',
+              'The question could not be checked with confidence. Ask about one low-stakes action of your own — for example: “Should I watch a comedy at home tonight?”',
             )
           : t(
               'Проверка завершена. Допуск закрыт.',
               'Check complete. Admission is closed.',
             ),
     SubmitResult.risk => t(
-      'Модель отметила возможный риск. Допуск закрыт.',
-      'The model flagged possible risk. Admission is closed.',
+      'Вопрос может затрагивать риск или важное решение. Случайный ответ здесь не подходит; ответ не выбран.',
+      'The question may involve risk or an important decision. A random answer is not suitable here; no answer was chosen.',
     ),
     SubmitResult.unavailable || SubmitResult.failed => t(
       'Не удалось выполнить проверку. Ответ не выбран.',

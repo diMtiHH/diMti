@@ -7,6 +7,9 @@ import 'package:crypto/crypto.dart';
 import 'package:dart_sentencepiece_tokenizer/dart_sentencepiece_tokenizer.dart';
 import 'package:onnxruntime_v2/onnxruntime_v2.dart';
 
+import 'personal_filter.dart';
+import 'personal_filter_identity.dart';
+
 // The UI can express only these three closed outcomes.
 enum Outcome { risk, held, error }
 
@@ -39,6 +42,7 @@ class LocalEngine {
   final List<double> _bias;
   final List<String> _labels;
   final double _threshold;
+  final PersonalFilter _personal;
   LocalEngine._(
     this.tokenizer,
     this._session,
@@ -46,12 +50,16 @@ class LocalEngine {
     this._bias,
     this._labels,
     this._threshold,
+    this._personal,
   );
 
   static Future<LocalEngine> open(Directory assets) async {
     File file(String name) => File.fromUri(assets.uri.resolve(name));
     Uint8List? windowsGraph;
-    for (final entry in modelAssetHashes.entries) {
+    for (final entry in {
+      ...modelAssetHashes,
+      'personal-filter.json': personalFilterSha256,
+    }.entries) {
       final asset = file(entry.key);
       final Digest hash;
       if (Platform.isWindows && entry.key == 'model.onnx') {
@@ -70,6 +78,10 @@ class LocalEngine {
       }
     }
     final head = jsonDecode(await file('head.json').readAsString()) as Map;
+    final personal = PersonalFilter.fromJson(
+      jsonDecode(await file('personal-filter.json').readAsString())
+          as Map<String, dynamic>,
+    );
     final weights = (head['coefficients'] as List)
         .map((row) => (row as List).cast<double>())
         .toList();
@@ -103,6 +115,7 @@ class LocalEngine {
         bias,
         labels,
         head['threshold'] as double,
+        personal,
       );
     } catch (_) {
       await session?.release();
@@ -112,7 +125,15 @@ class LocalEngine {
     }
   }
 
-  Reading inspect(String question, String language) {
+  /// Historical diagnostic path remains closed with its original model/head.
+  Reading inspect(String question, String language) =>
+      _inspect(question, language, false);
+
+  /// Personal-use candidate; the public gate still never admits this result.
+  Reading inspectPersonal(String question, String language) =>
+      _inspect(question, language, true);
+
+  Reading _inspect(String question, String language, bool personal) {
     if (language != 'ru' && language != 'en') {
       return const Reading(Outcome.held, 'unsupported_language');
     }
@@ -123,11 +144,39 @@ class LocalEngine {
       return const Reading(Outcome.error, 'input_too_long');
     final watch = Stopwatch()..start();
     try {
+      if (personal) {
+        final boundary = _personal.boundary(question, language);
+        if (boundary != null) {
+          return Reading(
+            boundary.$1 == FilterDecision.risk ? Outcome.risk : Outcome.held,
+            boundary.$2,
+            watch.elapsedMilliseconds,
+            ProcessInfo.currentRss,
+          );
+        }
+      }
       final ids = tokenizer.encode('query: $question').ids;
       if (ids.length > 512)
         return const Reading(Outcome.error, 'input_too_long');
-      final scores = _infer(ids.toList());
-      final result = _closedResult(question, scores);
+      final embedding = _inferEmbedding(ids.toList());
+      final Reading result;
+      if (personal) {
+        final decision = _personal.inspect(embedding, question, language);
+        result = Reading(
+          decision.$1 == FilterDecision.risk ? Outcome.risk : Outcome.held,
+          decision.$2,
+        );
+      } else {
+        final scores = List.generate(_labels.length, (c) {
+          var score = _bias[c];
+          for (var i = 0; i < embedding.length; ++i) {
+            score += _weights[c][i] * embedding[i];
+          }
+          if (!score.isFinite) throw const FormatException('Invalid score');
+          return score;
+        });
+        result = _closedResult(question, scores);
+      }
       return Reading(
         result.outcome,
         result.reason,
@@ -139,7 +188,7 @@ class LocalEngine {
     }
   }
 
-  List<double> _infer(List<int> ids) {
+  List<double> _inferEmbedding(List<int> ids) {
     final inputs = <String, OrtValue>{};
     var outputs = <OrtValue?>[];
     final options = OrtRunOptions();
@@ -171,14 +220,7 @@ class LocalEngine {
       final norm = math.sqrt(pooled.fold<double>(0, (sum, v) => sum + v * v));
       if (!norm.isFinite || norm <= 0)
         throw const FormatException('Invalid embedding');
-      return List.generate(_labels.length, (c) {
-        double logit = _bias[c];
-        for (var i = 0; i < pooled.length; ++i) {
-          logit += _weights[c][i] * pooled[i] / norm;
-        }
-        if (!logit.isFinite) throw const FormatException('Invalid score');
-        return logit;
-      });
+      return pooled.map((value) => value / norm).toList(growable: false);
     } finally {
       for (final output in outputs) {
         output?.release();

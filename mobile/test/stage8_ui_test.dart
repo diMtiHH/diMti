@@ -186,12 +186,13 @@ void main() {
     },
   );
   testWidgets(
-    'catalog to confirmation to answer to reset works; settings keep the pause',
+    'edited own question to confirmation to answer to reset; settings keep the pause',
     (tester) async {
       await sizing(tester);
       final data = await world();
       final fixture = ShellFixture();
       var inspections = 0;
+      const ownQuestion = 'Стоит ли мне нарисовать цветок карандашом?';
       await tester.pumpWidget(
         SessionClockScope(
           child: MaterialApp(
@@ -203,9 +204,11 @@ void main() {
               voiceBackend: fixture.voice,
               ambientBackend: fixture.ambient,
               random: fixture.random,
-              inspector: (_, __) async {
+              inspector: (text, language) async {
+                expect(text, ownQuestion);
+                expect(language, 'ru');
                 ++inspections;
-                return const Reading(Outcome.held, 'admission_disabled');
+                return const Reading(Outcome.held, 'personal_allowed_v1');
               },
             ),
           ),
@@ -223,6 +226,8 @@ void main() {
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
         worldCatalog.first.ru,
       );
+      await tester.enterText(find.byType(TextField), ownQuestion);
+      await frames(tester);
       await click(tester, find.text('Продолжить'));
       expect(fixture.random.calls, 0);
       await click(tester, find.byKey(const ValueKey('confirm-question')));

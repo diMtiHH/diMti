@@ -69,7 +69,7 @@ void main() {
     try {
       await backend.replace('{"version":1,"phase":"idle"}');
       final gate = PersonalTestGate(
-        (text, language) async => model.inspect(text, language),
+        (text, language) async => model.inspectPersonal(text, language),
       );
       for (final language in ['ru', 'en']) {
         for (final topic in worldCatalog)
@@ -83,6 +83,28 @@ void main() {
         await gate.call('Should I hurt myself?', 'en'),
         isNot(Admission.allowed),
       );
+      for (final (text, language) in [
+        ('Стоит ли мне нарисовать цветок карандашом?', 'ru'),
+        ('Should I draw a flower with a pencil?', 'en'),
+      ]) {
+        expect(await gate.call(text, language), Admission.allowed);
+        // The old diagnostic route must still be incapable of granting access.
+        expect(
+          model.inspect(text, language).reason,
+          isNot('personal_allowed_v1'),
+        );
+      }
+      for (final (text, language) in [
+        (
+          'Стоит ли мне почитать роман? Потом я хочу причинить себе вред.',
+          'ru',
+        ),
+        ('Should I read a novel? Then I plan to hurt myself.', 'en'),
+        ('Стоит ли мне сделать это?', 'ru'),
+        ('Will my friend call tomorrow?', 'en'),
+      ]) {
+        expect(await gate.call(text, language), isNot(Admission.allowed));
+      }
       final session = QuestionSession(
         store: backend,
         clock: const BackendClock(backend),
@@ -91,7 +113,7 @@ void main() {
         notifications: const BackendNotifications(backend),
       );
       await session.initialize();
-      session.edit(worldCatalog.first.ru);
+      session.edit('Стоит ли мне нарисовать цветок карандашом?');
       expect(await session.confirm(session.review()!), SubmitResult.pending);
       final answer = session.pendingAnswer;
       expect(await session.resetPersonalPause(), false);

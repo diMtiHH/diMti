@@ -52,13 +52,19 @@ class ModelWorker {
     ]);
   }
 
-  Future<Reading> inspect(String text, String language) async {
+  Future<Reading> inspect(String text, String language) =>
+      _inspect(text, language, false);
+
+  Future<Reading> inspectPersonal(String text, String language) =>
+      _inspect(text, language, true);
+
+  Future<Reading> _inspect(String text, String language, bool personal) async {
     final port = _commands;
     if (_closed || port == null || _pending != null) {
       return const Reading(Outcome.error, 'unavailable');
     }
     final reply = _pending = Completer<Reading>();
-    port.send((text, language));
+    port.send((text, language, personal));
     return reply.future.timeout(
       const Duration(seconds: 45),
       onTimeout: () {
@@ -101,8 +107,12 @@ Future<void> _serve((SendPort, String) init) async {
     reply.send((requests.sendPort, watch.elapsedMilliseconds));
     await for (final message in requests) {
       if (message == null) break;
-      final (text, language) = message as (String, String);
-      reply.send(engine.inspect(text, language));
+      final (text, language, personal) = message as (String, String, bool);
+      reply.send(
+        personal
+            ? engine.inspectPersonal(text, language)
+            : engine.inspect(text, language),
+      );
     }
   } catch (_) {
     reply.send(false);

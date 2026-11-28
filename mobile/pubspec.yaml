@@ -1,7 +1,7 @@
 name: universe_lab
 description: Local bilingual iPhone validation bench for Ask the Universe.
 publish_to: none
-version: 0.8.0+14
+version: 0.8.1+15
 environment:
   sdk: '>=3.14.0 <4.0.0'
 dependencies:
@@ -61,3 +61,4 @@ flutter:
     - assets/stage2/model.onnx
     - assets/stage2/tokenizer.json
     - assets/stage2/head.json
+    - assets/stage2/personal-filter.json

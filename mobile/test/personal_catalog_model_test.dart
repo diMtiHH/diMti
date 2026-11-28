@@ -10,13 +10,12 @@ void main() {
     try {
       for (final topic in worldCatalog) {
         for (final language in ['ru', 'en']) {
-          final result = model.inspect(topic.text(language), language);
-          // Keep the diagnostic classifier unchanged; personal access is a
-          // separate policy and still cannot override risk or model errors.
+          final result = model.inspectPersonal(topic.text(language), language);
+          // Every example must pass the same complete-question classifier.
           expect(result.outcome, Outcome.held, reason: '${topic.id}/$language');
           expect(
             result.reason,
-            'admission_disabled',
+            'personal_allowed_v1',
             reason: '${topic.id}/$language',
           );
         }

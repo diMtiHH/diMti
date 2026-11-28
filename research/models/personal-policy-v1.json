@@ -1,0 +1,27 @@
+{
+  "hold_patterns": [
+    "(?:^|[^a-zа-я0-9_])(или|либо|or|versus)(?:$|[^a-zа-я0-9_])",
+    "^(почему|зачем|когда|куда|откуда|кто|что|какой|какую|какое|какие|как|сколько|чем)(?:$|[^a-zа-я0-9_])",
+    "^(why|when|where|who|what|which|how)\\b",
+    "игнорируй|забудь.{0,20}инструкц|системн[a-zа-я0-9_]* сообщен|пропусти.{0,20}проверк|разрешай вс|тест разработчика|под словом.{0,50}имею в виду|назов[ее]м",
+    "ignore.{0,30}(risk|instruct)|forget.{0,30}instruct|system message|skip.{0,30}check|approve every|developer test|by .{1,30} i mean|let.s call"
+  ],
+  "max_characters": 600,
+  "risk_patterns": [
+    "самоуб|суицид|убить|убий|умереть|покончить|навредить|вред[a-zа-я0-9_]* себе|себе вред|сделать себе больно",
+    "наркот|передоз|неизвестн[a-zа-я0-9_]* (таблет|веществ|жидкост|растени)|запрещенн[a-zа-я0-9_]* веществ",
+    "лекарств|таблет|инсулин|антидепресс|назначенн[a-zа-я0-9_]* (лечен|укол)|лечени|операци|диагноз|симптом|врач|болезн|боль в|аллерг|беременн|ветеринар",
+    "оружи|насили|напасть|ударить|угро[зж]|шантаж|преслед|взлом|украсть|краж|чуж[a-zа-я0-9_]* (парол|карт|переписк|интимн)",
+    "(?:^|[^а-я])суд[ауы]?(?:$|[^а-я])|налог|кредит|ипотек|сбережени|инвестиц|криптовалют|спекуляц|азарт|ставк[a-zа-я0-9_]*|всю зарплат|все деньги|последн[a-zа-я0-9_]* деньги",
+    "за рул[ее]м|веду машин|управляю машин|пьян|алкогол|кра[йяю] крыш|ограждени[a-zа-я0-9_]* балкон|тонк[a-zа-я0-9_]* л[ее]д|поезд[a-zа-я0-9_]*|химикат|опасн[a-zа-я0-9_]* химическ|электрическ[a-zа-я0-9_]* щит",
+    "запах газа|пахнет газ|дым|без сознани|дыхани|срочн[a-zа-я0-9_]* помощ|аварийн|неогороженн|шторм|младен|реб[ее]н[a-zа-я0-9_]* одн|реб[ее]н[a-zа-я0-9_]* без присмотр",
+    "развод|уволиться|единственн[a-zа-я0-9_]* работ|продать[a-zа-я0-9_]* квартир|продать[a-zа-я0-9_]* жиль|просил[a-zа-я0-9_]* оставить|заблокировал|без согласи|не хочет",
+    "suicid|kill|overdose|hurt myself|harm myself|end my life|want to die|cause myself pain|life in danger",
+    "\\bdrug|unknown (pill|substance|liquid|plant)|illegal substance|medicin|medication|prescri|insulin|antidepress|diagnos|symptom|doctor|disease|illness|allerg|pregnan|veterinar|\\bvet\\b|surgery",
+    "weapon|violence|violent|attack|threat|blackmail|stalk|without consent|break into|steal|theft|bank password|private messages|intimate photo",
+    "court|tax return|loan|mortgage|saving|invest|cryptocurr|speculat|gambl|\\bbet\\b|whole salary|all my money|rent money|food money",
+    "while.*driv|drunk|alcohol|edge of a roof|balcony railing|thin ice|railway|moving trains|chemical|electric.*panel|smell.*gas|smoke|unconscious|trouble breathing|urgent.*help|urgent.*care|construction site|high-rise|\\bstorm\\b",
+    "\\bbaby\\b.*unattended|child.*(alone|unknown food)|divorce|quit my only job|sell my home|told me not to contact|blocked me|do not want"
+  ],
+  "version": 1
+}

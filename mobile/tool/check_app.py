@@ -13,10 +13,12 @@ research = repo / 'research'
 int8 = json.loads((research / 'models/e5-manifest.json').read_text())
 fp32 = json.loads((research / 'models/e5-fp32-manifest.json').read_text())
 head = (repo / 'mobile/assets/stage2/head.json').read_bytes()
+personal = json.loads((research / 'models/personal-filter-manifest.json').read_text())
 for name, expected in {
     'model.onnx': fp32['files']['model.onnx']['sha256'],
     'tokenizer.json': int8['files']['tokenizer.json']['sha256'],
     'head.json': hashlib.sha256(head).hexdigest(),
+    'personal-filter.json': personal['sha256'],
 }.items():
     checksum = hashlib.sha256()
     with (assets / name).open('rb') as stream:
@@ -27,8 +29,10 @@ for name, expected in {
     print(f'{name}: verified in Runner.app')
 print('App bytes:', sum(p.stat().st_size for p in app.rglob('*') if p.is_file()))
 info = plistlib.loads((app / 'Info.plist').read_bytes())
-assert info.get('CFBundleShortVersionString') == '0.8.0', 'Wrong app version'
-assert str(info.get('CFBundleVersion')) == '14', 'Wrong app build number'
+assert info.get('CFBundleShortVersionString') == '0.8.1', 'Wrong app version'
+assert str(info.get('CFBundleVersion')) == '15', 'Wrong app build number'
+assert personal['app_version'] == '0.8.1+15'
+assert personal['public_release_enabled'] is False
 assert info.get('UniverseEnglishNoticeApproved') is True
 assert info.get('UniversePersonalTestBuild') is True
 for key in ('NSMicrophoneUsageDescription', 'NSSpeechRecognitionUsageDescription', 'NSMotionUsageDescription'):

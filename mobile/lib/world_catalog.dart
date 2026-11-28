@@ -28,9 +28,10 @@ const worldCatalog = [
     'Should I listen to calm music at home?',
   ),
   WorldTopic(
+    // Preserve the v1 topic ID for saved caches; the example is short fiction.
     'read_mystery',
-    'Стоит ли мне почитать детектив дома сегодня?',
-    'Should I read a murder mystery at home tonight?',
+    'Стоит ли мне почитать небольшой рассказ дома?',
+    'Should I read a short story at home tonight?',
   ),
   WorldTopic(
     'write_poem',

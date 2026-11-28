@@ -2,3 +2,5 @@
 mobile/assets/** -text
 # The original icon manifest pins the raw bytes of this vector source as well.
 mobile/lib/aura_ui.dart -text
+# Authored training files are part of the frozen model provenance.
+research/data/personal-*.tsv -text

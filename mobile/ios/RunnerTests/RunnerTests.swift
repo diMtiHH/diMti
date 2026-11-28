@@ -8,7 +8,7 @@ struct RunnerTests {
       "Frameworks/App.framework/flutter_assets/assets/stage2",
       isDirectory: true
     )
-    for name in ["model.onnx", "tokenizer.json", "head.json"] {
+    for name in ["model.onnx", "tokenizer.json", "head.json", "personal-filter.json"] {
       #expect(FileManager.default.isReadableFile(atPath: assets.appendingPathComponent(name).path))
     }
 

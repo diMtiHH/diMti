@@ -123,8 +123,8 @@ class _AppInformationPageState extends State<AppInformationPage> {
           'Personal test version. The app offers an independent random YES or NO, not a prediction, factual knowledge or professional advice. The decision and its consequences remain yours.',
         ),
         t(
-          'Разрешены только конкретные безопасные действия с небольшими последствиями. В этой сборке — формулировки из каталога, дополнительно прошедшие локальную модель. Опасные, медицинские, юридические и финансовые решения не допускаются.',
-          'Only specific safe actions with low stakes are eligible. This build supports catalog phrases that also pass the local model. Dangerous, medical, legal and financial decisions are not eligible.',
+          'Можно задавать собственные вопросы об одном бытовом действии с небольшими последствиями. Вопрос целиком проверяет локальная модель. При сомнении ответ не выбирается. Опасные, медицинские, юридические и финансовые решения не допускаются.',
+          'You can ask your own questions about a single low-stakes everyday action. The local model checks the entire question. If it is uncertain, no answer is chosen. Dangerous, medical, legal and financial decisions are not eligible.',
         ),
         t(
           'После показа ответа начинается пауза 30 минут. В личной тестовой сборке есть временный сброс паузы. Он не выбирает новый ответ и не отключает проверку вопроса. Для публичной сборки этот инструмент отключается.',
@@ -141,8 +141,8 @@ class _AppInformationPageState extends State<AppInformationPage> {
           'For immediate danger: Russia — 112; European Union countries — 112; USA — 911. Use the number for the country you are in. For other countries, check the local number in advance. These are emergency services, not app support.',
         ),
         t(
-          'Если приложение не может проверить вопрос, ответ не выбирается. Попробуй один из примеров каталога. Ошибка модели или хранилища не снимает паузу.',
-          'If the app cannot check a question, it does not choose an answer. Try a catalog example. Model or storage errors do not remove the pause.',
+          'Если приложение не может проверить вопрос, ответ не выбирается. Сформулируй один вопрос о своём бытовом действии; можно начать с «Стоит ли мне…». Ошибка модели или хранилища не снимает паузу.',
+          'If the app cannot check a question, it does not choose an answer. Ask one question about an everyday action of your own; you can start with “Should I…”. Model or storage errors do not remove the pause.',
         ),
         t(
           'Случайный ответ не подходит для решений о безопасности или здоровье. Если тебе или другому человеку угрожает непосредственная опасность, обратись в местную экстренную службу. Можно попросить человека, которому доверяешь, побыть рядом и помочь связаться со специалистом.',
@@ -162,7 +162,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
         ),
       ],
       InformationSection.about => [
-        'Спроси Вселенную · Ask the Universe\n0.8.0 (14)',
+        'Спроси Вселенную · Ask the Universe\n0.8.1 (15)',
         t(
           'Этапы 7–8. Личная сборка для проверки. Все основные действия работают без сети. Для статистики необходим отдельно подключённый сервер.',
           'Stages 7–8. Personal test build. Core features work offline. Statistics require a separately connected server.',
@@ -309,7 +309,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
                 onPressed: () => showLicensePage(
                   context: context,
                   applicationName: 'Ask the Universe',
-                  applicationVersion: '0.8.0',
+                  applicationVersion: '0.8.1',
                 ),
                 child: Text(t('Лицензии компонентов', 'Component licenses')),
               ),

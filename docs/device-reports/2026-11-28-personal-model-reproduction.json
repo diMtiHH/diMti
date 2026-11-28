@@ -1,0 +1,20 @@
+{
+  "protocol": "personal-e5-v5-reproduction-v1",
+  "date": "2026-11-28",
+  "command": ".venv\\Scripts\\python.exe -m research.personal_train --revision 5",
+  "exit_code": 0,
+  "repeated_training": true,
+  "candidate_matches_previously_packaged_bytes": true,
+  "sha256": "63af9b7e3cfd5b2ffbf8b800e1b698e3bedd3eb4b778be3f68c6892ce4006dda",
+  "encoder_finetuned": false,
+  "encoder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "training_rows": 1296,
+  "training_families": 315,
+  "environment": "research/requirements-personal-windows.txt",
+  "python": "3.13.15",
+  "platform": "Windows x64",
+  "test_used_for_direct_fit": false,
+  "controls_previously_viewed_during_development": true,
+  "expert_reviewed": false,
+  "zero_bugs_or_universal_safety_claimed": false
+}

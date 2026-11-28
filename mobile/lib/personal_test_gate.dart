@@ -1,10 +1,9 @@
 import 'engine.dart';
 import 'release_features.dart';
 import 'session_core.dart';
-import 'world_catalog.dart';
 
-/// The research model remains frozen. Personal testing opens only an exact
-/// catalog phrase that the intact model ALSO classifies ALLOW at its threshold.
+/// Only the verified personal filter may authorize a low-stakes own action.
+/// Historical diagnostic ALLOW, a catalog match or a public build cannot.
 class PersonalTestGate {
   final Future<Reading> Function(String, String) inspect;
   final bool enabled;
@@ -17,8 +16,8 @@ class PersonalTestGate {
       if (result.outcome == Outcome.risk) return Admission.risk;
       if (personalTestBuild &&
           enabled &&
-          result.reason == 'admission_disabled' &&
-          matchWorldTopic(text, language) != null)
+          result.outcome == Outcome.held &&
+          result.reason == 'personal_allowed_v1')
         return Admission.allowed;
       return Admission.held;
     } catch (_) {

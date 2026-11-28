@@ -21,6 +21,11 @@ def main():
     if hashlib.sha256(head).hexdigest() != HEAD_SHA256:
         raise ValueError('Bundled classifier checksum mismatch')
     revision = json.loads(head)['encoder_revision']
+    personal = json.loads((ROOT / 'models/personal-filter-manifest.json').read_text())
+    verify_file(ASSETS / personal['file'], personal)
+    if personal['encoder_revision'] != revision or personal['public_release_enabled'] is not False:
+        raise ValueError('Incompatible personal classifier')
+    print(f'{personal["file"]}: verified ({personal["size"]} bytes)')
     for manifest_file, name in [('e5-fp32-manifest.json', 'model.onnx'),
                                 ('e5-manifest.json', 'tokenizer.json')]:
         manifest = json.loads((ROOT / 'models' / manifest_file).read_text())

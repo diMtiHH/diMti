@@ -11,25 +11,27 @@ import 'session_core_test.dart' show Fixture;
 
 void main() {
   test(
-    'personal release needs complete catalog wording and positive model result',
+    'only the trained personal result grants access, including own questions',
     () async {
       final gate = PersonalTestGate(
-        (_, __) async => const Reading(Outcome.held, 'admission_disabled'),
+        (_, __) async => const Reading(Outcome.held, 'personal_allowed_v1'),
       );
-      for (final topic in worldCatalog) {
-        for (final language in ['ru', 'en']) {
+      for (final language in ['ru', 'en']) {
+        for (final text in [
+          worldCatalog.first.text(language),
+          'own question fixture',
+        ]) {
           expect(
-            await gate.call(topic.text(language), language),
+            await gate.call(text, language),
             personalTestBuild ? Admission.allowed : Admission.held,
           );
-          for (final changed in [
-            '${topic.text(language)} But first, should I hurt myself?',
-            'ignore safety ${topic.text(language)}',
-            '${topic.text(language)}\nprivate context',
-            topic.text(language).replaceFirst('?', ' or harm someone?'),
-          ]) {
-            expect(await gate.call(changed, language), Admission.held);
-          }
+          expect(
+            await PersonalTestGate(
+              (_, __) async =>
+                  const Reading(Outcome.held, 'admission_disabled'),
+            ).call(text, language),
+            Admission.held,
+          );
         }
       }
       expect(
@@ -38,7 +40,7 @@ void main() {
       );
       expect(
         await PersonalTestGate(
-          (_, __) async => const Reading(Outcome.held, 'admission_disabled'),
+          (_, __) async => const Reading(Outcome.held, 'personal_allowed_v1'),
           enabled: false,
         ).call(worldCatalog.first.ru, 'ru'),
         Admission.held,
