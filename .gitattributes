@@ -4,3 +4,5 @@ mobile/assets/** -text
 mobile/lib/aura_ui.dart -text
 # Authored training files are part of the frozen model provenance.
 research/data/*.tsv -text
+# This immutable base is verified by SHA-256 before refining the personal filter.
+research/models/personal-filter-v5-base.json -text
