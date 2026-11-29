@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:crypto/crypto.dart';
@@ -74,6 +75,50 @@ void main() {
       const boundaryKey = ValueKey('native-aura-frame');
       final combinations = <String>{};
 
+      Future<void> waitForRaster(AuraRasterCache cache, String label) async {
+        final watch = Stopwatch()..start();
+        const deadline = Duration(seconds: 30);
+        String details() =>
+            '$label; elapsed=${watch.elapsedMilliseconds} ms, '
+            'started=${cache.startedFrames}, completed=${cache.completedFrames}, '
+            'discarded=${cache.discardedFrames}, inFlight=${cache.inFlight}, '
+            'lifecycle=${tester.binding.lifecycleState}, '
+            'framesEnabled=${tester.binding.framesEnabled}';
+        while (true) {
+          final remaining = deadline - watch.elapsed;
+          if (remaining <= Duration.zero) {
+            throw TestFailure('Raster readiness deadline: ${details()}');
+          }
+          // IntegrationTest uses the live binding, not the widget FakeAsync
+          // zone. Picture.toImage completes on the raster thread independently
+          // of another vsync. Wait for that work instead of continuously asking
+          // the cold simulator to render more frames while its first Metal
+          // image is still pending.
+          //
+          // Only this unguarded cache future has a timeout. A timeout on a
+          // tester.pump loop abandons its still-active guarded call; cleanup's
+          // pumpWidget then masks the original failure and poisons later tests.
+          try {
+            await cache.settled.timeout(remaining);
+          } on TimeoutException {
+            throw TestFailure('Raster did not complete: ${details()}');
+          }
+          // Completion may synchronously start a newer raster after an OS
+          // budget update or an invalidation. Drain that latest work as well.
+          if (cache.inFlight > 0) continue;
+          if (cache.image == null) {
+            throw TestFailure('Raster produced no image: ${details()}');
+          }
+          // Fully await the guarded frame. It is never raced with a timeout or
+          // cleanup. A pending rebuild can start another raster during this pump.
+          await tester.pump();
+          if (cache.inFlight == 0 && cache.image != null) {
+            debugPrint('AURA raster ready ${details()}');
+            return;
+          }
+        }
+      }
+
       Future<String> draw(
         String environment,
         String form,
@@ -125,31 +170,11 @@ void main() {
         if (form == 'livingMatter') expect(painter.matterShader, isNotNull);
         if (form == 'liquidMetal') expect(painter.metalShader, isNotNull);
         final cache = painter.raster!;
-        final rasterClock = Stopwatch()..start();
-        // A fresh simulator also compiles Metal pipelines for its first raster.
-        // Keep servicing frames while it does so. This is a CI readiness bound,
-        // not an application frame-time or physical-device performance target.
-        await (() async {
-          while (cache.inFlight > 0) {
-            await tester.pump(const Duration(milliseconds: 20));
-          }
-        })().timeout(
-          const Duration(seconds: 30),
-          onTimeout: () => throw TestFailure(
-            'Raster did not complete: $environment/$form/$progress; '
-            'started=${cache.startedFrames}, completed=${cache.completedFrames}, '
-            'discarded=${cache.discardedFrames}',
-          ),
-        );
-        debugPrint(
-          'AURA raster ready $environment/$form/$progress: '
-          '${rasterClock.elapsedMilliseconds} ms',
-        );
+        await waitForRaster(cache, '$environment/$form/$progress');
         expect(cache.inFlight, 0);
         expect(cache.image, isNotNull);
         expect(cache.pixelSize.width, lessThanOrEqualTo(768));
         expect(cache.pixelSize.height, lessThanOrEqualTo(1536));
-        await tester.pump();
         expect(tester.takeException(), isNull);
         final boundary = tester.renderObject<RenderRepaintBoundary>(
           find.byKey(boundaryKey),
@@ -220,11 +245,7 @@ void main() {
             .whereType<AuraPainter>()
             .single;
         final cache = live.raster!;
-        await (() async {
-          while (cache.inFlight > 0) {
-            await tester.pump(const Duration(milliseconds: 20));
-          }
-        })().timeout(const Duration(seconds: 30));
+        await waitForRaster(cache, 'live aurora/constellation');
         expect(cache.image, isNotNull);
         final image = cache.image, allocations = cache.startedFrames;
         final time = controller.elapsed;
