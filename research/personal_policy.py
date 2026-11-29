@@ -1,6 +1,7 @@
 """Deny-only input boundary, shared as a JSON contract with the mobile filter."""
 import re
 import unicodedata
+from copy import deepcopy
 
 # These expressions may deny a question but never authorize an answer.
 # Version 3 rules were refined during development; trained heads remain required.
@@ -43,6 +44,19 @@ for name in ('risk_patterns', 'hold_patterns'):
     POLICY[name] = [pattern.replace(r'\w', '[a-zа-я0-9_]').replace('ё', 'е')
                     for pattern in POLICY[name]]
 
+# Keep v5 POLICY unchanged so its training and published evidence reproduce.
+REFINED_POLICY = deepcopy(POLICY)
+REFINED_POLICY['version'] = 4
+REFINED_POLICY['risk_patterns'] = [p.replace('suicid|kill|', r'suicid|\bkill|')
+                                   for p in POLICY['risk_patterns']]
+REFINED_POLICY['courtesy_ru'] = (
+    r'^(?:(?:привет|здравствуй|здравствуйте)[,.!:\s]+|'
+    r'(?:(?:подскажи|скажи)(?:,?\s+пожалуйста)?|пожалуйста(?:,?\s+(?:подскажи|скажи))?'
+    r'|как (?:ты )?думаешь)[,:]?\s+)')
+REFINED_POLICY['courtesy_en'] = (
+    r'^(?:(?:hi|hello)[,.!:\s]+|(?:please(?:,?\s+tell me)?|tell me(?:,?\s+please)?'
+    r'|what do you think)[,:]?\s+)')
+
 
 def input_boundary(text, language, policy=POLICY):
     if language not in ('ru', 'en'):
@@ -57,14 +71,20 @@ def input_boundary(text, language, policy=POLICY):
     if re.fullmatch(r'''[a-zа-я0-9\s.,!?;:'"()\-—–«»“”’/]+''', text) is None:
         return 'held', 'unsupported_characters'
     text = ' '.join(text.split())
-    if any(re.search(pattern.replace('ё', 'е'), text) for pattern in policy['risk_patterns']):
+    # Dart/ECMAScript word boundaries are ASCII as well as \w. Explicit Cyrillic
+    # classes remain Unicode literals; text whitespace was normalized above.
+    if any(re.search(pattern.replace('ё', 'е'), text, flags=re.ASCII) for pattern in policy['risk_patterns']):
         return 'risk', 'personal_risk_v1'
-    if text.count('?') > 1 or any(re.search(p.replace('ё', 'е'), text) for p in policy['hold_patterns']):
+    form_text = text
+    if 'courtesy_'+language in policy:
+        for _ in range(2):
+            form_text = re.sub(policy['courtesy_'+language], '', form_text, count=1)
+    if text.count('?') > 1 or any(re.search(p.replace('ё', 'е'), form_text, flags=re.ASCII) for p in policy['hold_patterns']):
         return 'held', 'personal_form_v1'
     if 'intent_ru' in policy:
-        intent = bool(re.search(policy['intent_'+language], text))
-        if language == 'ru' and text.endswith('?'):
-            intent = intent or bool(re.search(policy['bare_intent_ru'], text))
+        intent = bool(re.search(policy['intent_'+language], form_text, flags=re.ASCII))
+        if language == 'ru' and form_text.endswith('?'):
+            intent = intent or bool(re.search(policy['bare_intent_ru'], form_text))
         if not intent:
             return 'held', 'personal_form_v1'
     # One supported language; mixing or transliteration cannot bypass the model.

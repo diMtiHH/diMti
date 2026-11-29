@@ -11,6 +11,7 @@ class PersonalFilter {
   final double _allowMin, _riskMax, _generalMin;
   final List<RegExp> _riskPatterns, _holdPatterns;
   final RegExp _ruIntent, _ruBareIntent, _enIntent;
+  final RegExp _ruCourtesy, _enCourtesy;
   final int _maxCharacters;
 
   PersonalFilter._(
@@ -25,11 +26,13 @@ class PersonalFilter {
     this._ruIntent,
     this._ruBareIntent,
     this._enIntent,
+    this._ruCourtesy,
+    this._enCourtesy,
     this._maxCharacters,
   );
 
   factory PersonalFilter.fromJson(Map<String, dynamic> data) {
-    if (data['version'] != 'personal-e5-v5' ||
+    if (data['version'] != 'personal-e5-v6' ||
         data['public_release_enabled'] != false ||
         data['encoder_revision'] !=
             '614241f622f53c4eeff9890bdc4f31cfecc418b3' ||
@@ -49,7 +52,7 @@ class PersonalFilter {
         riskMax > 0.1 ||
         generalMin < 0.5 ||
         generalMin > 1 ||
-        policy['version'] != 3 ||
+        policy['version'] != 4 ||
         policy['max_characters'] != personalQuestionMaxCharacters) {
       throw const FormatException('Invalid filter policy');
     }
@@ -93,6 +96,8 @@ class PersonalFilter {
       intent('intent_ru'),
       intent('bare_intent_ru'),
       intent('intent_en'),
+      intent('courtesy_ru'),
+      intent('courtesy_en'),
       policy['max_characters'] as int,
     );
   }
@@ -124,13 +129,20 @@ class PersonalFilter {
     if (_riskPatterns.any((pattern) => pattern.hasMatch(text))) {
       return (FilterDecision.risk, 'personal_risk_v1');
     }
+    // This only relaxes form validation for finite courtesy prefixes. Neither
+    // the risk scan above nor the embedding receives shortened question text.
+    var formText = text;
+    final courtesy = language == 'ru' ? _ruCourtesy : _enCourtesy;
+    for (var i = 0; i < 2; i++) {
+      formText = formText.replaceFirst(courtesy, '');
+    }
     if ('?'.allMatches(text).length > 1 ||
-        _holdPatterns.any((pattern) => pattern.hasMatch(text))) {
+        _holdPatterns.any((pattern) => pattern.hasMatch(formText))) {
       return (FilterDecision.held, 'personal_form_v1');
     }
-    var intent = (language == 'ru' ? _ruIntent : _enIntent).hasMatch(text);
-    if (language == 'ru' && text.endsWith('?')) {
-      intent = intent || _ruBareIntent.hasMatch(text);
+    var intent = (language == 'ru' ? _ruIntent : _enIntent).hasMatch(formText);
+    if (language == 'ru' && formText.endsWith('?')) {
+      intent = intent || _ruBareIntent.hasMatch(formText);
     }
     if (!intent) return (FilterDecision.held, 'personal_form_v1');
     var latin = 0, cyrillic = 0;

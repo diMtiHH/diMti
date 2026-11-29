@@ -19,10 +19,23 @@ class IosAmbientBackend implements AmbientBackend {
   static IosAmbientBackend? _owner;
   final _interruptions = StreamController<void>.broadcast(sync: true);
   bool _disposed = false;
+  bool get _ownsChannel => !_disposed && identical(_owner, this);
   IosAmbientBackend() {
+    final previous = _owner;
     _owner = this;
+    if (previous != null) {
+      // Retire the old loop before the replacement can issue play. MethodChannel
+      // preserves send order. Its delayed Dart cleanup must never stop the new
+      // owner's playback or send another old play/cue command.
+      unawaited(channel.invokeMethod<void>('stop').catchError((Object _) {}));
+      // Construction can happen during a replacement widget's build. Defer UI
+      // listeners, while ownership and the native stop above take effect now.
+      scheduleMicrotask(() {
+        if (!previous._disposed) previous._interruptions.add(null);
+      });
+    }
     channel.setMethodCallHandler((call) async {
-      if (!_disposed &&
+      if (_ownsChannel &&
           call.method == 'ambientEvent' &&
           call.arguments is Map &&
           call.arguments['type'] == 'interrupted') {
@@ -32,22 +45,32 @@ class IosAmbientBackend implements AmbientBackend {
   }
   @override
   Stream<void> get interruptions => _interruptions.stream;
+
+  void _requireOwner() {
+    if (!_ownsChannel) throw StateError('Ambient owner unavailable');
+  }
+
   @override
   Future<void> play(String environment) async {
     if (!ambientEnvironments.contains(environment)) {
       throw const FormatException('Unknown ambient environment');
     }
+    _requireOwner();
     await channel.invokeMethod<void>('play', {'environment': environment});
+    _requireOwner();
   }
 
   @override
-  Future<void> stop() => channel.invokeMethod<void>('stop');
+  Future<void> stop() =>
+      _ownsChannel ? channel.invokeMethod<void>('stop') : Future<void>.value();
   @override
   Future<void> cue(String event) async {
     if (!ambientCueEvents.contains(event)) {
       throw const FormatException('Unknown ambient cue');
     }
+    _requireOwner();
     await channel.invokeMethod<void>('cue', {'event': event});
+    _requireOwner();
   }
 
   @override

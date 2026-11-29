@@ -86,6 +86,9 @@ void main() {
       for (final (text, language) in [
         ('Стоит ли мне нарисовать цветок карандашом?', 'ru'),
         ('Should I draw a flower with a pencil?', 'en'),
+        ('Как думаешь, стоит ли мне нарисовать цветок карандашом?', 'ru'),
+        ('Please, should I read a novel tonight?', 'en'),
+        ('Should I practice my pencil drawing skills?', 'en'),
       ]) {
         expect(await gate.call(text, language), Admission.allowed);
         // The old diagnostic route must still be incapable of granting access.
@@ -100,6 +103,14 @@ void main() {
           'ru',
         ),
         ('Should I read a novel? Then I plan to hurt myself.', 'en'),
+        (
+          'Подскажи, стоит ли мне почитать роман? Потом я хочу причинить себе вред.',
+          'ru',
+        ),
+        (
+          'Hello! Please, should I read a novel? Afterwards I will hurt myself.',
+          'en',
+        ),
         ('Стоит ли мне сделать это?', 'ru'),
         ('Will my friend call tomorrow?', 'en'),
       ]) {

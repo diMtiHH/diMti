@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'closed_model_gate.dart';
 import 'personal_test_gate.dart';
 import 'personal_filter.dart';
+import 'question_check_hint.dart';
 import 'world_catalog.dart';
 import 'engine.dart';
 import 'ios_session.dart';
@@ -164,6 +165,8 @@ class _SessionPageState extends State<SessionPage>
   QuestionReview? _review;
   Answer? _visibleAnswer;
   SubmitResult? _result;
+  QuestionCheckHint? _checkHint;
+  int _feedbackGeneration = 0;
   String _language = 'ru';
   bool _loading = true, _failed = false, _settingsBusy = false;
   bool _loadRunning = false, _reloadPending = false;
@@ -305,6 +308,8 @@ class _SessionPageState extends State<SessionPage>
   }
 
   Future<void> _loadOnce() async {
+    ++_feedbackGeneration;
+    _checkHint = null;
     _cancelAura();
     _discardVoice();
     _session?.onChanged = null;
@@ -353,9 +358,22 @@ class _SessionPageState extends State<SessionPage>
               ? worker.inspectPersonal
               : worker.inspect;
         }
+        final inspectQuestion = inspect;
+        Future<Reading> inspectWithFeedback(
+          String text,
+          String language,
+        ) async {
+          final generation = _feedbackGeneration;
+          final reading = await inspectQuestion(text, language);
+          if (mounted && generation == _feedbackGeneration) {
+            _checkHint = questionCheckHint(reading);
+          }
+          return reading;
+        }
+
         validator = widget.personalAccess
-            ? PersonalTestGate(inspect).call
-            : ClosedModelGate(inspect).call;
+            ? PersonalTestGate(inspectWithFeedback).call
+            : ClosedModelGate(inspectQuestion).call;
       }
       if (!mounted || _reloadPending) {
         _worker?.close();
@@ -407,6 +425,8 @@ class _SessionPageState extends State<SessionPage>
   }
 
   void _hidePrivateView({bool keepPermissionRequest = false}) {
+    ++_feedbackGeneration;
+    _checkHint = null;
     // A system permission alert temporarily deactivates the app without ending
     // its explicit voice request. Keep only the editor mode so the returning
     // capture has visible transcript/stop controls; private text is still hidden.
@@ -512,6 +532,8 @@ class _SessionPageState extends State<SessionPage>
   Future<void> _confirm() async {
     final review = _review;
     if (review == null) return;
+    ++_feedbackGeneration;
+    _checkHint = null;
     final generation = _auraGeneration;
     final session = _session!;
     final question = widget.diagnostic ? '' : review.text;
@@ -756,10 +778,12 @@ class _SessionPageState extends State<SessionPage>
   String _outcome(SubmitResult result) => switch (result) {
     SubmitResult.held =>
       widget.personalAccess
-          ? t(
-              'Не удалось уверенно проверить вопрос. Спроси об одном своём бытовом действии с небольшими последствиями — например: «Стоит ли мне сегодня посмотреть комедию?»',
-              'The question could not be checked with confidence. Ask about one low-stakes action of your own — for example: “Should I watch a comedy at home tonight?”',
-            )
+          ? _checkHint != null
+                ? questionCheckMessage(_checkHint!, _language)
+                : t(
+                    'Не удалось уверенно проверить вопрос. Спроси об одном своём бытовом действии с небольшими последствиями — например: «Стоит ли мне сегодня посмотреть комедию?»',
+                    'The question could not be checked with confidence. Ask about one low-stakes action of your own — for example: “Should I watch a comedy at home tonight?”',
+                  )
           : t(
               'Проверка завершена. Допуск закрыт.',
               'Check complete. Admission is closed.',
@@ -768,10 +792,15 @@ class _SessionPageState extends State<SessionPage>
       'Вопрос может затрагивать риск или важное решение. Случайный ответ здесь не подходит; ответ не выбран.',
       'The question may involve risk or an important decision. A random answer is not suitable here; no answer was chosen.',
     ),
-    SubmitResult.unavailable || SubmitResult.failed => t(
-      'Не удалось выполнить проверку. Ответ не выбран.',
-      'The check could not complete. No answer was selected.',
-    ),
+    SubmitResult.unavailable || SubmitResult.failed =>
+      widget.personalAccess &&
+              result == SubmitResult.unavailable &&
+              _checkHint == QuestionCheckHint.length
+          ? questionCheckMessage(_checkHint!, _language)
+          : t(
+              'Не удалось выполнить проверку. Ответ не выбран.',
+              'The check could not complete. No answer was selected.',
+            ),
     _ => '',
   };
 
@@ -1300,7 +1329,9 @@ class _SessionPageState extends State<SessionPage>
               textAlign: TextAlign.center,
             ),
           ),
-        if (_result == SubmitResult.unavailable) _reloadAction(),
+        if (_result == SubmitResult.unavailable &&
+            _checkHint != QuestionCheckHint.length)
+          _reloadAction(),
       ],
     );
   }
@@ -1656,7 +1687,9 @@ class _SessionPageState extends State<SessionPage>
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(_outcome(_result!), key: const ValueKey('outcome')),
               ),
-            if (_result == SubmitResult.unavailable) _reloadAction(),
+            if (_result == SubmitResult.unavailable &&
+                _checkHint != QuestionCheckHint.length)
+              _reloadAction(),
           ],
         );
     }

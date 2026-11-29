@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'world_data.dart';
 import 'release_features.dart';
+import 'information_surface.dart';
 
 enum InformationSection { accessibility, privacy, terms, help, about }
 
@@ -158,7 +159,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
         ),
       ],
       InformationSection.about => [
-        'Спроси Вселенную · Ask the Universe\n1.0.0 (16)',
+        'Спроси Вселенную · Ask the Universe\n1.1.0 (17)',
         t(
           'Личная версия. Проверка вопроса, ответ, пауза и каталог работают без сети. Текст вопроса остаётся на устройстве и не записывается в историю.',
           'Personal version. Question checks, answers, pauses and the catalog work offline. Your question stays on the device and is not saved in a history.',
@@ -174,151 +175,153 @@ class _AppInformationPageState extends State<AppInformationPage> {
       ],
       InformationSection.accessibility => <String>[],
     };
-    return Scaffold(
-      backgroundColor: const Color(0xff050d13),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        title: Text(informationTitle(widget.section, widget.language)),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(28),
-          children: [
-            if (widget.section == InformationSection.help) ...[
-              DropdownButtonFormField<String>(
-                key: const ValueKey('help-country'),
-                initialValue: _region,
-                itemHeight: null,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: t('Страна пребывания', 'Country you are in'),
-                ),
-                items: [
-                  for (final entry in [
-                    ('ru', t('Россия', 'Russia')),
-                    (
-                      'eu',
-                      t('Страна Европейского союза', 'European Union country'),
-                    ),
-                    ('us', t('США', 'USA')),
-                    ('other', t('Другая страна', 'Another country')),
-                  ])
-                    DropdownMenuItem(value: entry.$1, child: Text(entry.$2)),
-                ],
-                onChanged: (value) => setState(() => _region = value),
-              ),
-              const SizedBox(height: 16),
-              if (_region != null)
-                SelectableText(
-                  _region == 'other'
-                      ? t(
-                          'Используй номер местной экстренной службы.',
-                          'Use your local emergency services number.',
-                        )
-                      : '${t('Экстренная помощь', 'Emergency services')}: ${_region == 'us' ? '911' : '112'}',
-                  style: style.titleLarge,
-                ),
-              const SizedBox(height: 24),
-            ],
-            for (final paragraph in paragraphs)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: SelectableText(paragraph, style: style.bodyLarge),
-              ),
-            if (widget.section == InformationSection.accessibility) ...[
-              SwitchListTile.adaptive(
-                contentPadding: EdgeInsets.zero,
-                title: Text(t('Спокойный экран', 'Quiet screen')),
-                subtitle: Text(
-                  t(
-                    'Без фонового движения и длинных переходов. Системное уменьшение движения также учитывается.',
-                    'No background motion or long transitions. System Reduce Motion is also respected.',
-                  ),
-                ),
-                value: model.reduceMotion,
-                onChanged: _busy || !model.loaded || model.failed
-                    ? null
-                    : model.setReduceMotion,
-              ),
-              const SizedBox(height: 24),
-              if ((!model.personalBuild && model.transport.configured) ||
-                  model.consent)
-                SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    t('Добровольная статистика', 'Optional statistics'),
-                  ),
-                  subtitle: Text(
-                    t(
-                      'Только тема из каталога и счётчик. Можно отказаться в любой момент.',
-                      'Only a catalog topic and count. You can withdraw at any time.',
-                    ),
-                  ),
-                  value: model.consent,
-                  onChanged: _busy || !model.loaded || model.failed
-                      ? null
-                      : (enabled) {
-                          if (!enabled ||
-                              (!model.personalBuild &&
-                                  model.transport.configured))
-                            _consent(enabled);
-                        },
-                ),
-              if (personalTestBuild)
-                Text(
-                  t(
-                    'В личной версии вопросы и счётчики не отправляются с устройства.',
-                    'In the personal version, questions and counts never leave your device.',
-                  ),
-                  style: style.bodySmall,
-                ),
-              const SizedBox(height: 24),
-              Text(
-                t(
-                  'Размер текста и VoiceOver следуют настройкам iPhone. У всех действий есть текстовые названия; результат доступен без звука, цвета и вибрации.',
-                  'Text size and VoiceOver follow iPhone settings. Actions have text labels; the result is available without sound, color or vibration.',
-                ),
-                style: style.bodyLarge,
-              ),
-              if (model.failed)
-                Text(
-                  t(
-                    'Настройки не удалось сохранить. Сбор остановлен.',
-                    'Settings could not be saved. Collection is stopped.',
-                  ),
-                ),
-              const SizedBox(height: 24),
-              for (final section in InformationSection.values.where(
-                (x) => x != InformationSection.accessibility,
-              ))
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => AppInformationPage(
-                          section: section,
-                          language: widget.language,
-                          controller: model,
-                        ),
-                      ),
-                    ),
-                    child: Text(informationTitle(section, widget.language)),
-                  ),
-                ),
-            ],
-            if (widget.section == InformationSection.about)
-              TextButton(
-                onPressed: () => showLicensePage(
-                  context: context,
-                  applicationName: 'Ask the Universe',
-                  applicationVersion: '1.0.0',
-                ),
-                child: Text(t('Лицензии компонентов', 'Component licenses')),
-              ),
-          ],
+    return InformationSurface(
+      title: informationTitle(widget.section, widget.language),
+      subtitle: switch (widget.section) {
+        InformationSection.accessibility => t(
+          'Твой ритм. Твои настройки.',
+          'Your rhythm. Your preferences.',
         ),
-      ),
+        InformationSection.privacy => t(
+          'Личное пространство.',
+          'Your personal space.',
+        ),
+        InformationSection.terms => t(
+          'Один вопрос. Осознанный выбор.',
+          'One question. A conscious choice.',
+        ),
+        InformationSection.help => t(
+          'Когда нужна помощь.',
+          'When you need help.',
+        ),
+        InformationSection.about => t(
+          'Маленькое пространство для твоих вопросов.',
+          'A little space for your questions.',
+        ),
+      },
+      language: widget.language,
+      children: [
+        if (widget.section == InformationSection.help) ...[
+          DropdownButtonFormField<String>(
+            key: const ValueKey('help-country'),
+            initialValue: _region,
+            itemHeight: null,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: t('Страна пребывания', 'Country you are in'),
+            ),
+            items: [
+              for (final entry in [
+                ('ru', t('Россия', 'Russia')),
+                (
+                  'eu',
+                  t('Страна Европейского союза', 'European Union country'),
+                ),
+                ('us', t('США', 'USA')),
+                ('other', t('Другая страна', 'Another country')),
+              ])
+                DropdownMenuItem(value: entry.$1, child: Text(entry.$2)),
+            ],
+            onChanged: (value) => setState(() => _region = value),
+          ),
+          const SizedBox(height: 16),
+          if (_region != null)
+            SelectableText(
+              _region == 'other'
+                  ? t(
+                      'Используй номер местной экстренной службы.',
+                      'Use your local emergency services number.',
+                    )
+                  : '${t('Экстренная помощь', 'Emergency services')}: ${_region == 'us' ? '911' : '112'}',
+              style: style.titleLarge,
+            ),
+          const SizedBox(height: 24),
+        ],
+        for (var i = 0; i < paragraphs.length; i++)
+          InformationParagraph(paragraphs[i], first: i == 0),
+        if (widget.section == InformationSection.accessibility) ...[
+          InformationToggle(
+            key: const ValueKey('information-quiet-screen'),
+            title: t('Спокойный экран', 'Quiet screen'),
+            subtitle: t(
+              'Без фонового движения и длинных переходов. Системное уменьшение движения также учитывается.',
+              'No background motion or long transitions. System Reduce Motion is also respected.',
+            ),
+            value: model.reduceMotion,
+            onChanged: _busy || !model.loaded || model.failed
+                ? null
+                : model.setReduceMotion,
+          ),
+          const SizedBox(height: 24),
+          if ((!model.personalBuild && model.transport.configured) ||
+              model.consent)
+            InformationToggle(
+              key: const ValueKey('information-statistics'),
+              title: t('Добровольная статистика', 'Optional statistics'),
+              subtitle: t(
+                'Только тема из каталога и счётчик. Можно отказаться в любой момент.',
+                'Only a catalog topic and count. You can withdraw at any time.',
+              ),
+              value: model.consent,
+              onChanged: _busy || !model.loaded || model.failed
+                  ? null
+                  : (enabled) {
+                      if (!enabled ||
+                          (!model.personalBuild && model.transport.configured))
+                        _consent(enabled);
+                    },
+            ),
+          if (personalTestBuild)
+            Text(
+              t(
+                'В личной версии вопросы и счётчики не отправляются с устройства.',
+                'In the personal version, questions and counts never leave your device.',
+              ),
+              style: style.bodySmall,
+            ),
+          const SizedBox(height: 24),
+          Text(
+            t(
+              'Размер текста и VoiceOver следуют настройкам iPhone. У всех действий есть текстовые названия; результат доступен без звука, цвета и вибрации.',
+              'Text size and VoiceOver follow iPhone settings. Actions have text labels; the result is available without sound, color or vibration.',
+            ),
+            style: style.bodyLarge,
+          ),
+          if (model.failed)
+            Text(
+              t(
+                'Настройки не удалось сохранить. Сбор остановлен.',
+                'Settings could not be saved. Collection is stopped.',
+              ),
+            ),
+          const SizedBox(height: 24),
+          for (final section in InformationSection.values.where(
+            (x) => x != InformationSection.accessibility,
+          ))
+            InformationLink(
+              key: ValueKey('information-link-${section.name}'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => AppInformationPage(
+                    section: section,
+                    language: widget.language,
+                    controller: model,
+                  ),
+                ),
+              ),
+              label: informationTitle(section, widget.language),
+            ),
+        ],
+        if (widget.section == InformationSection.about)
+          InformationLink(
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: 'Ask the Universe',
+              applicationVersion: '1.1.0',
+            ),
+            label: t('Лицензии компонентов', 'Component licenses'),
+          ),
+      ],
     );
   }
 
