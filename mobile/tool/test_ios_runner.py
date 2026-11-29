@@ -33,6 +33,7 @@ class IOSCommandRunner(unittest.TestCase):
         finished = self.output / 'finished'
         child = '''
 from pathlib import Path
+import os
 import sys
 import time
 ready, release, finished = map(Path, sys.argv[1:])
@@ -44,6 +45,11 @@ while not release.exists() and time.monotonic() < deadline:
 print('descendant still alive after parent exit', flush=True)
 sys.stdout.close()
 sys.stderr.close()
+# Standard Python streams use closefd=False. Closing their wrappers alone can
+# leave the inherited Windows file handles alive until process shutdown. The
+# marker must acknowledge OS descriptor release, not merely the final print.
+os.close(1)
+os.close(2)
 finished.touch()
 '''
         parent = '''

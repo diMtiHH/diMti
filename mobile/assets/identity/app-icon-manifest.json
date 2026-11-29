@@ -2,7 +2,7 @@
   "protocol": "aura13-original-vector-icon-v1",
   "origin": "Original four-ray energy mark drawn by AuraIconPainter; no external image or font glyph",
   "vector_source": "mobile/lib/aura_ui.dart",
-  "vector_source_sha256": "fa71556615aecabad489b52b52d719365ea322eaa8311621a247b4a787b5c77f",
+  "vector_source_sha256": "030b0c91b46643ec208f90f2ee9201a69a0f90a13c3ff80f35f131de066e3d24",
   "composition_source": "mobile/test/aura_ui_test.dart",
   "source_render_sha256": "1fb1271bd82fa377be76c7ad720888650da3627520e3cd52807385ceb453d53b",
   "export_script": "mobile/tool/prepare_aura_app_icon.py",

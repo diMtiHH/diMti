@@ -69,7 +69,25 @@ class GatedShellBackend extends TestBackend {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   var shadersReady = false;
+  setUpAll(() async {
+    // Layout checks need the shipped letter widths, not the square Ahem test
+    // glyphs, especially the two-line identity beside the settings control.
+    for (final family in ['Cormorant Garamond', 'Literata', 'Manrope']) {
+      final font = FontLoader(family);
+      final prefix = family.replaceAll(' ', '');
+      for (final weight in [
+        if (family == 'Cormorant Garamond') 'Light',
+        'Regular',
+        'Medium',
+        if (family != 'Manrope') 'SemiBold',
+      ]) {
+        font.addFont(rootBundle.load('assets/fonts/$prefix-$weight.ttf'));
+      }
+      await font.load();
+    }
+  });
   setUp(() {
     final binding = TestWidgetsFlutterBinding.ensureInitialized();
     resumeApp(binding);
@@ -183,15 +201,20 @@ void main() {
   );
 
   testWidgets(
-    'a 40-character nickname stays centered and limited to two lines',
+    'a 40-character nickname stays centered and fully readable in compact scrolling layout',
     (tester) async {
       final fixture = ShellFixture(name: 'Щ' * 40);
       await show(tester, fixture, size: const Size(320, 568), scale: 1.8);
       final finder = find.byKey(const ValueKey('main-greeting'));
       final text = tester.widget<Text>(finder);
       expect(text.textAlign, TextAlign.center);
-      expect(text.maxLines, 2);
-      expect(text.overflow, TextOverflow.ellipsis);
+      expect(text.maxLines, isNull);
+      expect(text.overflow, TextOverflow.visible);
+      expect(text.data, 'Привет, ${'Щ' * 40}');
+      expect(
+        find.byKey(const ValueKey('compact-universe-scroll')),
+        findsOneWidget,
+      );
       expect(tester.getRect(finder).center.dx, closeTo(160, .1));
       expect(tester.takeException(), isNull);
       await clean(tester);
@@ -308,12 +331,28 @@ void main() {
     (tester) async {
       for (final language in ['ru', 'en']) {
         final fixture = ShellFixture(language: language);
-        await show(tester, fixture, size: const Size(320, 568), scale: 1.8);
+        tester.view.padding = const FakeViewPadding(top: 59, bottom: 34);
+        addTearDown(tester.view.resetPadding);
+        addTearDown(tester.view.resetViewInsets);
+        await show(tester, fixture, size: const Size(320, 568), scale: 2);
         await tap(tester, find.byType(AuraTouchSurface));
         await tester.enterText(
           find.byType(TextField),
           'A sufficiently long synthetic question to wrap on a small screen',
         );
+        await frames(tester);
+        tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+        await frames(tester);
+        final panel = tester.getRect(
+          find.byKey(const ValueKey('question-panel')),
+        );
+        final identity = tester.getRect(
+          find.text(
+            language == 'ru' ? 'Спроси\nВселенную' : 'Ask the\nUniverse',
+          ),
+        );
+        expect(panel.top, greaterThanOrEqualTo(identity.bottom));
+        tester.view.resetViewInsets();
         await frames(tester);
         await tap(
           tester,
@@ -332,27 +371,6 @@ void main() {
   testWidgets(
     'capture actual AURA home input confirmation and world with bundled fonts and shaders',
     (tester) async {
-      await tester.runAsync(() async {
-        for (final family in ['Cormorant Garamond', 'Literata']) {
-          final font = FontLoader(family);
-          final prefix = family.replaceAll(' ', '');
-          final weights = [
-            if (family == 'Cormorant Garamond') 'Light',
-            'Regular',
-            'Medium',
-            'SemiBold',
-          ];
-          for (final weight in weights) {
-            font.addFont(rootBundle.load('assets/fonts/$prefix-$weight.ttf'));
-          }
-          await font.load();
-        }
-        final body = FontLoader('Manrope');
-        for (final weight in ['Regular', 'Medium']) {
-          body.addFont(rootBundle.load('assets/fonts/Manrope-$weight.ttf'));
-        }
-        await body.load();
-      });
       final fixture = ShellFixture();
       await show(tester, fixture);
       Future<void> capture(String name) async {

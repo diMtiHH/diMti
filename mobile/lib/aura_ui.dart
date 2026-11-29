@@ -56,6 +56,119 @@ class AuraBrandMark extends StatelessWidget {
       AuraIcon(kind: AuraIconKind.brand, size: size, color: color);
 }
 
+/// One quiet action language for entry, questions and secondary screens.
+/// The line and vector arrow remain crisp at the device's native resolution.
+class AuraAction extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final Color? accent;
+  final bool primary, arrow;
+  const AuraAction({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.accent,
+    this.primary = true,
+    this.arrow = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = accent ?? CosmicPalette.accent;
+    final content = Row(
+      children: [
+        Expanded(child: Text(label, textAlign: TextAlign.start)),
+        if (arrow) ...[
+          const SizedBox(width: 18),
+          AuraIcon(
+            kind: AuraIconKind.arrowRight,
+            size: 22,
+            color: onPressed == null ? color.withValues(alpha: .35) : color,
+          ),
+        ],
+      ],
+    );
+    final style = TextButton.styleFrom(
+      foregroundColor: primary ? CosmicPalette.white : CosmicPalette.muted,
+      disabledForegroundColor: CosmicPalette.muted.withValues(alpha: .42),
+      backgroundColor: Colors.transparent,
+      disabledBackgroundColor: Colors.transparent,
+      overlayColor: color.withValues(alpha: .08),
+      splashFactory: NoSplash.splashFactory,
+      elevation: 0,
+      minimumSize: const Size(48, 54),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 17),
+      textStyle: const TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: 15,
+        height: 1.4,
+        fontWeight: FontWeight.w500,
+      ),
+      shape: const RoundedRectangleBorder(),
+      side: BorderSide.none,
+    );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: color.withValues(
+              alpha: onPressed == null
+                  ? .12
+                  : primary
+                  ? .48
+                  : .2,
+            ),
+            width: .7,
+          ),
+        ),
+      ),
+      child: primary
+          ? FilledButton(onPressed: onPressed, style: style, child: content)
+          : TextButton(onPressed: onPressed, style: style, child: content),
+    );
+  }
+}
+
+/// Feedback belongs to the composition, without an opaque dialog-sized card.
+class AuraNotice extends StatelessWidget {
+  final Widget child;
+  final Color? accent;
+  const AuraNotice({super.key, required this.child, this.accent});
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+      decoration: BoxDecoration(
+        border: Border(
+          left: BorderSide(
+            width: 1,
+            color: (accent ?? CosmicPalette.accent).withValues(alpha: .6),
+          ),
+        ),
+      ),
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(
+          fontFamily: 'Manrope',
+          fontSize: 14,
+          height: 1.6,
+          color: CosmicPalette.muted,
+        ),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// Matches the two-line identity and three-line navigation at large text sizes.
+abstract final class AuraLayout {
+  static double headerInset(BuildContext context) =>
+      math.max(90, MediaQuery.textScalerOf(context).scale(21) * 2.2 + 32);
+  static double footerInset(BuildContext context) =>
+      math.max(104, MediaQuery.textScalerOf(context).scale(12) * 4.05 + 58);
+}
+
 class AuraIconPainter extends CustomPainter {
   final AuraIconKind kind;
   final Color color;

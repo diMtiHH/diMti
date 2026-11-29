@@ -159,6 +159,7 @@ class _PersonalizationControlsState extends State<PersonalizationControls>
                 borderRadius: BorderRadius.circular(4),
               ),
               side: BorderSide(color: accent.withValues(alpha: .28), width: .7),
+              backgroundColor: accent.withValues(alpha: .035),
             ),
             onPressed: !_active || widget.busy || _preview.isAnimating
                 ? null
@@ -178,7 +179,7 @@ class _PersonalizationControlsState extends State<PersonalizationControls>
             'Preview · no question or answer',
           ),
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
         ),
         const SizedBox(height: 24),
         _AppearanceSelector(
@@ -292,7 +293,7 @@ class _AppearanceSelector extends StatelessWidget {
             ),
             Text(
               '${selected + 1} / ${names.length}',
-              style: theme.bodySmall?.copyWith(fontSize: 11),
+              style: theme.bodySmall?.copyWith(fontSize: 12),
             ),
             IconButton(
               key: ValueKey('$kind-next'),
@@ -322,10 +323,17 @@ class _AppearanceSelector extends StatelessWidget {
               : null,
           child: LayoutBuilder(
             builder: (context, bounds) {
-              final width = (bounds.maxWidth - 12) / 2;
+              // Long translated labels and large accessibility text retain a
+              // full readable row instead of being squeezed into tiny tiles.
+              final twoColumns =
+                  bounds.maxWidth >= 310 &&
+                  MediaQuery.textScalerOf(context).scale(14) <= 19;
+              final width = twoColumns
+                  ? (bounds.maxWidth - 12) / 2
+                  : bounds.maxWidth;
               return Wrap(
                 spacing: 12,
-                runSpacing: 6,
+                runSpacing: 8,
                 children: [
                   for (var index = 0; index < names.length; index++)
                     SizedBox(
@@ -336,12 +344,12 @@ class _AppearanceSelector extends StatelessWidget {
                           key: ValueKey('$kind-${names[index]}'),
                           onPressed: enabled ? () => choose(index) : null,
                           style: TextButton.styleFrom(
-                            minimumSize: const Size(44, 52),
-                            padding: const EdgeInsets.fromLTRB(10, 12, 8, 12),
+                            minimumSize: const Size(44, 76),
+                            padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
                             alignment: Alignment.centerLeft,
                             shape: const RoundedRectangleBorder(),
                             backgroundColor: index == selected
-                                ? accent.withValues(alpha: .07)
+                                ? accent.withValues(alpha: .045)
                                 : Colors.transparent,
                             foregroundColor: index == selected
                                 ? const Color(0xfff2f3f5)
@@ -351,35 +359,50 @@ class _AppearanceSelector extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: 2,
-                                      right: 8,
+                                  ExcludeSemantics(
+                                    child: SizedBox.square(
+                                      key: ValueKey(
+                                        'appearance-glyph-${names[index]}',
+                                      ),
+                                      dimension: 32,
+                                      child: CustomPaint(
+                                        painter: _AppearanceGlyph(
+                                          names[index],
+                                          index == selected
+                                              ? accent
+                                              : const Color(0xff9daeb8),
+                                        ),
+                                      ),
                                     ),
-                                    child: Text(
+                                  ),
+                                  const Spacer(),
+                                  if (index == selected)
+                                    AuraIcon(
+                                      kind: AuraIconKind.check,
+                                      size: 16,
+                                      color: accent,
+                                    )
+                                  else
+                                    Text(
                                       '0${index + 1}',
                                       style: theme.bodySmall?.copyWith(
-                                        fontSize: 10,
-                                        color: index == selected
-                                            ? accent
-                                            : const Color(0xff747f94),
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      labels[index],
-                                      style: theme.bodySmall?.copyWith(
                                         fontSize: 12,
-                                        color: index == selected
-                                            ? const Color(0xfff2f3f5)
-                                            : const Color(0xffa8b2c2),
                                       ),
                                     ),
-                                  ),
                                 ],
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                labels[index],
+                                style: theme.bodyMedium?.copyWith(
+                                  fontSize: 14,
+                                  height: 1.4,
+                                  color: index == selected
+                                      ? const Color(0xffeef3f5)
+                                      : const Color(0xffa4b5c0),
+                                ),
                               ),
                               const SizedBox(height: 10),
                               Container(
@@ -401,6 +424,141 @@ class _AppearanceSelector extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Small vector signatures make the eight choices recognisable without
+/// starting eight previews or storing another set of raster images.
+class _AppearanceGlyph extends CustomPainter {
+  final String name;
+  final Color color;
+  const _AppearanceGlyph(this.name, this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 32, size.height / 32);
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .9
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final faint = Paint()
+      ..color = color.withValues(alpha: .4)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .65;
+    final dot = Paint()..color = color;
+    switch (name) {
+      case 'stars':
+        for (final point in const [
+          Offset(5, 8),
+          Offset(15, 5),
+          Offset(26, 10),
+          Offset(8, 24),
+          Offset(25, 27),
+        ]) {
+          canvas.drawCircle(point, .9, dot);
+        }
+        canvas.drawLine(const Offset(16, 10), const Offset(16, 24), line);
+        canvas.drawLine(const Offset(9, 17), const Offset(23, 17), line);
+      case 'galaxy':
+        canvas.save();
+        canvas.translate(16, 16);
+        canvas.rotate(-.45);
+        canvas.drawOval(const Rect.fromLTRB(-14, -7, 14, 7), faint);
+        canvas.drawOval(const Rect.fromLTRB(-10, -4, 10, 4), line);
+        canvas.drawCircle(Offset.zero, 2, dot);
+        canvas.restore();
+      case 'aurora':
+        for (var i = 0; i < 3; i++) {
+          final y = 8.0 + i * 7;
+          canvas.drawPath(
+            Path()
+              ..moveTo(3, y + 3)
+              ..cubicTo(10, y - 8, 20, y + 10, 29, y - 3),
+            i == 1 ? line : faint,
+          );
+        }
+      case 'gravity':
+        canvas.drawCircle(const Offset(16, 16), 4, line);
+        canvas.drawArc(
+          const Rect.fromLTWH(5, 5, 22, 22),
+          -.55,
+          4.65,
+          false,
+          faint,
+        );
+        canvas.drawArc(
+          const Rect.fromLTWH(1, 1, 30, 30),
+          2.3,
+          2.7,
+          false,
+          line,
+        );
+        canvas.drawCircle(const Offset(25.5, 10.5), 1.4, dot);
+      case 'livingMatter':
+        canvas.drawPath(
+          Path()
+            ..moveTo(18, 3)
+            ..cubicTo(27, 3, 31, 14, 26, 20)
+            ..cubicTo(23, 29, 12, 31, 8, 24)
+            ..cubicTo(1, 20, 4, 10, 10, 8)
+            ..cubicTo(12, 5, 12, 2, 18, 3)
+            ..close(),
+          line,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(10, 23)
+            ..cubicTo(14, 9, 20, 25, 23, 11),
+          faint,
+        );
+      case 'liquidMetal':
+        canvas.drawPath(
+          Path()
+            ..moveTo(18, 3)
+            ..cubicTo(11, 8, 3, 13, 7, 22)
+            ..cubicTo(14, 34, 29, 25, 25, 14)
+            ..cubicTo(23, 10, 19, 9, 18, 3)
+            ..close(),
+          line,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(18, 6)
+            ..cubicTo(10, 18, 23, 18, 14, 27),
+          faint,
+        );
+      case 'infinity':
+        canvas.drawPath(
+          Path()
+            ..moveTo(16, 16)
+            ..cubicTo(4, 0, -2, 28, 11, 21)
+            ..cubicTo(16, 18, 19, 9, 25, 10)
+            ..cubicTo(37, 13, 27, 33, 16, 16),
+          line,
+        );
+      case 'constellation':
+        const points = [
+          Offset(3, 21),
+          Offset(10, 7),
+          Offset(19, 14),
+          Offset(29, 5),
+          Offset(24, 27),
+        ];
+        final path = Path()..moveTo(points.first.dx, points.first.dy);
+        for (final point in points.skip(1)) path.lineTo(point.dx, point.dy);
+        canvas.drawPath(path, faint);
+        for (var i = 0; i < points.length; i++) {
+          canvas.drawCircle(points[i], i == 1 ? 1.7 : 1, dot);
+        }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_AppearanceGlyph old) =>
+      old.name != name || old.color != color;
 }
 
 class _PreviewScene extends StatefulWidget {

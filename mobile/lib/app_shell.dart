@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'cosmic_scene.dart';
 import 'cosmic_theme.dart';
 import 'engine.dart';
 import 'ios_session.dart';
@@ -23,6 +22,7 @@ import 'world_data.dart';
 import 'world_catalog.dart';
 import 'world_page.dart';
 import 'app_information.dart';
+import 'information_surface.dart';
 import 'release_features.dart';
 
 import 'package:flutter/scheduler.dart';
@@ -338,38 +338,23 @@ class _UniverseShellState extends State<UniverseShell>
           ready: false,
           onComplete: () {},
         );
-      return CosmicScene(
-        background: 'stars',
-        active: _foreground,
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!failed) const CircularProgressIndicator(),
-                    if (failed) ...[
-                      Text(
-                        t(
-                          'Не удалось прочитать или сохранить настройки. Данные не сброшены.',
-                          'Could not read or save settings. Your data has not been reset.',
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      FilledButton(
-                        onPressed: _load,
-                        child: Text(t('Повторить загрузку', 'Retry loading')),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+      return InformationSurface(
+        title: t('Нужно ещё мгновение', 'One more moment'),
+        subtitle: t('Твоя Вселенная сохранена.', 'Your Universe is preserved.'),
+        language: _language,
+        children: [
+          InformationParagraph(
+            t(
+              'Не удалось прочитать или сохранить настройки. Данные не сброшены.',
+              'Could not read or save settings. Your data has not been reset.',
             ),
+            first: true,
           ),
-        ),
+          AuraAction(
+            label: t('Повторить загрузку', 'Retry loading'),
+            onPressed: _load,
+          ),
+        ],
       );
     }
     if (_presentation.needsOnboarding || _presentation.needsConsent) {
@@ -426,7 +411,10 @@ class _UniverseShellState extends State<UniverseShell>
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 90, bottom: 100),
+                      padding: EdgeInsets.only(
+                        top: AuraLayout.headerInset(context),
+                        bottom: AuraLayout.footerInset(context),
+                      ),
                       child: WorldPage(
                         controller: _world,
                         onSelect: _selectTopic,
@@ -580,6 +568,9 @@ class _UniverseShellState extends State<UniverseShell>
                   label,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontFamily: 'Manrope',
+                    fontSize: 12,
+                    height: 1.35,
                     color: selected
                         ? const Color(0xffe9eef8)
                         : const Color(0xff8c96a9),
@@ -744,6 +735,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
   }
 
   Future<void> _saveProfile(PresentationProfile value) async {
+    if (mounted) setState(() => _saved = false);
     final saved = await widget.controller.save(value);
     if (mounted) setState(() => _saved = saved);
   }
@@ -752,6 +744,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(
           t('Сбросить оформление и звук?', 'Reset appearance and sound?'),
         ),
@@ -790,6 +783,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
     setState(() {
       _busy = true;
       _error = false;
+      _saved = false;
       _readingPreferences = false;
     });
     try {
@@ -814,6 +808,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
     setState(() {
       _busy = true;
       _error = false;
+      _saved = false;
       _readingPreferences = false;
     });
     try {
@@ -917,13 +912,15 @@ class _PresentationSettingsState extends State<PresentationSettings>
               backgroundColor: Colors.transparent,
               appBar: AppBar(
                 backgroundColor: Colors.transparent,
-                toolbarHeight: 52,
+                toolbarHeight:
+                    (MediaQuery.textScalerOf(context).scale(15) * 1.5 + 24)
+                        .clamp(52.0, double.infinity),
                 titleSpacing: _section == null ? 24 : 0,
                 automaticallyImplyLeading: false,
                 title: Text(
                   t('НАСТРОЙКИ', 'SETTINGS'),
                   style: text.bodySmall?.copyWith(
-                    fontSize: 11,
+                    fontSize: 12,
                     letterSpacing: 1.8,
                   ),
                 ),
@@ -947,7 +944,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
                     onPressed: () => Navigator.of(context).pop(),
                     child: Text(
                       t('Готово', 'Done'),
-                      style: text.bodySmall?.copyWith(color: accent),
+                      style: text.bodyMedium?.copyWith(color: accent),
                     ),
                   ),
                 ],
@@ -1020,7 +1017,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
         Text(
           t('Настройся на свою Вселенную', 'Tune in to your Universe'),
           style: text.bodySmall?.copyWith(
-            fontSize: 11,
+            fontSize: 13,
             height: 1.5,
             color: const Color(0xff98aab5),
           ),
@@ -1052,9 +1049,11 @@ class _PresentationSettingsState extends State<PresentationSettings>
               Expanded(
                 child: Text(
                   t('Принципы взаимодействия', 'Our principles'),
-                  style: text.bodySmall?.copyWith(fontSize: 11),
+                  style: text.bodySmall?.copyWith(fontSize: 13),
                 ),
               ),
+              const SizedBox(width: 16),
+              AuraIcon(kind: AuraIconKind.arrowRight, size: 18, color: accent),
             ],
           ),
         ),
@@ -1066,7 +1065,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
                 liveRegion: true,
                 child: Text(
                   _saved ? t('Изменения сохранены', 'Changes saved') : '',
-                  style: text.bodySmall?.copyWith(fontSize: 11, color: accent),
+                  style: text.bodySmall?.copyWith(fontSize: 12, color: accent),
                 ),
               ),
             ),
@@ -1076,7 +1075,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
                 t('Только на устройстве', 'Only on this device'),
                 textAlign: TextAlign.right,
                 style: text.bodySmall?.copyWith(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: const Color(0xff81958f),
                 ),
               ),
@@ -1146,7 +1145,10 @@ class _PresentationSettingsState extends State<PresentationSettings>
                 fontWeight: FontWeight.w400,
               ),
               onChanged: (_) {
-                if (_nameInvalid) setState(() => _nameInvalid = false);
+                setState(() {
+                  _nameInvalid = false;
+                  _saved = false;
+                });
               },
               decoration: InputDecoration(
                 labelText: t('Имя или никнейм', 'Name or nickname'),
@@ -1160,7 +1162,7 @@ class _PresentationSettingsState extends State<PresentationSettings>
                 focusedBorder: UnderlineInputBorder(
                   borderSide: BorderSide(color: accent, width: .8),
                 ),
-                counterStyle: text.bodySmall?.copyWith(fontSize: 10),
+                counterStyle: text.bodySmall?.copyWith(fontSize: 12),
                 errorText: _nameInvalid
                     ? t(
                         'До 40 символов, без переносов строк',
@@ -1248,7 +1250,9 @@ class _PresentationSettingsState extends State<PresentationSettings>
                   ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
             TextButton(
               key: const ValueKey('reset-appearance'),
               onPressed: busy ? null : _resetAppearance,
@@ -1330,6 +1334,47 @@ class _PresentationSettingsState extends State<PresentationSettings>
         controls = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            DecoratedBox(
+              key: const ValueKey('reminder-wording-preview'),
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(
+                    color: accent.withValues(alpha: .22),
+                    width: .6,
+                  ),
+                  bottom: BorderSide(
+                    color: accent.withValues(alpha: .22),
+                    width: .6,
+                  ),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        AuraBrandMark(size: 20, color: accent),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            t('Текст напоминания', 'Reminder wording'),
+                            style: text.bodySmall?.copyWith(color: accent),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      PauseNotification(0, _language).body,
+                      style: text.titleLarge?.copyWith(height: 1.25),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
             if (_preferences != null)
               _SettingsToggle(
                 title: t('Напомнить после паузы', 'Remind me after the pause'),
@@ -1409,24 +1454,36 @@ class _PresentationSettingsState extends State<PresentationSettings>
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(28, 20, 28, 40),
       children: [
-        SizedBox(
-          height: 72,
-          child: Center(
-            child: SizedBox.square(
-              dimension: 60,
-              child: CustomPaint(
-                painter: _SettingsStar(destination.index, accent),
+        Row(
+          children: [
+            Container(
+              width: 32,
+              height: .6,
+              color: accent.withValues(alpha: .5),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              '0${destination.index + 1}',
+              style: text.bodySmall?.copyWith(color: accent, fontSize: 12),
+            ),
+            const Spacer(),
+            ExcludeSemantics(
+              child: SizedBox.square(
+                dimension: 42,
+                child: CustomPaint(
+                  painter: _SettingsStar(destination.index, accent),
+                ),
               ),
             ),
-          ),
+          ],
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 20),
         Semantics(
           header: true,
           child: Text(
             _title(destination),
             style: text.headlineLarge?.copyWith(
-              fontSize: 32,
+              fontSize: MediaQuery.sizeOf(context).width < 360 ? 28 : 32,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -1443,6 +1500,19 @@ class _PresentationSettingsState extends State<PresentationSettings>
         ),
         const SizedBox(height: 28),
         controls,
+        if (busy || _saved) ...[
+          const SizedBox(height: 24),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              busy
+                  ? t('Сохраняем…', 'Saving…')
+                  : t('Изменения сохранены', 'Changes saved'),
+              key: const ValueKey('settings-save-status'),
+              style: text.bodySmall?.copyWith(color: accent),
+            ),
+          ),
+        ],
         if (_error && destination != _SettingsDestination.reminders)
           Text(
             t(
@@ -1509,7 +1579,7 @@ class _SettingsEntry extends StatelessWidget {
       TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          padding: const EdgeInsets.fromLTRB(20, 7, 24, 7),
+          padding: const EdgeInsets.fromLTRB(20, 7, 42, 7),
           minimumSize: const Size(double.infinity, 113),
           shape: const RoundedRectangleBorder(),
           alignment: Alignment.centerLeft,
@@ -1530,7 +1600,7 @@ class _SettingsEntry extends StatelessWidget {
             Text(
               subtitle,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontSize: 11,
+                fontSize: 13,
                 height: 1.5,
                 color: const Color(0xff98aab5),
               ),
@@ -1670,7 +1740,9 @@ class _SettingsToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final duration = MediaQuery.disableAnimationsOf(context)
+    final duration =
+        MediaQuery.disableAnimationsOf(context) ||
+            MediaQuery.accessibleNavigationOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 180);
     return Semantics(
@@ -1694,7 +1766,9 @@ class _SettingsToggle extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: text.bodyMedium?.copyWith(
+                      style: text.titleLarge?.copyWith(
+                        fontSize: 23,
+                        height: 1.25,
                         color: onChanged == null
                             ? const Color(0xff8190a4)
                             : const Color(0xfff2f3f5),
@@ -1704,7 +1778,7 @@ class _SettingsToggle extends StatelessWidget {
                     Text(
                       subtitle,
                       style: text.bodySmall?.copyWith(
-                        fontSize: 12,
+                        fontSize: 13,
                         color: const Color(0xff9daabc),
                       ),
                     ),
@@ -1804,34 +1878,33 @@ class _PrinciplesPageState extends State<PrinciplesPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        widget.language == 'ru' ? 'Принципы взаимодействия' : 'Our principles',
-      ),
-    ),
-    body: SafeArea(
-      child: FutureBuilder<NarrationTrack>(
-        future: _track,
-        builder: (context, snapshot) => ListView(
-          padding: const EdgeInsets.all(28),
-          children: [
-            if (snapshot.hasData)
-              SelectableText(
-                snapshot.data!.text,
-                style: Theme.of(context).textTheme.bodyLarge,
-              )
-            else if (snapshot.hasError)
-              Text(
-                widget.language == 'ru'
-                    ? 'Текст недоступен.'
-                    : 'Text unavailable.',
-              )
-            else
-              const Center(child: CircularProgressIndicator()),
-          ],
-        ),
-      ),
+  Widget build(BuildContext context) => FutureBuilder<NarrationTrack>(
+    future: _track,
+    builder: (context, snapshot) => InformationSurface(
+      title: widget.language == 'ru'
+          ? 'Принципы взаимодействия'
+          : 'Our principles',
+      subtitle: widget.language == 'ru'
+          ? 'Один вопрос. Осознанный выбор.'
+          : 'One question. A considered choice.',
+      language: widget.language,
+      children: [
+        if (snapshot.hasData)
+          InformationParagraph(snapshot.data!.text, first: true)
+        else if (snapshot.hasError)
+          InformationParagraph(
+            widget.language == 'ru' ? 'Текст недоступен.' : 'Text unavailable.',
+            first: true,
+          )
+        else
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 1.5),
+            ),
+          ),
+      ],
     ),
   );
 }

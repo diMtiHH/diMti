@@ -218,7 +218,7 @@ void main() {
               .toByteData(format: ui.ImageByteFormat.png)
               .timeout(const Duration(seconds: 15));
           final file = File(
-            'build/information-110-${entry.$1.name}-${entry.$2}-${entry.$3}.png',
+            'build/visual-120/information-${entry.$1.name}-${entry.$2}-${entry.$3}.png',
           );
           await file.parent.create(recursive: true);
           await file.writeAsBytes(data!.buffer.asUint8List());

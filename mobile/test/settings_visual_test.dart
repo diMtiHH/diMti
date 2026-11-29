@@ -9,6 +9,7 @@ import 'package:universe_lab/app_shell.dart';
 import 'package:universe_lab/aura_renderer.dart';
 import 'package:universe_lab/cosmic_scene.dart';
 import 'package:universe_lab/cosmic_theme.dart';
+import 'package:universe_lab/information_surface.dart';
 import 'package:universe_lab/presentation_profile.dart';
 
 import 'presentation_profile_test.dart' show MemoryPresentationBackend;
@@ -17,6 +18,12 @@ import 'aura_test_support.dart' show settleAuraRaster;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    // CachingAssetBundle retains Future<String>, not just the decoded text.
+    // A future created by a previous widget test belongs to its retired
+    // FakeAsync zone. Give each test a fresh asset future in its own zone.
+    rootBundle.evict('assets/onboarding/narration.json');
+  });
   setUpAll(() async {
     await warmUpAuraShaders();
     final heading = FontLoader('Cormorant Garamond');
@@ -121,6 +128,61 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
+  Future<void> loadedPrinciples(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(PrinciplesPage), findsOneWidget);
+    expect(find.byType(InformationSurface), findsOneWidget);
+    List<InformationParagraph> paragraphs() => tester
+        .widget<InformationSurface>(find.byType(InformationSurface))
+        .children
+        .whereType<InformationParagraph>()
+        .toList();
+    // The text comes from real asset I/O. Advancing only the widget fake clock
+    // cannot establish readiness. Inspect the surface's content first: at 200%
+    // the lazy ListView may not have built either the spinner or paragraph yet.
+    for (var attempt = 0; attempt < 100; attempt++) {
+      if (paragraphs().isNotEmpty) break;
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(paragraphs(), hasLength(1));
+    final language = tester
+        .widget<PrinciplesPage>(find.byType(PrinciplesPage))
+        .language;
+    expect(
+      paragraphs().single.text,
+      startsWith(
+        language == 'ru' ? 'Среди миллиардов звёзд' : 'Among billions of stars',
+      ),
+      reason: 'An error paragraph must not count as loaded principles.',
+    );
+    final list = find.byKey(const ValueKey('information-scroll'));
+    final scrollable = find
+        .descendant(of: list, matching: find.byType(Scrollable))
+        .first;
+    await tester.scrollUntilVisible(
+      find.byType(InformationParagraph),
+      160,
+      maxScrolls: 20,
+      scrollable: scrollable,
+    );
+    expect(find.byType(InformationParagraph), findsOneWidget);
+    expect(
+      tester
+          .getRect(find.byType(InformationParagraph))
+          .overlaps(tester.getRect(list)),
+      isTrue,
+      reason: 'The actual loaded paragraph must be reachable in the viewport.',
+    );
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    // Restore the beginning for the heading assertions and visual captures.
+    tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+
   testWidgets(
     'settings have one still preview and accessible persisted custom toggles',
     (tester) async {
@@ -171,10 +233,16 @@ void main() {
         await show(
           tester,
           language: language,
-          scale: 1.8,
+          scale: 2,
           size: const Size(320, 568),
         );
         expect(tester.takeException(), isNull);
+        final toolbar = tester.getRect(find.byType(AppBar));
+        final done = tester.getRect(
+          find.text(language == 'ru' ? 'Готово' : 'Done'),
+        );
+        expect(done.top, greaterThanOrEqualTo(toolbar.top));
+        expect(done.bottom, lessThanOrEqualTo(toolbar.bottom));
         for (final section in [
           'appearance',
           'senses',
@@ -189,6 +257,18 @@ void main() {
             );
           } else if (section == 'personal') {
             await reach(tester, find.byKey(const ValueKey('settings-name')));
+          } else if (section == 'reminders' && language == 'en') {
+            final title = tester.renderObject<RenderParagraph>(
+              find.text('Reminders'),
+            );
+            expect(
+              title.getBoxesForSelection(
+                const TextSelection(baseOffset: 0, extentOffset: 9),
+              ),
+              hasLength(1),
+              reason:
+                  'The compact title must not leave a single orphan letter.',
+            );
           }
           expect(tester.takeException(), isNull);
           await back(tester);
@@ -207,12 +287,14 @@ void main() {
           find.byKey(const ValueKey('settings-capture')),
         );
         await tester.runAsync(() async {
-          final picture = await boundary.toImage(pixelRatio: 1);
+          final picture = await boundary
+              .toImage(pixelRatio: 1)
+              .timeout(const Duration(seconds: 15));
           try {
-            final data = await picture.toByteData(
-              format: ui.ImageByteFormat.png,
-            );
-            final file = File('build/stage6-2/screens/$name.png');
+            final data = await picture
+                .toByteData(format: ui.ImageByteFormat.png)
+                .timeout(const Duration(seconds: 15));
+            final file = File('build/visual120/settings/$name.png');
             await file.parent.create(recursive: true);
             await file.writeAsBytes(data!.buffer.asUint8List());
           } finally {
@@ -235,6 +317,17 @@ void main() {
       await back(tester);
       await openSection(tester, 'reminders');
       await capture('settings-reminders');
+      await back(tester);
+      await reach(tester, find.text('Принципы взаимодействия'));
+      await tester.tap(find.text('Принципы взаимодействия'));
+      await loadedPrinciples(tester);
+      await capture('settings-principles');
+      expect(tester.takeException(), isNull);
+      await close(tester);
+
+      await show(tester, language: 'en', scale: 2, size: const Size(320, 568));
+      await openSection(tester, 'reminders');
+      await capture('settings-reminders-en-large');
       expect(tester.takeException(), isNull);
       await close(tester);
     },
@@ -290,6 +383,102 @@ void main() {
       expect(find.byType(AuraScene), findsNothing);
       await tester.pump(const Duration(seconds: 8));
       expect(tester.binding.hasScheduledFrame, isFalse);
+      await close(tester);
+    },
+  );
+
+  testWidgets(
+    'large appearance labels use full rows with distinct static glyphs',
+    (tester) async {
+      final profile = await show(
+        tester,
+        language: 'en',
+        scale: 2,
+        size: const Size(320, 568),
+      );
+      await openSection(tester, 'appearance');
+      final stars = find.byKey(const ValueKey('background-stars'));
+      final galaxy = find.byKey(const ValueKey('background-galaxy'));
+      await reach(tester, stars);
+      final a = tester.getRect(stars), b = tester.getRect(galaxy);
+      expect(a.left, b.left);
+      expect(a.width, greaterThan(250));
+      expect(a.bottom, lessThanOrEqualTo(b.top));
+      expect(
+        find.byKey(const ValueKey('appearance-glyph-stars')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('appearance-glyph-galaxy')),
+        findsOneWidget,
+      );
+      await tester.tap(stars);
+      await tester.pump();
+      expect(profile.profile!.background, PresentationBackground.stars);
+      expect(tester.widget<AuraScene>(find.byType(AuraScene)).active, isFalse);
+      expect(tester.takeException(), isNull);
+      await close(tester);
+    },
+  );
+
+  testWidgets('saved feedback clears when an unsaved name is typed', (
+    tester,
+  ) async {
+    final profile = await show(tester);
+    await openSection(tester, 'personal');
+    final name = find.byKey(const ValueKey('settings-name'));
+    await tester.enterText(name, 'Астра');
+    await reach(tester, find.text('Сохранить имя'));
+    await tester.tap(find.text('Сохранить имя'));
+    await tester.pump();
+    await reach(tester, find.byKey(const ValueKey('settings-save-status')));
+    expect(find.text('Изменения сохранены'), findsOneWidget);
+    await reach(tester, name);
+    await tester.enterText(name, 'Новое несохранённое имя');
+    await tester.pump();
+    expect(profile.profile!.name, 'Астра');
+    expect(find.text('Изменения сохранены'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  testWidgets(
+    'reminder preview shows actual wording without enabling notifications',
+    (tester) async {
+      await show(tester);
+      final session =
+          tester
+                  .widget<PresentationSettings>(
+                    find.byType(PresentationSettings),
+                  )
+                  .backend
+              as TestBackend;
+      await openSection(tester, 'reminders');
+      expect(find.text('Вселенная снова готова тебя услышать'), findsOneWidget);
+      expect(session.enabled, isFalse);
+      expect(session.schedules, 0);
+      await close(tester);
+    },
+  );
+
+  testWidgets(
+    'principles share the scrollable constellation surface at large text',
+    (tester) async {
+      await show(tester, language: 'en', scale: 2, size: const Size(320, 568));
+      await reach(tester, find.text('Our principles'));
+      await tester.tap(find.text('Our principles'));
+      await loadedPrinciples(tester);
+      expect(find.byType(InformationSurface), findsOneWidget);
+      final title = find.byKey(const ValueKey('information-title'));
+      expect(
+        find.ancestor(of: title, matching: find.byType(ListView)),
+        findsOneWidget,
+      );
+      expect(
+        find.ancestor(of: title, matching: find.byType(AppBar)),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
       await close(tester);
     },
   );

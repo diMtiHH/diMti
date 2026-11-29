@@ -734,6 +734,7 @@ class _SessionPageState extends State<SessionPage>
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(t('Сбросить паузу?', 'Reset the pause?')),
         content: Text(
           t(
@@ -1000,40 +1001,13 @@ class _SessionPageState extends State<SessionPage>
     await _startVoice(fromHold: true);
   }
 
-  Widget _questionAction(String label, VoidCallback? onPressed, {Key? key}) {
-    final accent = auraAccent(_appearance.background.name);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: accent.withValues(alpha: onPressed == null ? .13 : .5),
-            width: .6,
-          ),
-        ),
-      ),
-      child: FilledButton(
+  Widget _questionAction(String label, VoidCallback? onPressed, {Key? key}) =>
+      AuraAction(
         key: key,
+        label: label,
         onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          disabledBackgroundColor: Colors.transparent,
-          foregroundColor: accent,
-          minimumSize: const Size(48, 50),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-          shape: const RoundedRectangleBorder(),
-          side: BorderSide.none,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(child: Text(label, textAlign: TextAlign.center)),
-            const SizedBox(width: 12),
-            const Icon(Icons.arrow_forward_rounded, size: 19),
-          ],
-        ),
-      ),
-    );
-  }
+        accent: auraAccent(_appearance.background.name),
+      );
 
   Widget _auraForm(double height) => SizedBox(
     key: const ValueKey('main-form-bounds'),
@@ -1077,7 +1051,10 @@ class _SessionPageState extends State<SessionPage>
   Widget _auraContent(QuestionSession session) {
     final phase = session.phase;
     if (phase == SessionPhase.failed || phase == SessionPhase.interrupted)
-      return _content(session);
+      return AuraNotice(
+        accent: auraAccent(_appearance.background.name),
+        child: _content(session),
+      );
     if (phase == SessionPhase.loading ||
         phase == SessionPhase.checking ||
         phase == SessionPhase.pending) {
@@ -1102,12 +1079,18 @@ class _SessionPageState extends State<SessionPage>
           Text(
             t('Вселенная уже ответила', 'The Universe has answered'),
             style: Theme.of(context).textTheme.titleLarge,
+            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           Text(
             time,
             key: const ValueKey('cooldown'),
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontFamily: 'Manrope',
+              fontWeight: FontWeight.w400,
+              fontFeatures: const [FontFeature.tabularFigures()],
+              letterSpacing: 1.5,
+            ),
           ),
           const SizedBox(height: 12),
           if (_visibleAnswer != null)
@@ -1134,7 +1117,8 @@ class _SessionPageState extends State<SessionPage>
         children: [
           Text(
             t('Это твой вопрос?', 'Is this your question?'),
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: const Color(0xffa4b5c0), letterSpacing: .2),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -1144,7 +1128,8 @@ class _SessionPageState extends State<SessionPage>
                 : review.text,
             key: const ValueKey('review-question'),
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyLarge,
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(height: 1.45),
           ),
           const SizedBox(height: 32),
           _questionAction(
@@ -1199,8 +1184,8 @@ class _SessionPageState extends State<SessionPage>
                 child: Text(
                   t('ТВОЙ ВОПРОС', 'YOUR QUESTION'),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 10,
-                    letterSpacing: 2,
+                    fontSize: 12,
+                    letterSpacing: 1.5,
                     color: auraAccent(_appearance.background.name),
                   ),
                 ),
@@ -1323,10 +1308,9 @@ class _SessionPageState extends State<SessionPage>
         if (_result != null && _outcome(_result!).isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(
-              _outcome(_result!),
-              key: const ValueKey('outcome'),
-              textAlign: TextAlign.center,
+            child: AuraNotice(
+              accent: auraAccent(_appearance.background.name),
+              child: Text(_outcome(_result!), key: const ValueKey('outcome')),
             ),
           ),
         if (_result == SubmitResult.unavailable &&
@@ -1345,12 +1329,13 @@ class _SessionPageState extends State<SessionPage>
       final keyboard = MediaQuery.viewInsetsOf(context).bottom;
       // Physical display geometry, independent of keyboard and text panel height.
       final formSize = (size.width * .90).clamp(220.0, 430.0);
-      final footer = widget.embedded ? 104.0 : 20.0;
+      final footer = widget.embedded ? AuraLayout.footerInset(context) : 20.0;
+      final header = widget.embedded ? AuraLayout.headerInset(context) : 18.0;
       final bottom = keyboard > footer
           ? (keyboard - padding.bottom).clamp(0.0, size.height)
           : footer;
-      final maxPanelHeight = (constraints.maxHeight - bottom - 90).clamp(
-        100.0,
+      final maxPanelHeight = (constraints.maxHeight - bottom - header).clamp(
+        48.0,
         constraints.maxHeight,
       );
       final session = _session;
@@ -1358,6 +1343,53 @@ class _SessionPageState extends State<SessionPage>
           !_inputMode &&
           session?.phase == SessionPhase.ready &&
           !widget.diagnostic;
+      final scrollIdle =
+          idle &&
+          (size.height < 650 ||
+              MediaQuery.textScalerOf(context).scale(16) > 24);
+      final greeting = Text(
+        widget.nickname.isEmpty
+            ? t('Привет', 'Hello')
+            : t('Привет, ${widget.nickname}', 'Hello, ${widget.nickname}'),
+        key: const ValueKey('main-greeting'),
+        textAlign: TextAlign.center,
+        maxLines: scrollIdle ? null : 2,
+        overflow: scrollIdle ? TextOverflow.visible : TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.headlineSmall,
+      );
+      // On compact screens or with large type, keep every word and control
+      // reachable. The ordinary scene and keyboard geometry stay unchanged.
+      if (scrollIdle) {
+        return Padding(
+          // Reserve a real viewport, rather than scrollable top padding:
+          // scrolling a form into view must never move it under shell controls.
+          padding: EdgeInsets.only(top: header, bottom: footer),
+          child: SingleChildScrollView(
+            key: const ValueKey('compact-universe-scroll'),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: greeting,
+                ),
+                const SizedBox(height: 16),
+                Center(
+                  child: SizedBox(
+                    width: formSize,
+                    height: formSize,
+                    child: _auraForm(formSize),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: _auraContent(session!),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
       return Stack(
         fit: StackFit.expand,
         children: [
@@ -1370,41 +1402,29 @@ class _SessionPageState extends State<SessionPage>
           ),
           if (idle)
             Positioned(
-              top: widget.embedded ? 92 : 18,
+              top: header + (widget.embedded ? 8 : 0),
               left: 30,
               right: 30,
-              child: Text(
-                widget.nickname.isEmpty
-                    ? t('Привет', 'Hello')
-                    : t(
-                        'Привет, ${widget.nickname}',
-                        'Hello, ${widget.nickname}',
-                      ),
-                key: const ValueKey('main-greeting'),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              child: greeting,
             ),
           if (!idle)
             Positioned(
               left: 0,
               right: 0,
-              bottom: bottom,
+              bottom: 0,
               child: IgnorePointer(
                 child: SizedBox(
-                  height: maxPanelHeight.clamp(100.0, 360.0),
+                  height: maxPanelHeight.clamp(48.0, 360.0) + bottom,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        stops: const [0, .4, 1],
+                        stops: const [0, .22, 1],
                         colors: const [
                           Color(0x00050a12),
-                          Color(0xb3050a12),
-                          Color(0xf5050a12),
+                          Color(0xe6050c13),
+                          Color(0xf5050c13),
                         ],
                       ),
                     ),
@@ -1423,7 +1443,7 @@ class _SessionPageState extends State<SessionPage>
                   maxHeight: idle
                       ? maxPanelHeight
                       : maxPanelHeight.clamp(
-                          100.0,
+                          48.0,
                           keyboard > 0 ? 280.0 : 340.0,
                         ),
                 ),
@@ -1440,7 +1460,11 @@ class _SessionPageState extends State<SessionPage>
                     child: _failed
                         ? Column(
                             children: [
-                              Text(_loadFailure),
+                              AuraNotice(
+                                accent: auraAccent(_appearance.background.name),
+                                child: Text(_loadFailure),
+                              ),
+                              const SizedBox(height: 20),
                               TextButton(
                                 onPressed: _load,
                                 child: Text(

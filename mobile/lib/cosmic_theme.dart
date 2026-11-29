@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Bundled OFL Cormorant Garamond headings and Literata body text stay offline.
+/// Bundled OFL display lettering and readable interface type stay offline.
 abstract final class CosmicPalette {
   static const deep = Color(0xff050507);
   static const night = Color(0xff090e20);
@@ -12,16 +12,19 @@ abstract final class CosmicPalette {
   static const galaxy = Color(0xff96aaf9);
   static const aurora = Color(0xff71dcc5);
   static const gravity = Color(0xffedb584);
+  static const accent = Color(0xff8acac0);
+  static const muted = Color(0xffa4b5c0);
+  static const surface = Color(0xff071219);
 }
 
 ThemeData get cosmicTheme {
   final base = ThemeData(
     brightness: Brightness.dark,
-    fontFamily: 'Literata',
+    fontFamily: 'Manrope',
     typography: Typography.material2021(platform: defaultTargetPlatform),
   );
   final text = base.textTheme.apply(
-    fontFamily: 'Literata',
+    fontFamily: 'Manrope',
     bodyColor: CosmicPalette.white,
     displayColor: CosmicPalette.white,
   );
@@ -39,6 +42,10 @@ ThemeData get cosmicTheme {
     ),
     scaffoldBackgroundColor: CosmicPalette.deep,
     canvasColor: CosmicPalette.deep,
+    splashFactory: NoSplash.splashFactory,
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    focusColor: CosmicPalette.accent.withValues(alpha: .14),
     textTheme: text.copyWith(
       displayLarge: text.displayLarge?.copyWith(
         fontFamily: 'Cormorant Garamond',
@@ -135,6 +142,48 @@ ThemeData get cosmicTheme {
       filled: false,
       hintStyle: text.bodyLarge?.copyWith(color: CosmicPalette.silver),
     ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: CosmicPalette.accent,
+      selectionColor: CosmicPalette.accent.withValues(alpha: .24),
+      selectionHandleColor: CosmicPalette.accent,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: CosmicPalette.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(
+          color: CosmicPalette.accent.withValues(alpha: .24),
+          width: .7,
+        ),
+      ),
+      titleTextStyle: const TextStyle(
+        fontFamily: 'Cormorant Garamond',
+        fontSize: 30,
+        height: 1.15,
+        fontWeight: FontWeight.w400,
+        color: CosmicPalette.white,
+      ),
+      contentTextStyle: const TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: 15,
+        height: 1.6,
+        color: CosmicPalette.muted,
+      ),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: const Color(0xff122322),
+      contentTextStyle: const TextStyle(
+        fontFamily: 'Manrope',
+        color: CosmicPalette.white,
+        height: 1.5,
+      ),
+      behavior: SnackBarBehavior.floating,
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: CosmicPalette.silver.withValues(alpha: 0.10),
@@ -143,7 +192,7 @@ ThemeData get cosmicTheme {
         disabledForegroundColor: CosmicPalette.silver.withValues(alpha: 0.45),
         minimumSize: const Size(48, 56),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         side: BorderSide(
           color: CosmicPalette.silver.withValues(alpha: 0.28),
           width: 0.8,
@@ -160,7 +209,7 @@ ThemeData get cosmicTheme {
           color: CosmicPalette.silver.withValues(alpha: 0.24),
           width: 0.8,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(

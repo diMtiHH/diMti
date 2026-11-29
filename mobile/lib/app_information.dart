@@ -51,6 +51,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
       final accepted = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
+          scrollable: true,
           title: Text(t('Поделиться только темой?', 'Share only the topic?')),
           content: SingleChildScrollView(
             child: Text(
@@ -159,7 +160,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
         ),
       ],
       InformationSection.about => [
-        'Спроси Вселенную · Ask the Universe\n1.1.0 (17)',
+        'Спроси Вселенную · Ask the Universe\n1.2.0 (18)',
         t(
           'Личная версия. Проверка вопроса, ответ, пауза и каталог работают без сети. Текст вопроса остаётся на устройстве и не записывается в историю.',
           'Personal version. Question checks, answers, pauses and the catalog work offline. Your question stays on the device and is not saved in a history.',
@@ -317,7 +318,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
             onPressed: () => showLicensePage(
               context: context,
               applicationName: 'Ask the Universe',
-              applicationVersion: '1.1.0',
+              applicationVersion: '1.2.0',
             ),
             label: t('Лицензии компонентов', 'Component licenses'),
           ),

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'aura_ui.dart';
+
 /// The cover waits for actual session/model and shader readiness. Animation is
 /// decorative and never pretends that elapsed time proves successful loading.
 class UniverseStartup extends StatefulWidget {
@@ -109,7 +111,7 @@ class _UniverseStartupState extends State<UniverseStartup>
         : '${ru ? 'Привет' : 'Hello'}, ${widget.name}';
     return ColoredBox(
       key: const ValueKey('startup-full-bleed'),
-      color: const Color(0xff050a12),
+      color: const Color(0xff050c13),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -118,72 +120,101 @@ class _UniverseStartupState extends State<UniverseStartup>
               child: CustomPaint(painter: _StartupSky(widget.accent)),
             ),
           ),
-          Align(
-            alignment: Alignment(0, compact ? -.45 : -.24),
-            child: RepaintBoundary(
-              child: SizedBox.square(
-                dimension: compact ? 126 : 192,
-                child: CustomPaint(
-                  painter: _CreationLight(_light, widget.accent),
-                ),
-              ),
-            ),
-          ),
           SafeArea(
-            child: Align(
-              alignment: const Alignment(0, .35),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      ru ? 'ТВОЯ ВСЕЛЕННАЯ' : 'YOUR UNIVERSE',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: widget.accent.withValues(alpha: .8),
-                        fontSize: 10,
-                        letterSpacing: 3,
-                      ),
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                key: const ValueKey('startup-scroll'),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: compact ? 24 : 36,
+                      vertical: 28,
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      _welcome
-                          ? greeting
-                          : (ru
-                                ? 'Создаём твою Вселенную'
-                                : 'Creating your Universe'),
-                      key: const ValueKey('startup-title'),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.headlineLarge
-                          ?.copyWith(fontWeight: FontWeight.w300),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ExcludeSemantics(
+                          child: RepaintBoundary(
+                            child: SizedBox.square(
+                              dimension: compact ? 136 : 196,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Positioned.fill(
+                                    child: CustomPaint(
+                                      painter: _CreationLight(
+                                        _light,
+                                        widget.accent,
+                                      ),
+                                    ),
+                                  ),
+                                  AuraBrandMark(
+                                    size: compact ? 36 : 44,
+                                    color: widget.accent,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: compact ? 24 : 38),
+                        Text(
+                          ru ? 'ТВОЯ ВСЕЛЕННАЯ' : 'YOUR UNIVERSE',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: widget.accent.withValues(alpha: .8),
+                                fontFamily: 'Manrope',
+                                fontSize: 11,
+                                letterSpacing: 2,
+                              ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          _welcome
+                              ? greeting
+                              : (ru
+                                    ? 'Создаём твою Вселенную'
+                                    : 'Creating your Universe'),
+                          key: const ValueKey('startup-title'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineLarge
+                              ?.copyWith(
+                                fontFamily: 'Cormorant Garamond',
+                                fontSize: compact ? 32 : 38,
+                                height: 1.15,
+                                fontWeight: FontWeight.w400,
+                              ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          _welcome
+                              ? (ru
+                                    ? 'Мгновение тишины…'
+                                    : 'A moment of stillness…')
+                              : (ru
+                                    ? 'Всё начинается с искры'
+                                    : 'It begins with a spark'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                fontFamily: 'Manrope',
+                                height: 1.6,
+                                color: const Color(0xffa4b5c0),
+                              ),
+                        ),
+                        const SizedBox(height: 24),
+                        SizedBox(
+                          width: 40,
+                          height: 1,
+                          child: ColoredBox(
+                            color: widget.accent.withValues(alpha: .45),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 20),
-                    Text(
-                      _welcome
-                          ? (ru
-                                ? 'Мгновение тишины…'
-                                : 'A moment of stillness…')
-                          : (ru
-                                ? 'Всё начинается с искры'
-                                : 'It begins with a spark'),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: const Color(0xff949eac)),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: 40,
-                      height: 1,
-                      child: ColoredBox(
-                        color: widget.accent.withValues(alpha: .45),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -212,48 +243,38 @@ class _CreationLight extends CustomPainter {
     final center = size.center(Offset.zero);
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = .65;
+      ..strokeWidth = .7;
     final t = time.value * math.pi * 2;
-    for (var strand = 0; strand < 16; strand++) {
-      final path = Path();
-      for (var i = 0; i <= 60; i++) {
-        final a = i / 60 * math.pi * 2;
-        final r = 52 + strand * .9 + 5 * math.sin(a * 3 + t + strand * .26);
-        final p = center + Offset(math.cos(a) * r, math.sin(a) * r * .63);
-        final angle = strand * .135 + .12 * math.sin(t);
-        final relative = p - center;
-        final q =
-            center +
+    final radius = size.shortestSide * .39;
+    final points = <Offset>[];
+    for (var i = 0; i < 7; i++) {
+      final angle = -math.pi / 2 + i * math.pi * 2 / 7;
+      final drift = 1 + .035 * math.sin(t + i * .8);
+      points.add(
+        center +
             Offset(
-              relative.dx * math.cos(angle) - relative.dy * math.sin(angle),
-              relative.dx * math.sin(angle) + relative.dy * math.cos(angle),
-            );
-        if (i == 0) {
-          path.moveTo(q.dx, q.dy);
-        } else {
-          path.lineTo(q.dx, q.dy);
-        }
-      }
-      paint.color = accent.withValues(alpha: .12 + .14 * (strand % 4) / 3);
-      canvas.drawPath(path, paint);
+              math.cos(angle) * radius * drift,
+              math.sin(angle) * radius * drift,
+            ),
+      );
     }
-    paint
-      ..style = PaintingStyle.fill
-      ..color = const Color(0xffe7f2ee);
-    canvas.drawCircle(center, 1.4, paint);
-    paint
-      ..style = PaintingStyle.stroke
-      ..color = accent.withValues(alpha: .5);
-    canvas.drawLine(
-      center - const Offset(0, 7),
-      center + const Offset(0, 7),
-      paint,
-    );
-    canvas.drawLine(
-      center - const Offset(7, 0),
-      center + const Offset(7, 0),
-      paint,
-    );
+    for (final edge in const [(0, 2), (2, 3), (3, 5), (5, 6), (6, 0)]) {
+      paint.color = accent.withValues(alpha: .17);
+      canvas.drawLine(points[edge.$1], points[edge.$2], paint);
+    }
+    for (var i = 0; i < points.length; i++) {
+      final strength = .45 + .25 * (1 + math.sin(t + i)) / 2;
+      paint
+        ..style = PaintingStyle.fill
+        ..color = accent.withValues(alpha: strength);
+      canvas.drawCircle(points[i], i.isEven ? 1.8 : 1.1, paint);
+      if (i == 0 || i == 3) {
+        paint
+          ..style = PaintingStyle.stroke
+          ..color = accent.withValues(alpha: .18);
+        canvas.drawCircle(points[i], 4.5, paint);
+      }
+    }
   }
 
   @override

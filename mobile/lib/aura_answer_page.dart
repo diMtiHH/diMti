@@ -101,6 +101,8 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
     final answer = widget.answer == Answer.yes
         ? t('Да', 'Yes')
         : t('Нет', 'No');
+    final accent = auraAccent(widget.profile.background.name);
+    final compact = MediaQuery.sizeOf(context).height < 700;
     final ringSize = math.min(
       112.0 * (MediaQuery.textScalerOf(context).scale(24) / 24).clamp(1, 2),
       MediaQuery.sizeOf(context).width - 56,
@@ -128,7 +130,12 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                               t('Ответ Вселенной', 'Answer from the Universe'),
                               key: const ValueKey('answer-heading'),
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyMedium,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    fontFamily: 'Manrope',
+                                    color: const Color(0xffa4b5c0),
+                                    height: 1.5,
+                                  ),
                             ),
                           ),
                           IconButton(
@@ -149,6 +156,17 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+                                ExcludeSemantics(
+                                  child: Padding(
+                                    padding: EdgeInsets.only(
+                                      bottom: compact ? 18 : 28,
+                                    ),
+                                    child: AuraBrandMark(
+                                      size: 24,
+                                      color: accent.withValues(alpha: .72),
+                                    ),
+                                  ),
+                                ),
                                 AnimatedBuilder(
                                   animation: _fade,
                                   builder: (context, _) {
@@ -178,7 +196,7 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                                                 fontFamily:
                                                     'Cormorant Garamond',
                                                 fontWeight: FontWeight.w300,
-                                                fontSize: 86,
+                                                fontSize: 96,
                                                 letterSpacing:
                                                     0.3 + 1.2 * (1 - visible),
                                                 color: const Color(0xfff2f5fb),
@@ -201,19 +219,46 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                                     );
                                   },
                                 ),
-                                const SizedBox(height: 38),
+                                SizedBox(height: compact ? 24 : 36),
                                 if (widget.question.isNotEmpty) ...[
+                                  Text(
+                                    t('ТВОЙ ВОПРОС', 'YOUR QUESTION'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall
+                                        ?.copyWith(
+                                          fontFamily: 'Manrope',
+                                          fontSize: 10,
+                                          letterSpacing: 1.6,
+                                          color: const Color(0xffa4b5c0),
+                                        ),
+                                  ),
+                                  const SizedBox(height: 12),
                                   Text(
                                     widget.question,
                                     key: const ValueKey('answer-question'),
                                     textAlign: TextAlign.center,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .bodyLarge,
+                                        .titleLarge
+                                        ?.copyWith(
+                                          fontFamily: 'Cormorant Garamond',
+                                          fontSize: 25,
+                                          height: 1.35,
+                                          color: const Color(0xffeef3f5),
+                                        ),
                                   ),
-                                  const SizedBox(height: 30),
+                                  const SizedBox(height: 28),
                                 ],
                                 if (session.phase == SessionPhase.cooldown) ...[
+                                  ExcludeSemantics(
+                                    child: Container(
+                                      width: 32,
+                                      height: .6,
+                                      color: accent.withValues(alpha: .4),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 24),
                                   TweenAnimationBuilder<double>(
                                     key: const ValueKey('answer-ring'),
                                     tween: Tween<double>(
@@ -262,7 +307,16 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                                           ),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .headlineSmall,
+                                              .headlineSmall
+                                              ?.copyWith(
+                                                fontFamily: 'Manrope',
+                                                fontSize: 22,
+                                                fontWeight: FontWeight.w400,
+                                                fontFeatures: const [
+                                                  ui.FontFeature.tabularFigures(),
+                                                ],
+                                                color: const Color(0xffeef3f5),
+                                              ),
                                         ),
                                       ),
                                     ),
@@ -274,15 +328,72 @@ class _AuraAnswerPageState extends State<AuraAnswerPage>
                                       'Until your next question',
                                     ),
                                     textAlign: TextAlign.center,
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(
+                                          fontFamily: 'Manrope',
+                                          color: const Color(0xffa4b5c0),
+                                        ),
                                   ),
                                 ],
-                                const SizedBox(height: 28),
-                                TextButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  child: Text(
-                                    t(
-                                      'Вернуться во Вселенную',
-                                      'Return to the Universe',
+                                const SizedBox(height: 32),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 340,
+                                  ),
+                                  child: TextButton(
+                                    key: const ValueKey('answer-return'),
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 16,
+                                        horizontal: 4,
+                                      ),
+                                      minimumSize: const Size(
+                                        double.infinity,
+                                        52,
+                                      ),
+                                      foregroundColor: accent,
+                                      splashFactory: NoSplash.splashFactory,
+                                      shape: const RoundedRectangleBorder(),
+                                    ),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        border: Border(
+                                          bottom: BorderSide(
+                                            color: accent.withValues(alpha: .3),
+                                            width: .6,
+                                          ),
+                                        ),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 14,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                t(
+                                                  'Вернуться во Вселенную',
+                                                  'Return to the Universe',
+                                                ),
+                                                style: const TextStyle(
+                                                  fontFamily: 'Manrope',
+                                                  fontSize: 14,
+                                                  height: 1.5,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 14),
+                                            AuraIcon(
+                                              kind: AuraIconKind.arrowRight,
+                                              size: 20,
+                                              color: accent,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -314,7 +425,20 @@ class _PauseRing extends CustomPainter {
   _PauseRing(this.fraction, this.color);
   @override
   void paint(Canvas canvas, Size size) {
-    final bounds = (Offset.zero & size).deflate(2);
+    final bounds = (Offset.zero & size).deflate(7);
+    final center = bounds.center;
+    final radius = bounds.width / 2;
+    for (var tick = 0; tick < 12; tick++) {
+      final angle = -math.pi / 2 + tick * math.pi / 6;
+      final direction = Offset(math.cos(angle), math.sin(angle));
+      canvas.drawLine(
+        center + direction * (radius + 3),
+        center + direction * (radius + 5),
+        Paint()
+          ..color = color.withValues(alpha: .25)
+          ..strokeWidth = .65,
+      );
+    }
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
@@ -328,6 +452,14 @@ class _PauseRing extends CustomPainter {
         ..color = color.withValues(alpha: .8)
         ..strokeCap = StrokeCap.round,
     );
+    if (fraction > 0) {
+      final angle = -math.pi / 2 + 2 * math.pi * fraction.clamp(0, 1);
+      canvas.drawCircle(
+        center + Offset(math.cos(angle), math.sin(angle)) * radius,
+        2.2,
+        Paint()..color = color.withValues(alpha: .95),
+      );
+    }
   }
 
   @override

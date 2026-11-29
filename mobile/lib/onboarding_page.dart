@@ -137,6 +137,7 @@ class _OnboardingPageState extends State<OnboardingPage>
       setState(() => _nameInvalid = true);
       return;
     }
+    FocusScope.of(context).unfocus();
     _audio.stop();
     final audioEpoch = _audioEpoch;
     final saved = await controller.save(
@@ -176,6 +177,76 @@ class _OnboardingPageState extends State<OnboardingPage>
       _startNarration();
   }
 
+  Widget _action(
+    String label,
+    VoidCallback? onPressed, {
+    bool primary = true,
+  }) => AuraAction(
+    label: label,
+    onPressed: onPressed,
+    primary: primary,
+    arrow: primary,
+    accent: auraAccent(widget.controller.profile!.background.name),
+  );
+
+  Widget _progress() {
+    final accent = auraAccent(widget.controller.profile!.background.name);
+    final labels = [
+      t('ЗНАКОМСТВО', 'WELCOME'),
+      t('ТВОЁ ПРОСТРАНСТВО', 'YOUR SPACE'),
+      t('ПРИНЦИПЫ', 'PRINCIPLES'),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                labels[_step],
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  fontFamily: 'Manrope',
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                  color: const Color(0xffa4b5c0),
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Text(
+              '${_step + 1} / 3',
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(fontFamily: 'Manrope', color: accent),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        ExcludeSemantics(
+          child: Row(
+            children: [
+              for (var index = 0; index < 3; index++) ...[
+                if (index > 0)
+                  Container(
+                    width: 27,
+                    height: .6,
+                    color: accent.withValues(alpha: .25),
+                  ),
+                Container(
+                  width: index == _step ? 7 : 4,
+                  height: index == _step ? 7 : 4,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: accent.withValues(alpha: index <= _step ? .9 : .3),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _body() {
     final controller = widget.controller, profile = controller.profile!;
     final style = Theme.of(context).textTheme;
@@ -183,7 +254,7 @@ class _OnboardingPageState extends State<OnboardingPage>
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 18),
+          const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -195,9 +266,15 @@ class _OnboardingPageState extends State<OnboardingPage>
                 ),
               ),
               Expanded(
-                child: Text(
-                  t('Спроси\nВселенную', 'Ask the\nUniverse'),
-                  style: style.displaySmall,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    t('Спроси\nВселенную', 'Ask the\nUniverse'),
+                    style: style.displaySmall?.copyWith(
+                      fontSize: 42,
+                      height: 1.06,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -208,15 +285,20 @@ class _OnboardingPageState extends State<OnboardingPage>
               'Среди миллиардов звёзд у каждого есть свой вопрос. Но прежде чем ты задашь свой, давай познакомимся. Как мне к тебе обращаться?',
               'Among billions of stars, everyone has a question. Before you ask yours, let’s get to know each other. What should I call you?',
             ),
-            style: style.bodyLarge,
+            style: style.bodyLarge?.copyWith(
+              height: 1.7,
+              color: const Color(0xffc2ced6),
+            ),
           ),
           const SizedBox(height: 30),
           TextField(
             controller: _name,
             maxLength: 40,
+            textInputAction: TextInputAction.done,
             textCapitalization: TextCapitalization.words,
             enableSuggestions: false,
             autocorrect: false,
+            style: style.headlineMedium?.copyWith(fontSize: 28),
             decoration: InputDecoration(
               labelText: t('Твоё имя', 'Your name'),
               enabledBorder: const UnderlineInputBorder(
@@ -227,10 +309,20 @@ class _OnboardingPageState extends State<OnboardingPage>
                   color: auraAccent(profile.background.name),
                 ),
               ),
-              helperText: t(
-                'Необязательно · только на этом устройстве',
-                'Optional · only on this device',
+              helper: Text(
+                t(
+                  'Необязательно · только на этом устройстве',
+                  'Optional · only on this device',
+                ),
+                key: const ValueKey('onboarding-name-help'),
+                style: style.bodySmall?.copyWith(
+                  color: const Color(0xffa4b5c0),
+                  height: 1.5,
+                ),
               ),
+              errorMaxLines: 6,
+              filled: false,
+              contentPadding: const EdgeInsets.symmetric(vertical: 16),
               errorText: _nameInvalid
                   ? t(
                       'До 40 символов, без переносов строк',
@@ -238,16 +330,18 @@ class _OnboardingPageState extends State<OnboardingPage>
                     )
                   : null,
             ),
+            onTapOutside: (_) => FocusScope.of(context).unfocus(),
+            onChanged: (_) {
+              if (_nameInvalid) setState(() => _nameInvalid = false);
+            },
             onSubmitted: (_) => _go(1),
           ),
           const SizedBox(height: 24),
-          FilledButton(
-            onPressed: _blocked ? null : () => _go(1),
-            child: Text(t('Продолжить', 'Continue')),
-          ),
-          TextButton(
-            onPressed: _blocked ? null : () => _go(1, skipName: true),
-            child: Text(t('Пропустить', 'Skip')),
+          _action(t('Продолжить', 'Continue'), _blocked ? null : () => _go(1)),
+          _action(
+            t('Пропустить', 'Skip'),
+            _blocked ? null : () => _go(1, skipName: true),
+            primary: false,
           ),
         ],
       );
@@ -261,7 +355,7 @@ class _OnboardingPageState extends State<OnboardingPage>
               'Выбери, как Вселенная\nбудет тебе отвечать',
               'Choose how the Universe\nwill answer you',
             ),
-            style: style.headlineMedium,
+            style: style.headlineLarge?.copyWith(fontSize: 34, height: 1.15),
           ),
           const SizedBox(height: 28),
           PersonalizationControls(
@@ -272,13 +366,11 @@ class _OnboardingPageState extends State<OnboardingPage>
             onChanged: (next) => controller.save(next),
           ),
           const SizedBox(height: 26),
-          FilledButton(
-            onPressed: _blocked ? null : () => _go(2),
-            child: Text(t('Продолжить', 'Continue')),
-          ),
-          TextButton(
-            onPressed: _blocked ? null : () => _go(0),
-            child: Text(t('Назад', 'Back')),
+          _action(t('Продолжить', 'Continue'), _blocked ? null : () => _go(2)),
+          _action(
+            t('Назад', 'Back'),
+            _blocked ? null : () => _go(0),
+            primary: false,
           ),
         ],
       );
@@ -305,7 +397,7 @@ class _OnboardingPageState extends State<OnboardingPage>
       children: [
         Text(
           t('Принципы взаимодействия', 'Our principles'),
-          style: style.headlineMedium,
+          style: style.headlineLarge?.copyWith(fontSize: 34, height: 1.15),
         ),
         const SizedBox(height: 26),
         if (_trackFailed)
@@ -329,7 +421,7 @@ class _OnboardingPageState extends State<OnboardingPage>
               child: Text(
                 visible.isEmpty ? '…' : visible,
                 key: const ValueKey('principles-text'),
-                style: style.bodyLarge,
+                style: style.bodyLarge?.copyWith(height: 1.75),
               ),
             ),
           ),
@@ -365,14 +457,15 @@ class _OnboardingPageState extends State<OnboardingPage>
             ),
         ],
         const SizedBox(height: 22),
-        FilledButton(
-          onPressed: _blocked || track == null ? null : _accept,
-          child: Text(t('Я понимаю и принимаю', 'I understand and accept')),
+        _action(
+          t('Я понимаю и принимаю', 'I understand and accept'),
+          _blocked || track == null ? null : _accept,
         ),
         if (!profile.completed)
-          TextButton(
-            onPressed: _blocked ? null : () => _go(1),
-            child: Text(t('Назад', 'Back')),
+          _action(
+            t('Назад', 'Back'),
+            _blocked ? null : () => _go(1),
+            primary: false,
           ),
       ],
     );
@@ -382,73 +475,101 @@ class _OnboardingPageState extends State<OnboardingPage>
   Widget build(BuildContext context) => AuraScene(
     background: widget.controller.profile!.background.name,
     form: widget.controller.profile!.answerStyle.name,
-    active: _active,
+    // A quiet background keeps long reading and keyboard work inexpensive.
+    // The explicit appearance preview on slide two owns its own interaction.
+    active: false,
     showForm: false,
     preview: _step == 1,
-    child: Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x66050c13), Color(0xb3050c13), Color(0xdd050c13)],
+        ),
+      ),
+      child: Scaffold(
         backgroundColor: Colors.transparent,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 20),
-            child: SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(
-                  value: 'ru',
-                  label: Text('RU'),
-                  tooltip: 'Русский',
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          automaticallyImplyLeading: false,
+          title: _step == 0
+              ? null
+              : const AuraBrandMark(size: 22, color: Color(0xff8acac0)),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 20),
+              child: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(
+                    value: 'ru',
+                    label: Text('RU'),
+                    tooltip: 'Русский',
+                  ),
+                  ButtonSegment(
+                    value: 'en',
+                    label: Text('EN'),
+                    tooltip: 'English',
+                  ),
+                ],
+                selected: {widget.language},
+                showSelectedIcon: false,
+                onSelectionChanged: _blocked
+                    ? null
+                    : (values) => widget.onLanguage(values.single),
+                style: ButtonStyle(
+                  visualDensity: VisualDensity.compact,
+                  minimumSize: const WidgetStatePropertyAll(Size(48, 44)),
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (states) => states.contains(WidgetState.selected)
+                        ? const Color(0x198acac0)
+                        : Colors.transparent,
+                  ),
+                  foregroundColor: const WidgetStatePropertyAll(
+                    Color(0xffc2d8d3),
+                  ),
+                  side: const WidgetStatePropertyAll(
+                    BorderSide(color: Color(0x338acac0), width: .6),
+                  ),
+                  textStyle: const WidgetStatePropertyAll(
+                    TextStyle(fontFamily: 'Manrope', fontSize: 12),
+                  ),
                 ),
-                ButtonSegment(
-                  value: 'en',
-                  label: Text('EN'),
-                  tooltip: 'English',
-                ),
-              ],
-              selected: {widget.language},
-              showSelectedIcon: false,
-              onSelectionChanged: _blocked
-                  ? null
-                  : (values) => widget.onLanguage(values.single),
-              style: const ButtonStyle(
-                visualDensity: VisualDensity.compact,
-                minimumSize: WidgetStatePropertyAll(Size(48, 44)),
               ),
             ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: ListView(
-              key: ValueKey('onboarding-$_step-${widget.language}'),
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
-              children: [
-                if (widget.controller.failed) ...[
-                  Text(
-                    t(
-                      'Не удалось сохранить настройки. Данные не сброшены.',
-                      'Could not save settings. Your data has not been reset.',
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: ListView(
+                key: ValueKey('onboarding-$_step-${widget.language}'),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(28, 20, 28, 36),
+                children: [
+                  if (widget.controller.failed) ...[
+                    Text(
+                      t(
+                        'Не удалось сохранить настройки. Данные не сброшены.',
+                        'Could not save settings. Your data has not been reset.',
+                      ),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: widget.controller.busy
-                        ? null
-                        : widget.controller.load,
-                    child: Text(t('Повторить загрузку', 'Retry loading')),
-                  ),
-                  const SizedBox(height: 16),
+                    TextButton(
+                      onPressed: widget.controller.busy
+                          ? null
+                          : widget.controller.load,
+                      child: Text(t('Повторить загрузку', 'Retry loading')),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  if (!widget.controller.profile!.completed) _progress(),
+                  const SizedBox(height: 30),
+                  _body(),
                 ],
-                if (!widget.controller.profile!.completed)
-                  Text(
-                    '${_step + 1} / 3',
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                const SizedBox(height: 20),
-                _body(),
-              ],
+              ),
             ),
           ),
         ),

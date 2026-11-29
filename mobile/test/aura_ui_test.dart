@@ -47,7 +47,7 @@ void main() {
         );
         await tester.tap(find.byTooltip('Settings'));
         expect(taps, 1);
-        expect(cosmicTheme.textTheme.bodyLarge!.fontFamily, 'Literata');
+        expect(cosmicTheme.textTheme.bodyLarge!.fontFamily, 'Manrope');
         expect(
           cosmicTheme.textTheme.displayLarge!.fontFamily,
           'Cormorant Garamond',

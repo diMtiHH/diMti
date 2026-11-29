@@ -323,14 +323,44 @@ void main() {
       await flush(tester);
       expect(find.text('2 / 3'), findsOneWidget);
       expect(narration.plays, isEmpty);
-      await tester.ensureVisible(find.text('Продолжить'));
-      await tester.tap(find.text('Продолжить'));
+      final continueButton = find.widgetWithText(FilledButton, 'Продолжить');
+      await tester.ensureVisible(continueButton);
+      // Scroll changes and the appearance preview's layout complete on a frame.
+      // Hit-test the settled button before tapping, rather than using old bounds.
+      await flush(tester);
+      await tester.ensureVisible(continueButton);
+      await tester.pump();
+      expect(continueButton.hitTestable(), findsOneWidget);
+      await tester.tap(continueButton);
+      await flush(tester);
+      expect(controller.profile!.onboardingStep, 2);
+      expect(controller.profile!.completed, isFalse);
+      final thirdStep = find.byKey(const ValueKey('onboarding-2-ru'));
+      expect(thirdStep, findsOneWidget);
+      // Returning from the lower appearance controls can leave the lazy list
+      // scrolled. Bring its step header back into view before checking the UI.
+      await tester.scrollUntilVisible(
+        find.text('3 / 3'),
+        -300,
+        scrollable: find
+            .descendant(of: thirdStep, matching: find.byType(Scrollable))
+            .first,
+      );
       await flush(tester);
       expect(find.text('3 / 3'), findsOneWidget);
+      expect(find.text('Принципы взаимодействия'), findsOneWidget);
       expect(narration.plays, hasLength(1));
       backend.writeGate = Completer<void>();
-      await tester.ensureVisible(find.text('Я понимаю и принимаю'));
-      await tester.tap(find.text('Я понимаю и принимаю'));
+      final acceptButton = find.widgetWithText(
+        FilledButton,
+        'Я понимаю и принимаю',
+      );
+      await tester.ensureVisible(acceptButton);
+      await flush(tester);
+      await tester.ensureVisible(acceptButton);
+      await tester.pump();
+      expect(acceptButton.hitTestable(), findsOneWidget);
+      await tester.tap(acceptButton);
       await flush(tester);
       expect(controller.profile!.completed, isFalse);
       expect(controller.busy, isTrue);

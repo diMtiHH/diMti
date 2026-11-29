@@ -113,14 +113,14 @@ void main() {
     if (assetsReady) return;
     await tester.runAsync(() async {
       await warmUpAuraShaders();
-      for (final family in ['Cormorant Garamond', 'Literata']) {
+      for (final family in ['Cormorant Garamond', 'Literata', 'Manrope']) {
         final loader = FontLoader(family);
         final prefix = family.replaceAll(' ', '');
         final weights = [
           if (family == 'Cormorant Garamond') 'Light',
           'Regular',
           'Medium',
-          'SemiBold',
+          if (family != 'Manrope') 'SemiBold',
         ];
         for (final weight in weights) {
           loader.addFont(rootBundle.load('assets/fonts/$prefix-$weight.ttf'));
@@ -323,8 +323,13 @@ void main() {
     'capture answer at iPhone width and compact screen with large text',
     (tester) async {
       await assets(tester);
-      for (final largeText in [false, true]) {
-        final f = _AnswerFixture()..language = largeText ? 'en' : 'ru';
+      for (final (language, largeText) in [
+        ('ru', false),
+        ('en', false),
+        ('ru', true),
+        ('en', true),
+      ]) {
+        final f = _AnswerFixture()..language = language;
         await f.mount(
           tester,
           size: largeText ? const Size(320, 568) : const Size(430, 932),
@@ -340,35 +345,44 @@ void main() {
         final boundary = tester.renderObject<RenderRepaintBoundary>(
           find.byKey(f.boundary),
         );
-        await tester.runAsync(() async {
-          final image = await boundary.toImage(pixelRatio: 2);
-          try {
-            final png = await image.toByteData(format: ui.ImageByteFormat.png);
-            final output = File(
-              'build/stage6/screens/answer-${largeText ? 'compact-large-text' : 'iphone'}.png',
-            );
-            await output.parent.create(recursive: true);
-            await output.writeAsBytes(png!.buffer.asUint8List());
-          } finally {
-            image.dispose();
-          }
-        });
+        if (const bool.fromEnvironment('CAPTURE_VISUALS'))
+          await tester.runAsync(() async {
+            final image = await boundary
+                .toImage(pixelRatio: 2)
+                .timeout(const Duration(seconds: 15));
+            try {
+              final png = await image
+                  .toByteData(format: ui.ImageByteFormat.png)
+                  .timeout(const Duration(seconds: 15));
+              final output = File(
+                'build/visual-120/answer-$language-${largeText ? 'compact-large-text' : 'iphone'}.png',
+              );
+              await output.parent.create(recursive: true);
+              await output.writeAsBytes(png!.buffer.asUint8List());
+            } finally {
+              image.dispose();
+            }
+          });
         await tester.ensureVisible(
           find.text(
-            largeText ? 'Return to the Universe' : 'Вернуться во Вселенную',
+            language == 'en'
+                ? 'Return to the Universe'
+                : 'Вернуться во Вселенную',
           ),
         );
         await tester.pump();
         expect(tester.takeException(), isNull);
-        if (largeText) {
+        if (largeText && const bool.fromEnvironment('CAPTURE_VISUALS')) {
           await tester.runAsync(() async {
-            final image = await boundary.toImage(pixelRatio: 2);
+            final image = await boundary
+                .toImage(pixelRatio: 2)
+                .timeout(const Duration(seconds: 15));
             try {
-              final png = await image.toByteData(
-                format: ui.ImageByteFormat.png,
-              );
+              final png = await image
+                  .toByteData(format: ui.ImageByteFormat.png)
+                  .timeout(const Duration(seconds: 15));
               await File(
-                'build/stage6/screens/answer-compact-large-text-timer.png',
+                'build/visual-120/answer-$language-compact-large-text-timer.png',
               ).writeAsBytes(png!.buffer.asUint8List());
             } finally {
               image.dispose();
