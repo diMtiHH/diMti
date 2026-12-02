@@ -74,12 +74,19 @@ void main() {
       final controller = AuraInteractionController();
       const boundaryKey = ValueKey('native-aura-frame');
       final combinations = <String>{};
+      var coldRasterPending = true;
 
       Future<void> waitForRaster(AuraRasterCache cache, String label) async {
         final watch = Stopwatch()..start();
-        const deadline = Duration(seconds: 30);
+        // A fresh Intel simulator compiled the first Metal pipelines for more
+        // than 47 seconds in CI. Asset loading does not finish that GPU work.
+        // Allow one bounded cold start; every later image keeps the 30s limit.
+        final deadline = coldRasterPending
+            ? const Duration(minutes: 2)
+            : const Duration(seconds: 30);
         String details() =>
-            '$label; elapsed=${watch.elapsedMilliseconds} ms, '
+            '$label; cold=$coldRasterPending; '
+            'elapsed=${watch.elapsedMilliseconds} ms, '
             'started=${cache.startedFrames}, completed=${cache.completedFrames}, '
             'discarded=${cache.discardedFrames}, inFlight=${cache.inFlight}, '
             'lifecycle=${tester.binding.lifecycleState}, '
@@ -114,6 +121,7 @@ void main() {
           await tester.pump();
           if (cache.inFlight == 0 && cache.image != null) {
             debugPrint('AURA raster ready ${details()}');
+            coldRasterPending = false;
             return;
           }
         }
@@ -265,6 +273,6 @@ void main() {
         controller.dispose();
       }
     },
-    timeout: const Timeout(Duration(minutes: 3)),
+    timeout: const Timeout(Duration(minutes: 5)),
   );
 }
