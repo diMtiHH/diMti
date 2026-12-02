@@ -187,7 +187,9 @@ class V8EvidenceUnitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = self.history_fixture(directory)
             source_bytes = {path:path.read_bytes() for path in root.rglob('*') if path.is_file()}
-            destination = root/'reports/publication-v8'
+            # CI temporary paths can have an alias (for example RUNNER~1 on
+            # Windows). Exercise canonical output paths on every platform.
+            destination = root/'reports/../reports/publication-v8'
             with mock.patch.object(v8_evidence, 'ROOT', root):
                 outputs, history = v8_evidence.prepare_publication(2, destination)
             self.assertEqual(history['final_attempt'], 2)
@@ -202,7 +204,7 @@ class V8EvidenceUnitTests(unittest.TestCase):
             for path, payload in source_bytes.items():
                 self.assertEqual(path.read_bytes(), payload)
             published = {path.name:json.loads(payload) for path,payload in outputs
-                         if path.parent == destination}
+                         if path.parent == destination.resolve()}
             self.assertEqual(published['personal-v8-training-attempt1.json']['training_attempt'], 1)
             self.assertEqual(published['personal-v8-training-attempt2.json']['training_attempt'], 2)
             self.assertEqual(published['personal-v8-training.json']['training_attempt'], 2)
