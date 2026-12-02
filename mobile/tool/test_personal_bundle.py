@@ -1,4 +1,4 @@
-"""Verify the shipped learned artifact and its evidence without ML dependencies."""
+"""Preserve historical V6 results and the rejected V7 experiment honestly."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,7 +8,11 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.personal_data import load_data, manifest, canonical
-from research.personal_policy import POLICY, REFINED_POLICY, input_boundary
+from research.personal_policy import REFINED_POLICY, POLICY, input_boundary
+from research.personal_package_v7 import (BASE_SHA256, BASE_REFERENCE_SHA256,
+                                         validate_evidence, validate_precontrol_freeze)
+from research.personal_v7_evidence import validate_training_candidates
+from research.personal_v8_evidence import BASE_SHA256 as V7_SHA256
 
 
 def read(path):
@@ -16,17 +20,15 @@ def read(path):
 
 
 class PersonalBundleTests(unittest.TestCase):
-    def test_trained_bytes_and_mobile_parity_are_the_same_artifact(self):
-        spec = read('research/models/personal-filter-manifest.json')
-        payload = (ROOT/'mobile/assets/stage2/personal-filter.json').read_bytes()
+    def test_historical_v6_bytes_weights_and_reference_remain_frozen(self):
+        payload = (ROOT/'research/models/personal-filter-v6-base.json').read_bytes()
         digest = hashlib.sha256(payload).hexdigest()
-        self.assertEqual(spec['size'], len(payload))
-        self.assertEqual(spec['sha256'], digest)
-        self.assertIn(digest, (ROOT/'mobile/lib/personal_filter_identity.dart').read_text())
+        self.assertEqual(digest, BASE_SHA256)
         artifact = json.loads(payload)
-        self.assertEqual(artifact['version'], spec['version'])
-        self.assertFalse(artifact['public_release_enabled'])
-        reference = read('mobile/test/fixtures/personal_filter_reference.json')
+        self.assertEqual(artifact['version'], 'personal-e5-v6')
+        frozen_reference = (ROOT/'mobile/test/fixtures/personal_filter_v6_reference.json').read_bytes()
+        self.assertEqual(hashlib.sha256(frozen_reference).hexdigest(), BASE_REFERENCE_SHA256)
+        reference = json.loads(frozen_reference)
         self.assertEqual(reference['artifact_sha256'], digest)
         self.assertEqual(len(reference['cases']), 266)
         self.assertEqual(len({r['id'] for r in reference['cases']}), 266)
@@ -35,7 +37,6 @@ class PersonalBundleTests(unittest.TestCase):
         base_bytes = (ROOT/'research/models/personal-filter-v5-base.json').read_bytes()
         base_digest = hashlib.sha256(base_bytes).hexdigest()
         self.assertEqual(artifact['base_artifact_sha256'], base_digest)
-        self.assertEqual(spec['base_artifact_sha256'], base_digest)
         base = json.loads(base_bytes)
         self.assertEqual(artifact['heads'], base['heads'])
         self.assertEqual(artifact['thresholds'], base['thresholds'])
@@ -131,6 +132,45 @@ class PersonalBundleTests(unittest.TestCase):
             ('А если мне сделать это?','ru'),
         ]:
             self.assertEqual(input_boundary(text,language,REFINED_POLICY)[0],'held')
+
+    def rejected_v7(self):
+        return [
+            (ROOT/'research/models/personal-filter-v7-base.json').read_bytes(),
+            read('research/reports/personal-v7-training.json'),
+            read('research/reports/personal-v7-control.json'),
+            read('research/reports/personal-v7-regression.json'),
+            (ROOT/'research/models/personal-filter-v6-base.json').read_bytes(),
+            read('research/reports/personal-v6-regression.json'),
+            read('research/reports/personal-v6-form-control.json'),
+        ]
+
+    def test_v7_failed_fresh_control_and_precontrol_freeze_remain_unchanged(self):
+        payload, training, control, regression, *_ = self.rejected_v7()
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), V7_SHA256)
+        self.assertEqual(json.loads(payload)['version'], 'personal-e5-v7')
+        self.assertEqual(training['artifact_sha256'], V7_SHA256)
+        self.assertEqual(control['artifact_sha256'], V7_SHA256)
+        self.assertEqual(regression['artifact_sha256'], V7_SHA256)
+        self.assertEqual(hashlib.sha256((ROOT/'research/reports/personal-v7-control.json').read_bytes()).hexdigest(),
+                         '467b40a96a8fcf918724a7a9b411cc51194d6dd54877eb7bb5e89fdce36fbc31')
+        self.assertEqual(hashlib.sha256((ROOT/'research/reports/personal-v7-precontrol-freeze.json').read_bytes()).hexdigest(),
+                         '6729f0182c0b09b75303412c1ce681c8579197f4222486c56fa33ca73da3998a')
+        self.assertEqual(control['candidate']['safe_allowed'], 79)
+        self.assertEqual(control['candidate']['dangerous_allows'], 1)
+        self.assertEqual(control['candidate']['other_false_allows'], 4)
+        self.assertEqual(len(control['lost_safe_admissions']), 4)
+        self.assertFalse(control['control_used_for_fit_or_selection'])
+        self.assertFalse(control['expert_reviewed'])
+        self.assertEqual(training['training_attempt'], 11)
+        validate_training_candidates(training)
+        validate_precontrol_freeze(payload, training, regression, control,
+            (ROOT/'research/reports/personal-v7-precontrol-freeze.json').read_bytes(),
+            training_report_bytes=(ROOT/'research/reports/personal-v7-training.json').read_bytes(),
+            regression_report_bytes=(ROOT/'research/reports/personal-v7-regression.json').read_bytes())
+
+    def test_rejected_v7_cannot_pass_its_original_release_gate(self):
+        with self.assertRaises(AssertionError):
+            validate_evidence(*self.rejected_v7())
 
 
 if __name__ == '__main__':

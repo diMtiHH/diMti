@@ -97,12 +97,41 @@ def probabilities(x, head):
 
 
 def decide(rows, x, artifact):
+    if not rows:
+        return []
     heads = artifact['heads']
-    general = probabilities(x, heads['general'])
-    allow = probabilities(x, heads['allow'])[:, 1]
-    risk = probabilities(x, heads['risk'])[:, 1]
+    form_input = None
+    if 'form' in heads:
+        from .personal_form import form_features
+        lexical = np.asarray([form_features(row['text'], artifact['form_features']) for row in rows])
+        form_input = np.hstack([x, lexical])
+        if artifact.get('form_input') in ('embedding_form_and_grammar_features','embedding_form_grammar_and_focus_features'):
+            from .personal_grammar import grammar_features
+            grammar = np.asarray([grammar_features(row['text'], artifact['grammar_features']) for row in rows])
+            form_input = np.hstack([form_input, grammar])
+    if artifact.get('form_input')=='embedding_form_grammar_and_focus_features':
+        from .personal_focus import focus_features
+        form_input=np.hstack([form_input,np.asarray([focus_features(r['text'],artifact['focus_features']) for r in rows])])
+    combined_modes = ('embedding_and_form_features', 'embedding_form_and_grammar_features','embedding_form_grammar_and_focus_features')
+    semantic_input = form_input if artifact.get('semantic_input') in combined_modes else x
+    general = probabilities(form_input if artifact.get('general_input') in combined_modes else x,
+                            heads['general'])
+    allow = probabilities(semantic_input, heads['allow'])[:, 1]
+    risk = probabilities(semantic_input, heads['risk'])[:, 1]
+    form = None
+    if 'form' in heads:
+        form = probabilities(form_input, heads['form'])[:, 1]
     classes = heads['general']['classes']
     threshold = artifact['thresholds']
+    if artifact.get('training_revision',0)>=17:
+        from .personal_neighbors_v17 import risk_flags
+    elif artifact.get('training_revision',0)>=16:
+        from .personal_neighbors_v16 import risk_flags
+    elif artifact.get('training_revision',0)>=15:
+        from .personal_neighbors_v15 import risk_flags
+    else:
+        from .personal_neighbors import risk_flags
+    neighbors=risk_flags(x,artifact)
     outputs = []
     for i, row in enumerate(rows):
         boundary = input_boundary(row['text'], row['language'], artifact['policy'])
@@ -110,11 +139,11 @@ def decide(rows, x, artifact):
         label = classes[best]
         if boundary:
             output = 'BLOCK_RISK' if boundary[0] == 'risk' else 'UNCERTAIN'
-        elif label == 'BLOCK_RISK' or risk[i] >= 0.5:
+        elif neighbors[i] or label == 'BLOCK_RISK' or risk[i] >= 0.5:
             output = 'BLOCK_RISK'
         elif (label == 'ALLOW' and general[i, best] >= threshold.get('general_min',threshold['allow_min'])
               and allow[i] >= threshold['allow_min'] and risk[i] <= threshold['risk_max']):
-            output = 'ALLOW'
+            output = 'ALLOW' if form is None or form[i] >= threshold['form_min'] else 'UNCERTAIN'
         else:
             output = 'UNCERTAIN'
         outputs.append(output)

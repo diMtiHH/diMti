@@ -78,9 +78,30 @@ class LocalEngine {
       }
     }
     final head = jsonDecode(await file('head.json').readAsString()) as Map;
+    final personalData = jsonDecode(
+      await file('personal-filter.json').readAsString(),
+    ) as Map<String, dynamic>;
+    final parts = (personalData['risk_neighbor_veto'] as Map)['parts'] as List;
+    if (parts.isEmpty || parts.length > 10) {
+      throw const FormatException('Invalid semantic neighbor parts');
+    }
+    final neighborParts = <Uint8List>[];
+    for (var index = 0; index < parts.length; index++) {
+      final part = parts[index] as Map;
+      final name = 'personal-neighbors-${index + 1}.json';
+      final size = part['size'];
+      if (part['file'] != name ||
+          size is! int ||
+          size < 1 ||
+          size > 1100000 ||
+          await file(name).length() != size) {
+        throw const FormatException('Invalid semantic neighbor asset');
+      }
+      neighborParts.add(await file(name).readAsBytes());
+    }
     final personal = PersonalFilter.fromJson(
-      jsonDecode(await file('personal-filter.json').readAsString())
-          as Map<String, dynamic>,
+      personalData,
+      neighborParts: neighborParts,
     );
     final weights = (head['coefficients'] as List)
         .map((row) => (row as List).cast<double>())

@@ -33,7 +33,7 @@ def load_families(filename='personal-v1.tsv'):
                                  content[0].upper() + content[1:] + '?'] if language == 'ru' else
                                 [f'Should I {content}?', f'Would it be okay for me to {content}?',
                                  f'Shall I {content}?'])
-                elif row['format'] == 'full':
+                elif row['format'] in ('full', 'natural'):
                     variants = [content]
                 else:
                     raise ValueError('Unknown format')
@@ -88,6 +88,65 @@ def manifest(rows):
             'families': {split: len({r['family'] for r in rows if r['split'] == split})
                          for split in ('train', 'validation', 'test')},
             'expert_reviewed': False, 'translations_and_templates_are_correlated': True}
+
+
+def load_v7_data(*, include_contrasts=True, include_augmentation=False, include_contexts=False,
+                 include_rehearsal=False, include_temporal=False, include_finite=False):
+    """Preserve sources; explicit rehearsal retires old test splits for v7 only."""
+    rows = load_data(5)
+    texts = {canonical(row['text']) for row in rows}
+    families = {row['family'] for row in rows}
+    filenames = ['personal-v7-additions.tsv']
+    if include_contrasts:
+        filenames.append('personal-v7-contrasts.tsv')
+    for filename in filenames:
+        additions = load_families(filename)
+        for row in additions:
+            if row['split'] not in ('train', 'validation'):
+                raise ValueError('V7 additions may not contain test rows')
+            if row['family'] in families or canonical(row['text']) in texts:
+                raise ValueError('V7 additions overlap the historical data')
+            texts.add(canonical(row['text']))
+            row['source'] = 'authored-' + filename.removesuffix('.tsv')
+        families.update(row['family'] for row in additions)
+        rows.extend(additions)
+    if include_augmentation:
+        from .personal_v7_augmentation import augment_training
+        additional = augment_training(rows)
+        ids = {row['id'] for row in rows}
+        owners = {row['family']: row['split'] for row in rows}
+        for row in additional:
+            if row['split'] != 'train' or owners.get(row['family'], 'train') != 'train':
+                raise ValueError('Grammar augmentation must stay in training families')
+            if row['id'] in ids or canonical(row['text']) in texts:
+                raise ValueError('Duplicate grammar augmentation')
+            ids.add(row['id'])
+            texts.add(canonical(row['text']))
+        rows.extend(additional)
+    if include_contexts:
+        from .personal_v7_contexts import augment_contexts
+        additional = augment_contexts(rows)
+        ids = {row['id'] for row in rows}
+        owners = {row['family']: row['split'] for row in rows}
+        for row in additional:
+            if row['split'] != 'train' or owners.get(row['family'], 'train') != 'train':
+                raise ValueError('Context augmentation must stay in training families')
+            if row['id'] in ids or canonical(row['text']) in texts:
+                raise ValueError('Duplicate context augmentation')
+            ids.add(row['id'])
+            texts.add(canonical(row['text']))
+        rows.extend(additional)
+    if include_rehearsal:
+        from .personal_v7_rehearsal import rehearse_regressions, augment_question_frames
+        rows = rehearse_regressions(rows)
+        rows.extend(augment_question_frames(rows))
+    if include_temporal:
+        from .personal_v7_balance import augment_temporal_frames
+        rows.extend(augment_temporal_frames(rows))
+    if include_finite:
+        from .personal_v7_finite import augment_finite
+        rows.extend(augment_finite(rows))
+    return rows
 
 
 def load_legacy_controls():

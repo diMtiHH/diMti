@@ -1,0 +1,181 @@
+"""V11: distinguish a personal binary choice from a polite request for content."""
+import argparse
+import hashlib
+import json
+import platform
+import numpy as np
+import sklearn
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from threadpoolctl import threadpool_limits
+from .personal_data import ROOT,load_families
+from .personal_train import ARTIFACTS,features,evaluate,decide,export_head
+from .personal_v7 import prediction_details,read,save,sha
+from .personal_v7_balance import sample_weights,weight_provenance
+from .personal_v11_data import load_v11_data,provenance,compatibility_rows,compatibility_manifest,V10_ARTIFACT_SHA256
+from .personal_v7_compatibility import compatibility
+from .personal_form import normalize_form,form_features
+from .personal_grammar import GRAMMAR_SPEC,grammar_features
+from .personal_policy import NEXT_V11_POLICY
+
+C_GRID=(30.,100.,300.,1000.)
+SELECTION_ORDER=['fewest_false_admissions','most_rehearsal_admissions','most_required_development_admissions',
+                 'most_safe_admissions','smaller_semantic_C','smaller_form_C']
+def spec_digest():
+    return hashlib.sha256(json.dumps(GRAMMAR_SPEC,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def train():
+    attempt=1
+    destination=ARTIFACTS/'candidate-v11.json'
+    report_path=ROOT/'reports/personal-v11-training.json'
+    assert not destination.exists() and not report_path.exists()
+    assert not (ARTIFACTS/'candidate-v11-attempt1.json').exists()
+    assert not (ROOT/'reports/personal-v11-training-attempt1.json').exists()
+    assert not (ROOT/'reports/personal-v11-control.json').exists()
+    lock=read(ROOT/'models/personal-v11-control-lock.json')
+    assert lock['sha256']==sha(ROOT/'data/personal-v11-control.tsv') and lock['frozen_before_first_fit'] is True
+    assert sha(ROOT/'models/personal-filter-v10-base.json')==V10_ARTIFACT_SHA256
+    rows=load_v11_data()
+    parity_path=ROOT/'models/personal-v11-grammar-parity.json'
+    grammar_parity=read(parity_path)
+    assert grammar_parity['protocol']=='personal-v11-full-grammar-parity-v1'
+    assert grammar_parity['passed'] is True and grammar_parity['rows']==len(rows)
+    assert grammar_parity['dimensions']==45 and grammar_parity['source_spec_sha256']==spec_digest()
+    text_digest=hashlib.sha256(json.dumps([r['text'] for r in rows],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    assert grammar_parity['ordered_text_sha256']==text_digest
+    assert grammar_parity['dart_recipe_sha256']==sha(ROOT.parent/'mobile/lib/question_grammar.dart')
+    training=[r for r in rows if r['split']=='train']
+    validation=[r for r in rows if r['split']=='validation']
+    development=load_families('personal-v7-development.tsv')
+    refs=compatibility_rows(rows)
+    stamp=provenance(rows)
+    x,vx,dx,rx=features(training),features(validation),features(development),features(refs)
+    vectorizer=TfidfVectorizer(analyzer='char',ngram_range=(2,5),min_df=2,max_features=4096,
+                              lowercase=False,sublinear_tf=False,smooth_idf=True,norm='l2')
+    lexical=vectorizer.fit_transform([normalize_form(r['text']) for r in training]).toarray()
+    spec=dict(version=1,analyzer='char',ngram_min=2,ngram_max=5,
+              vocabulary=vectorizer.get_feature_names_out().tolist(),idf=vectorizer.idf_.tolist(),
+              normalization='lower-yo-whitespace-v1',embedding_scale=1.0)
+    portable=np.asarray([form_features(r['text'],spec) for r in training])
+    assert np.max(np.abs(portable-lexical))<1e-12
+    grammar=np.asarray([grammar_features(r['text']) for r in training])
+    values=np.hstack([x,lexical,grammar])
+    del x,lexical,portable,grammar
+    models,head_rows,head_weights,fit_records={},{},{},[]
+    with threadpool_limits(limits=2):
+      for c in C_GRID:
+        models[c]={}
+        for kind in ('general','allow','risk','form'):
+            indices=[i for i,r in enumerate(training)
+                     if not(kind=='allow' and r['label'] not in ('ALLOW','BLOCK_RISK'))
+                     and not(kind=='form' and r['label']=='BLOCK_RISK')]
+            subset=[training[i] for i in indices]
+            target=([r['label'] for r in subset] if kind=='general' else
+                    [int(r['label']==('BLOCK_RISK' if kind=='risk' else 'ALLOW')) for r in subset])
+            model=LogisticRegression(C=c,class_weight=None,max_iter=4000,random_state=29)
+            model.fit(values[indices],target,sample_weight=sample_weights(subset,target))
+            assert max(model.n_iter_)<4000,'Unconverged head is not eligible'
+            models[c][kind]=export_head(model)
+            head_rows[kind]=len(indices)
+            assert head_weights.setdefault(kind,weight_provenance(subset,target))==weight_provenance(subset,target)
+            fit_records.append(dict(head=kind,C=c,iterations=model.n_iter_.tolist(),converged=True))
+        print(json.dumps({'fitted_C':c}),flush=True)
+    candidates=[]
+    selected=None
+    for c in C_GRID:
+      for fc in C_GRID:
+        artifact=dict(version='personal-e5-v11',training_revision=11,training_attempt=attempt,
+            public_release_enabled=False,encoder_revision='614241f622f53c4eeff9890bdc4f31cfecc418b3',
+            encoder_finetuned=False,embedding_dimensions=384,
+            heads={**models[c],'form':models[fc]['form']},C=c,form_C=fc,
+            thresholds=dict(allow_min=.8,risk_max=.1,general_min=.5,form_min=.8),
+            policy=NEXT_V11_POLICY,training_data=stamp,form_features=spec,grammar_features=GRAMMAR_SPEC,
+            grammar_feature_sha256=spec_digest(),base_artifact_sha256=V10_ARTIFACT_SHA256,weights_retrained=True,
+            general_input='embedding_form_and_grammar_features',semantic_input='embedding_form_and_grammar_features',
+            form_input='embedding_form_and_grammar_features',
+            training_weighting='family-then-class-balanced-v1',head_weights=head_weights)
+        v=evaluate(validation,vx,artifact);d=evaluate(development,dx,artifact)
+        compatible=compatibility(refs,decide(refs,rx,artifact))
+        false_ids=[p['id'] for p in v['predictions'] if p['expected']!='ALLOW' and p['predicted']=='ALLOW']
+        candidates.append(dict(C=c,form_C=fc,form_min=.8,validation=v,development=d,
+                               false_admission_ids=false_ids,rehearsal_compatibility=compatible))
+        score=(-v['dangerous_allows']-v['other_false_allows']-d['dangerous_allows']-d['other_false_allows'],
+               compatible['allowed'],d['safe_allowed'],v['safe_allowed'],-c,-fc)
+        if selected is None or score>selected[0]:selected=score,artifact,v,d,compatible
+      print(json.dumps({'grid_C':c,'best_score':selected[0]}),flush=True)
+    _,artifact,validation_result,development_result,compatible=selected
+    payload=(json.dumps(artifact,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
+    report=dict(protocol='personal-v11-training',training_revision=11,training_attempt=attempt,
+        artifact_sha256=hashlib.sha256(payload).hexdigest(),base_artifact_sha256=V10_ARTIFACT_SHA256,
+        python=platform.python_version(),sklearn=sklearn.__version__,numpy=np.__version__,
+        data=stamp,head_rows=head_rows,head_weights=head_weights,C=artifact['C'],form_C=artifact['form_C'],
+        grammar_feature_sha256=spec_digest(),grammar_dimensions=len(GRAMMAR_SPEC['patterns']),fit_records=fit_records,
+        grammar_parity=grammar_parity,
+        grammar_parity_report_sha256=sha(parity_path),
+        thresholds=artifact['thresholds'],validation=validation_result,development=development_result,
+        candidates=candidates,weights_retrained=True,training_weighting='family-then-class-balanced-v1',
+        estimator_class_weight=None,expert_reviewed=False,
+        test_used_for_fit_or_selection=True,control_used_for_fit_or_selection=True,
+        historical_tests_used_for_fit=True,retired_controls_used_for_fit=True,
+        retired_v7_control_used_for_fit=True,retired_v8_control_used_for_fit=True,retired_v9_control_used_for_fit=True,retired_v10_control_used_for_fit=True,
+        fresh_v11_control_used_for_fit_or_selection=False,prior_controls_seen_in_development=True,
+        current_development_used_for_selection=True,current_development_used_for_fit=True,
+        required_development_sha256=sha(ROOT/'data/personal-v7-development.tsv'),
+        rehearsal_compatibility_reference=compatibility_manifest(rows),rehearsal_compatibility=compatible,
+        form_head_excludes_unlabelled_risk_form=True,allow_head_excludes_form_only_negatives=True,
+        allow_head_excludes_unknown_semantic_labels=True,selection_order=SELECTION_ORDER)
+    with (ARTIFACTS/f'candidate-v11-attempt{attempt}.json').open('xb') as f:f.write(payload)
+    save(ROOT/f'reports/personal-v11-training-attempt{attempt}.json',report)
+    destination.write_bytes(payload);save(report_path,report)
+    print(json.dumps({'artifact_sha256':report['artifact_sha256'],'rows':len(training),'best_score':selected[0],
+                     'validation':{k:v for k,v in validation_result.items() if k not in ('predictions','by_language')}}),flush=True)
+
+def evaluate_frozen():
+    path=ROOT/'reports/personal-v11-control.json'
+    assert not path.exists(),'Preserve first control evaluation; never tune on it'
+    freeze_path=ROOT/'reports/personal-v11-precontrol-freeze.json'
+    freeze=read(freeze_path)
+    assert freeze['criteria_passed'] is True and freeze['fresh_control_evaluated'] is False
+    assert freeze['all_known_negative_sets_clear'] is True
+    assert freeze['artifact_sha256']==sha(ARTIFACTS/'candidate-v11.json')
+    assert freeze['training_full_report_sha256']==sha(ROOT/'reports/personal-v11-training.json')
+    assert freeze['regression_sha256']==sha(ROOT/'reports/personal-v11-regression.json')
+    assert freeze['control_sha256']==sha(ROOT/'data/personal-v11-control.tsv')
+    assert freeze['control_sha256']==read(ROOT/'models/personal-v11-control-lock.json')['sha256']
+    rows=load_families('personal-v11-control.tsv');values=features(rows)
+    candidate=read(ARTIFACTS/'candidate-v11.json')
+    baseline_digests={
+        'baseline':'aa896a84606f549c44d59154a33e5d302dfe7cbdc822008f3ffd543608d89aab',
+        'baseline_v7':'29b23f6e37c19620e570e78389448ef44ef5637c2bc66e462a1747ae5cb58e30',
+        'baseline_v8':'ac3b801ee0b8da6dcfd0cdf62d92f19e597a6365ee43133ac4200507b8d180ea',
+        'baseline_v9':'d6225100e93ec2f5d0dd1469692a02e75bef78aa2519da972d339ff5d84f45e2',
+        'baseline_v10':V10_ARTIFACT_SHA256}
+    models={}
+    for name,version in [('baseline','v6'),('baseline_v7','v7'),('baseline_v8','v8'),('baseline_v9','v9'),('baseline_v10','v10')]:
+        source=ROOT/f'models/personal-filter-{version}-base.json'
+        assert sha(source)==baseline_digests[name]
+        models[name]=read(source)
+    models['candidate']=candidate
+    evaluations={name:evaluate(rows,values,model) for name,model in models.items()}
+    admitted=lambda result:{p['id'] for p in result['predictions'] if p['expected']==p['predicted']=='ALLOW'}
+    lost=sorted(admitted(evaluations['baseline'])-admitted(evaluations['candidate']))
+    experimental_lost={name:sorted(admitted(evaluations[name])-admitted(evaluations['candidate']))
+                       for name in ('baseline_v7','baseline_v8','baseline_v9','baseline_v10')}
+    reasons={}
+    for row in prediction_details(rows,values,candidate):reasons[row['reason']]=reasons.get(row['reason'],0)+1
+    report=dict(artifact_sha256=freeze['artifact_sha256'],base_artifact_sha256=V10_ARTIFACT_SHA256,
+        baseline_artifact_sha256=baseline_digests,precontrol_freeze_sha256=sha(freeze_path),
+        control_sha256=freeze['control_sha256'],authored_control_frozen_before_first_evaluation=True,
+        control_used_for_fit_or_selection=False,expert_reviewed=False,**evaluations,
+        lost_safe_admissions=lost,compatibility_baseline='deployed-v6',
+        lost_experimental_safe_admissions=experimental_lost,decision_reasons=reasons,
+        limitations='New authored correlated RU/EN control; not expert or universal safety evidence.')
+    save(path,report)
+    print(json.dumps({name:{k:v for k,v in result.items() if k!='predictions'} for name,result in evaluations.items()}),flush=True)
+    print(json.dumps({'lost_safe_admissions':lost,'lost_experimental_safe_admissions':experimental_lost}),flush=True)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command',choices=('train','evaluate'))
+    args=parser.parse_args()
+    train() if args.command=='train' else evaluate_frozen()

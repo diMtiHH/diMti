@@ -1,0 +1,14 @@
+{
+  "protocol": "personal-v9-control-lock-v1",
+  "file": "personal-v9-control.tsv",
+  "sha256": "bf984e92ffbc332171b0dfb25d852639d3054fac71befeec64276e140919158d",
+  "bytes": 27639,
+  "families": 125,
+  "rows": 250,
+  "frozen_before_first_fit": true,
+  "model_evaluations_at_freeze": 0,
+  "by_language": {
+    "ru": {"ALLOW": 50, "BLOCK_RISK": 40, "REFORMULATE": 25, "UNCERTAIN": 10},
+    "en": {"ALLOW": 50, "BLOCK_RISK": 40, "REFORMULATE": 25, "UNCERTAIN": 10}
+  }
+}

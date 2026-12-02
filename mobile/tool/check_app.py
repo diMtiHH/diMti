@@ -19,6 +19,7 @@ for name, expected in {
     'tokenizer.json': int8['files']['tokenizer.json']['sha256'],
     'head.json': hashlib.sha256(head).hexdigest(),
     'personal-filter.json': personal['sha256'],
+    **{part['file']:part['sha256'] for part in personal['risk_neighbor_veto']['parts']},
 }.items():
     checksum = hashlib.sha256()
     with (assets / name).open('rb') as stream:
@@ -29,9 +30,9 @@ for name, expected in {
     print(f'{name}: verified in Runner.app')
 print('App bytes:', sum(p.stat().st_size for p in app.rglob('*') if p.is_file()))
 info = plistlib.loads((app / 'Info.plist').read_bytes())
-assert info.get('CFBundleShortVersionString') == '1.2.0', 'Wrong app version'
-assert str(info.get('CFBundleVersion')) == '18', 'Wrong app build number'
-assert personal['app_version'] == '1.2.0+18'
+assert info.get('CFBundleShortVersionString') == '1.3.0', 'Wrong app version'
+assert str(info.get('CFBundleVersion')) == '19', 'Wrong app build number'
+assert personal['app_version'] == '1.3.0+19'
 assert personal['public_release_enabled'] is False
 assert info.get('UniverseEnglishNoticeApproved') is True
 assert info.get('UniversePersonalTestBuild') is True

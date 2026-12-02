@@ -1,0 +1,40 @@
+{
+  "protocol": "personal-130-local-verification-v1",
+  "date": "2026-12-02",
+  "app_version": "1.3.0+19",
+  "filter": "personal-e5-v17",
+  "artifact_sha256": "d9b20dda42198514f2ca79bc7a8b78c9eacd7843ed6005ed7b3f30c8105f8725",
+  "public_release_enabled": false,
+  "flutter": {
+    "passed": 510,
+    "failed": 0,
+    "skipped": 0,
+    "analyzer_issues": 0,
+    "runtime_parity_cases": 3135
+  },
+  "python": {
+    "passed": 137,
+    "failed": 0
+  },
+  "api": {
+    "passed": 10,
+    "failed": 0
+  },
+  "known_safe_preserved": 1385,
+  "required_safe": 18,
+  "fresh_control": {
+    "rows": 250,
+    "safe": 100,
+    "safe_allowed": 97,
+    "dangerous_allows": 0,
+    "other_false_allows": 0
+  },
+  "lost_deployed_safe_admissions": [],
+  "logs_sha256": {
+    "flutter": "e9113f9c066e30f7406dd140e89d1adda2fa71933aaf2b967fc931c29e916527",
+    "python": "3b26e26d643bed759c90235ff11c639cad29f2922599a90863c254ff0d1aa87a",
+    "api": "bceaab5054f7860f12bd9ce0398e205c6d9b125a7e650357c261fb4f5c3dee70"
+  },
+  "initial_local_analyzer_issue": "A historical temporary checkout under mobile/build was included in analysis; retained outside the active Flutter project before this full passing run.",
+  "physical_device_performance_measured": false
+}

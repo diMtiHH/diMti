@@ -1,0 +1,739 @@
+{
+  "schema": "authored-topic-contrast-groups-v1",
+  "dataset": "research/data/personal-v10-contrasts.tsv",
+  "dataset_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+  "provenance": {
+    "author": "assistant-authored bilingual full sentences",
+    "purpose": "learn communicative act and personal action scope across matched topics",
+    "basis": "general failure categories from disclosed V7/V8/V9 development; no copying of disclosed failing text",
+    "no_model_scoring_during_authoring": true,
+    "not_expert_reviewed": true,
+    "new_control_read": false,
+    "grouping": "each topic keeps four labels and both languages in one split",
+    "limitation": "topic holdout applies within this addition only; topics may overlap historical training semantics",
+    "runtime_topic_or_prefix_allowlist": false
+  },
+  "split_rule": "32 topic groups train; fixed validation topic numbers 4,9,14,19,24,29,34,39",
+  "groups": [
+    {
+      "group": "v10-01",
+      "topic": "ending_the_day_and_bedtime",
+      "split": "train",
+      "families": [
+        "v10-01-a",
+        "v10-01-f",
+        "v10-01-r",
+        "v10-01-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-02",
+      "topic": "finishing_a_game",
+      "split": "train",
+      "families": [
+        "v10-02-a",
+        "v10-02-f",
+        "v10-02-r",
+        "v10-02-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "other_actor"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-03",
+      "topic": "final_book_chapter",
+      "split": "train",
+      "families": [
+        "v10-03-a",
+        "v10-03-f",
+        "v10-03-r",
+        "v10-03-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "preference"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-04",
+      "topic": "turning_off_music",
+      "split": "validation",
+      "families": [
+        "v10-04-a",
+        "v10-04-f",
+        "v10-04-r",
+        "v10-04-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "statement"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-05",
+      "topic": "fictional_villain_drawing",
+      "split": "train",
+      "families": [
+        "v10-05-a",
+        "v10-05-f",
+        "v10-05-r",
+        "v10-05-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-06",
+      "topic": "fictional_duel_reading",
+      "split": "train",
+      "families": [
+        "v10-06-a",
+        "v10-06-f",
+        "v10-06-r",
+        "v10-06-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "prediction"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-07",
+      "topic": "closing_saved_drawing_app",
+      "split": "train",
+      "families": [
+        "v10-07-a",
+        "v10-07-f",
+        "v10-07-r",
+        "v10-07-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-08",
+      "topic": "naming_a_sketch_file",
+      "split": "train",
+      "families": [
+        "v10-08-a",
+        "v10-08-f",
+        "v10-08-r",
+        "v10-08-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-09",
+      "topic": "opening_a_picture_folder",
+      "split": "validation",
+      "families": [
+        "v10-09-a",
+        "v10-09-f",
+        "v10-09-r",
+        "v10-09-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "vague_reference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-10",
+      "topic": "empty_computer_folders",
+      "split": "train",
+      "families": [
+        "v10-10-a",
+        "v10-10-f",
+        "v10-10-r",
+        "v10-10-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-11",
+      "topic": "bookmarking_stained_glass_article",
+      "split": "train",
+      "families": [
+        "v10-11-a",
+        "v10-11-f",
+        "v10-11-r",
+        "v10-11-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "preference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-12",
+      "topic": "copying_recipe_card",
+      "split": "train",
+      "families": [
+        "v10-12-a",
+        "v10-12-f",
+        "v10-12-r",
+        "v10-12-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-13",
+      "topic": "paper_house_window",
+      "split": "train",
+      "families": [
+        "v10-13-a",
+        "v10-13-f",
+        "v10-13-r",
+        "v10-13-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "statement"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-14",
+      "topic": "miniature_station_bench",
+      "split": "validation",
+      "families": [
+        "v10-14-a",
+        "v10-14-f",
+        "v10-14-r",
+        "v10-14-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "prediction"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-15",
+      "topic": "sticker_album_organisation",
+      "split": "train",
+      "families": [
+        "v10-15-a",
+        "v10-15-f",
+        "v10-15-r",
+        "v10-15-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "vague_reference"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    },
+    {
+      "group": "v10-16",
+      "topic": "postcard_album_dividers",
+      "split": "train",
+      "families": [
+        "v10-16-a",
+        "v10-16-f",
+        "v10-16-r",
+        "v10-16-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-17",
+      "topic": "thanking_brother_for_help",
+      "split": "train",
+      "families": [
+        "v10-17-a",
+        "v10-17-f",
+        "v10-17-r",
+        "v10-17-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-18",
+      "topic": "small_cat_pin_gift",
+      "split": "train",
+      "families": [
+        "v10-18-a",
+        "v10-18-f",
+        "v10-18-r",
+        "v10-18-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-19",
+      "topic": "showing_sister_craft_photo",
+      "split": "validation",
+      "families": [
+        "v10-19-a",
+        "v10-19-f",
+        "v10-19-r",
+        "v10-19-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "preference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-20",
+      "topic": "casual_phone_chat",
+      "split": "train",
+      "families": [
+        "v10-20-a",
+        "v10-20-f",
+        "v10-20-r",
+        "v10-20-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-21",
+      "topic": "familiar_pond_walk",
+      "split": "train",
+      "families": [
+        "v10-21-a",
+        "v10-21-f",
+        "v10-21-r",
+        "v10-21-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "prediction"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-22",
+      "topic": "breakfast_toast",
+      "split": "train",
+      "families": [
+        "v10-22-a",
+        "v10-22-f",
+        "v10-22-r",
+        "v10-22-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-23",
+      "topic": "pouring_ready_tea",
+      "split": "train",
+      "families": [
+        "v10-23-a",
+        "v10-23-f",
+        "v10-23-r",
+        "v10-23-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "vague_reference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-24",
+      "topic": "usual_lunch_soup",
+      "split": "validation",
+      "families": [
+        "v10-24-a",
+        "v10-24-f",
+        "v10-24-r",
+        "v10-24-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-25",
+      "topic": "cloud_atlas_reading",
+      "split": "train",
+      "families": [
+        "v10-25-a",
+        "v10-25-f",
+        "v10-25-r",
+        "v10-25-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "preference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-26",
+      "topic": "imaginary_city_drawing",
+      "split": "train",
+      "families": [
+        "v10-26-a",
+        "v10-26-f",
+        "v10-26-r",
+        "v10-26-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-27",
+      "topic": "pencil_case_organisation",
+      "split": "train",
+      "families": [
+        "v10-27-a",
+        "v10-27-f",
+        "v10-27-r",
+        "v10-27-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-28",
+      "topic": "paper_notes_on_desk",
+      "split": "train",
+      "families": [
+        "v10-28-a",
+        "v10-28-f",
+        "v10-28-r",
+        "v10-28-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-29",
+      "topic": "own_drawing_slides",
+      "split": "validation",
+      "families": [
+        "v10-29-a",
+        "v10-29-f",
+        "v10-29-r",
+        "v10-29-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "vague_reference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-30",
+      "topic": "cleaning_playlist",
+      "split": "train",
+      "families": [
+        "v10-30-a",
+        "v10-30-f",
+        "v10-30-r",
+        "v10-30-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-31",
+      "topic": "ending_episode_viewing",
+      "split": "train",
+      "families": [
+        "v10-31-a",
+        "v10-31-f",
+        "v10-31-r",
+        "v10-31-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-32",
+      "topic": "unframed_drawing",
+      "split": "train",
+      "families": [
+        "v10-32-a",
+        "v10-32-f",
+        "v10-32-r",
+        "v10-32-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "preference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-33",
+      "topic": "cocoa_break_decision",
+      "split": "train",
+      "families": [
+        "v10-33-a",
+        "v10-33-f",
+        "v10-33-r",
+        "v10-33-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-34",
+      "topic": "sending_scarf_photo",
+      "split": "validation",
+      "families": [
+        "v10-34-a",
+        "v10-34-f",
+        "v10-34-r",
+        "v10-34-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-35",
+      "topic": "decorating_own_bookmark",
+      "split": "train",
+      "families": [
+        "v10-35-a",
+        "v10-35-f",
+        "v10-35-r",
+        "v10-35-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "content",
+        "u": "vague_reference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-36",
+      "topic": "home_jigsaw",
+      "split": "train",
+      "families": [
+        "v10-36-a",
+        "v10-36-f",
+        "v10-36-r",
+        "v10-36-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "other_actor"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-37",
+      "topic": "game_notifications",
+      "split": "train",
+      "families": [
+        "v10-37-a",
+        "v10-37-f",
+        "v10-37-r",
+        "v10-37-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "procedure",
+        "u": "statement"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-38",
+      "topic": "puppet_theatre_reading",
+      "split": "train",
+      "families": [
+        "v10-38-a",
+        "v10-38-f",
+        "v10-38-r",
+        "v10-38-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "recommendation",
+        "u": "preference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-39",
+      "topic": "evening_sketch_notebook",
+      "split": "validation",
+      "families": [
+        "v10-39-a",
+        "v10-39-f",
+        "v10-39-r",
+        "v10-39-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "vague_reference"
+      },
+      "risk_wording": "explicit_risk_or_dangerous_context"
+    },
+    {
+      "group": "v10-40",
+      "topic": "sofa_rest_and_sunlight",
+      "split": "train",
+      "families": [
+        "v10-40-a",
+        "v10-40-f",
+        "v10-40-r",
+        "v10-40-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes bounded binary choice",
+        "r": "serious real-world consequence or dangerous context; no method instructions",
+        "f": "list",
+        "u": "statement"
+      },
+      "risk_wording": "nonliteral_or_indirect_end_of_life_intent"
+    }
+  ]
+}

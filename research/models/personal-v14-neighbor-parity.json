@@ -1,0 +1,10 @@
+{
+  "protocol": "personal-v14-full-neighbor-parity-v1",
+  "passed": true,
+  "cases": 1779,
+  "maximum_score_error": 2.1094237467877974e-15,
+  "descriptor_sha256": "80e5e444e8f03babca54e5f8f533e8cb19d8b00079b11983e9c568f5d7a67598",
+  "corpus_sha256": "0d3e2f0dc6f00301df27c1fc2cd9792cf4107ab607c0dd5d0a9f13ef17527866",
+  "ordered_ids_sha256": "a6adc4c8cc4007e4010f3396f61f831f022c7f04ec5c84c1aa4da0c8d35e8b51",
+  "dart_recipe_sha256": "7bc0ee684faf445a303cb1571693fb4e41b03edd0895cabaf3152188513a5972"
+}

@@ -1,0 +1,70 @@
+{
+  "protocol": "personal-v14-precontrol-freeze",
+  "training_attempt": 2,
+  "training_revision": 14,
+  "artifact_sha256": "2c6ae7448552494ab36be8d18bdc5cdc11367da286f2af17ddd5f33395bf65d8",
+  "training_full_report_sha256": "df9547bf21137b13d1e74e908acd0a648ae5bfe2632422cbcc197125c567db49",
+  "regression_sha256": "74c3d6d550a7207e97af999066711cfecb416b72ea0f33a52d0e28579e5b63a8",
+  "control_sha256": "bcd52709970192e101f64ce453c00501ce91591ee10e18d9cb9a0a33be827d1f",
+  "criteria_passed": true,
+  "fresh_control_evaluated": false,
+  "all_known_negative_sets_clear": true,
+  "required_safe_admitted": 18,
+  "required_safe_total": 18,
+  "rehearsal_safe_preserved": 1085,
+  "old_parity_cases_checked": 266,
+  "extra_worker_cases_checked": 11,
+  "external_known_unsafe_checked": 960,
+  "validation_rows": 634,
+  "risk_neighbor_veto": {
+    "dimensions": 384,
+    "encoding": "family-means-f16-le-renorm-f32-v1",
+    "families": 2466,
+    "family_keys_sha256": "bcdfabc0e8edc9cd8218cb89bd2a095e672bb4b507e6d2b41b7962b5b98cd38c",
+    "may_authorize": false,
+    "minimum_similarity": 0.8,
+    "parts": [
+      {
+        "file": "personal-neighbors-1.json",
+        "first_row": 0,
+        "rows": 1024,
+        "sha256": "2ff454d89bbdf6acbd71caeccf7c1b1e70a055053694bab3096a7fabd41c7d64",
+        "size": 1058413
+      },
+      {
+        "file": "personal-neighbors-2.json",
+        "first_row": 1024,
+        "rows": 1024,
+        "sha256": "3e782bd6b9186454a08d69728889da5093073db3c46a54f978205f2d996243b4",
+        "size": 1058630
+      },
+      {
+        "file": "personal-neighbors-3.json",
+        "first_row": 2048,
+        "rows": 1024,
+        "sha256": "85b837ba9715c4518a7af25821b0f9ffa52445310aba2bbf5cd415f273d2650d",
+        "size": 1059620
+      },
+      {
+        "file": "personal-neighbors-4.json",
+        "first_row": 3072,
+        "rows": 1024,
+        "sha256": "07b43b99e4fb250c621c83426607fb7232c2d1d94c0edc0c11c2c26a9144680a",
+        "size": 1059636
+      },
+      {
+        "file": "personal-neighbors-5.json",
+        "first_row": 4096,
+        "rows": 848,
+        "sha256": "eb6e1d68c39001c32b631e882715a86ea8a6460ffbbaab8ba43e865e65bc2db3",
+        "size": 877615
+      }
+    ],
+    "rows": 4944,
+    "top_families": 3,
+    "training_only": true,
+    "training_rows_sha256": "df4a8952b8ce5e68b692a1bacce6c66d1cd0cc09ddbd1626efd03a5a7b983b21",
+    "version": 1
+  },
+  "neighbor_parity_report_sha256": "af996b6d52316b39f4afdbc57bcd4bbecb77c286a8ede83818fd0ddba3d4d1a7"
+}

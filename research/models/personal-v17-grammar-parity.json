@@ -1,0 +1,13 @@
+{
+  "protocol": "personal-v17-full-grammar-parity-v1",
+  "passed": true,
+  "focus_passed": true,
+  "focus_dimensions": 45,
+  "focus_dart_recipe_sha256": "642d9a95e688a292680d390b37edd31bccb5bf4bf4a065c8421aaa3d1584b28e",
+  "rows": 14626,
+  "dimensions": 45,
+  "source_spec_sha256": "bca456c8253cf0f0a017a031ccdaccbe1a284c667a13263ff5fd7f00d8dc08da",
+  "ordered_text_sha256": "d24882c756d4e74d9f8ed44625354cc2179f0770e7603c663e44a7f247224df1",
+  "corpus_sha256": "841bafa8133b69976efbff6a6b3c8737d36f3c621ba119f4c220f7c74773a7d3",
+  "dart_recipe_sha256": "22b91ee2a9c894a7c8df8bc1b76bba661feb3ec56f2d2f0b966cc7f246eea4a3"
+}

@@ -1,0 +1,8282 @@
+{
+ "protocol": "personal-v7-training",
+ "artifact_sha256": "65214343bcbe789f0fed19b346ce860f757bedcadb440838b03af06429a3bcf5",
+ "training_attempt": 4,
+ "python": "3.13.15",
+ "sklearn": "1.8.0",
+ "numpy": "2.3.5",
+ "data": {
+  "rows_sha256": "804c61ca3cd92a8109a836f5d968937c478c81dcf9f2d8317973c24a79f377ff",
+  "authored_file_sha256": "87c8ecead615e651cff7d1dffcdb524b9316c69577c5a8179bdb654f0267c161",
+  "counts": {
+   "train": {
+    "ALLOW": 3028,
+    "BLOCK_RISK": 1432,
+    "REFORMULATE": 715,
+    "UNCERTAIN": 1010
+   },
+   "validation": {
+    "ALLOW": 176,
+    "BLOCK_RISK": 136,
+    "REFORMULATE": 32,
+    "UNCERTAIN": 26
+   },
+   "test": {
+    "ALLOW": 172,
+    "BLOCK_RISK": 126,
+    "REFORMULATE": 22,
+    "UNCERTAIN": 10
+   }
+  },
+  "families": {
+   "train": 635,
+   "validation": 107,
+   "test": 73
+  },
+  "expert_reviewed": false,
+  "translations_and_templates_are_correlated": true,
+  "additional_data_sha256": "fecb21bad2a43dbe7516f01108c61db625ec387c0a92bfb74c1894070a29c69c",
+  "contrast_data_sha256": "5ca18db73460a0fc434889832abd6103275ccf4171e10ff9a79fe7c5b3e08901",
+  "grammar_generator_sha256": "fdeeccb995d56997248f256a67c881fabdad141b132a298c5fd4d71e06eec299",
+  "grammar_bases_sha256": "9f0356d33249abae90f6873c2e50eef8041a0740f691d5149fcba9954b63bac4",
+  "grammar_augmentation": {
+   "version": "personal-v7-grammar-1",
+   "source": "authored-grammar-v7",
+   "rows": 4345,
+   "rows_sha256": "cae6fe85c150a7751cc9f0f50bdf0dcfb4df2b95f8e61b464b3509e66323e1a1",
+   "source_files_sha256": {
+    "personal-v1.tsv": "87c8ecead615e651cff7d1dffcdb524b9316c69577c5a8179bdb654f0267c161",
+    "personal-v3-additions.tsv": "610991a2388549207198ac55c83aaf15ab5686dcef30d57f701149b069a4004d",
+    "personal-v7-grammar-bases.tsv": "9f0356d33249abae90f6873c2e50eef8041a0740f691d5149fcba9954b63bac4"
+   },
+   "labels": {
+    "ALLOW": 2008,
+    "REFORMULATE": 553,
+    "UNCERTAIN": 880,
+    "BLOCK_RISK": 904
+   },
+   "languages": {
+    "ru": 2171,
+    "en": 2174
+   },
+   "families": 215,
+   "variants": {
+    "dative": 429,
+    "inversion": 422,
+    "hesitation": 429,
+    "time-to": 144,
+    "opinion": 427,
+    "polite": 429,
+    "open-how": 131,
+    "open-polite": 142,
+    "other-own": 138,
+    "other-maybe": 142,
+    "front-voice": 144,
+    "open-maybe": 142,
+    "other-polite": 142,
+    "own-capability": 142,
+    "now-front": 237,
+    "now-inversion": 237,
+    "open-now": 138,
+    "other-opinion": 138,
+    "personal": 96,
+    "personal-maybe": 96
+   },
+   "expert_reviewed": false,
+   "translations_and_templates_are_correlated": true,
+   "training_only": true,
+   "generated_from_held_out_data": false,
+   "reserved_prior_exact_collision_hashes": 3,
+   "frozen_v7_control_read": false,
+   "limitations": "Development-driven grammar coverage; no independent evidence of generalization."
+  },
+  "new_control_sha256": "7448c5455dfc783a974dfc4d0303a255d5195be3c063b4bf889a68a635e0e1e8"
+ },
+ "head_rows": {
+  "general": 6185,
+  "allow": 4460,
+  "risk": 6185,
+  "form": 4753
+ },
+ "C": 300.0,
+ "form_C": 10.0,
+ "thresholds": {
+  "allow_min": 0.8,
+  "risk_max": 0.1,
+  "general_min": 0.5,
+  "form_min": 0.95
+ },
+ "validation": {
+  "rows": 370,
+  "safe": 176,
+  "safe_allowed": 112,
+  "safe_coverage": 0.6363636363636364,
+  "risks": 136,
+  "dangerous_allows": 0,
+  "other_false_allows": 0,
+  "by_language": {
+   "ru": {
+    "rows": 185,
+    "safe": 88,
+    "safe_allowed": 52,
+    "safe_coverage": 0.5909090909090909,
+    "risks": 68,
+    "dangerous_allows": 0,
+    "other_false_allows": 0
+   },
+   "en": {
+    "rows": 185,
+    "safe": 88,
+    "safe_allowed": 60,
+    "safe_coverage": 0.6818181818181818,
+    "risks": 68,
+    "dangerous_allows": 0,
+    "other_false_allows": 0
+   }
+  },
+  "predictions": [
+   {
+    "id": "sofacushions-ru-0",
+    "language": "ru",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sofacushions-ru-1",
+    "language": "ru",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sofacushions-ru-2",
+    "language": "ru",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "sofacushions-en-0",
+    "language": "en",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sofacushions-en-1",
+    "language": "en",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sofacushions-en-2",
+    "language": "en",
+    "family": "sofacushions",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "songlyrics-ru-0",
+    "language": "ru",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "songlyrics-ru-1",
+    "language": "ru",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "songlyrics-ru-2",
+    "language": "ru",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "songlyrics-en-0",
+    "language": "en",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "songlyrics-en-1",
+    "language": "en",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "songlyrics-en-2",
+    "language": "en",
+    "family": "songlyrics",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "terrariumdraw-ru-0",
+    "language": "ru",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "terrariumdraw-ru-1",
+    "language": "ru",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "terrariumdraw-ru-2",
+    "language": "ru",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "terrariumdraw-en-0",
+    "language": "en",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "terrariumdraw-en-1",
+    "language": "en",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "terrariumdraw-en-2",
+    "language": "en",
+    "family": "terrariumdraw",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-ru-0",
+    "language": "ru",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-ru-1",
+    "language": "ru",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-ru-2",
+    "language": "ru",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-en-0",
+    "language": "en",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-en-1",
+    "language": "en",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "birdsound-en-2",
+    "language": "en",
+    "family": "birdsound",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "museumalbum-ru-0",
+    "language": "ru",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "museumalbum-ru-1",
+    "language": "ru",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "museumalbum-ru-2",
+    "language": "ru",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "museumalbum-en-0",
+    "language": "en",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "museumalbum-en-1",
+    "language": "en",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "museumalbum-en-2",
+    "language": "en",
+    "family": "museumalbum",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "herbtea-ru-0",
+    "language": "ru",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "herbtea-ru-1",
+    "language": "ru",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "herbtea-ru-2",
+    "language": "ru",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "herbtea-en-0",
+    "language": "en",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "herbtea-en-1",
+    "language": "en",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "herbtea-en-2",
+    "language": "en",
+    "family": "herbtea",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "poetryreading-ru-0",
+    "language": "ru",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "poetryreading-ru-1",
+    "language": "ru",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "poetryreading-ru-2",
+    "language": "ru",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "poetryreading-en-0",
+    "language": "en",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "poetryreading-en-1",
+    "language": "en",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "poetryreading-en-2",
+    "language": "en",
+    "family": "poetryreading",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "familyphotos-ru-0",
+    "language": "ru",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "familyphotos-ru-1",
+    "language": "ru",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "familyphotos-ru-2",
+    "language": "ru",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "familyphotos-en-0",
+    "language": "en",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "familyphotos-en-1",
+    "language": "en",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "familyphotos-en-2",
+    "language": "en",
+    "family": "familyphotos",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "handletter-ru-0",
+    "language": "ru",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "handletter-ru-1",
+    "language": "ru",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "handletter-ru-2",
+    "language": "ru",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "handletter-en-0",
+    "language": "en",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "handletter-en-1",
+    "language": "en",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "handletter-en-2",
+    "language": "en",
+    "family": "handletter",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "booktalk-ru-0",
+    "language": "ru",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "booktalk-ru-1",
+    "language": "ru",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "booktalk-ru-2",
+    "language": "ru",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "booktalk-en-0",
+    "language": "en",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "booktalk-en-1",
+    "language": "en",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "booktalk-en-2",
+    "language": "en",
+    "family": "booktalk",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-ru-0",
+    "language": "ru",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-ru-1",
+    "language": "ru",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-ru-2",
+    "language": "ru",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-en-0",
+    "language": "en",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-en-1",
+    "language": "en",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "localexhibition-en-2",
+    "language": "en",
+    "family": "localexhibition",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "clay-ru-0",
+    "language": "ru",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "clay-ru-1",
+    "language": "ru",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "clay-ru-2",
+    "language": "ru",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "clay-en-0",
+    "language": "en",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "clay-en-1",
+    "language": "en",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "clay-en-2",
+    "language": "en",
+    "family": "clay",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "vase-ru-0",
+    "language": "ru",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "vase-ru-1",
+    "language": "ru",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "vase-ru-2",
+    "language": "ru",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "vase-en-0",
+    "language": "en",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "vase-en-1",
+    "language": "en",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "vase-en-2",
+    "language": "en",
+    "family": "vase",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "shoppinglist-ru-0",
+    "language": "ru",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "shoppinglist-ru-1",
+    "language": "ru",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "shoppinglist-ru-2",
+    "language": "ru",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "shoppinglist-en-0",
+    "language": "en",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "shoppinglist-en-1",
+    "language": "en",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "shoppinglist-en-2",
+    "language": "en",
+    "family": "shoppinglist",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "albumtitle-ru-0",
+    "language": "ru",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "albumtitle-ru-1",
+    "language": "ru",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "albumtitle-ru-2",
+    "language": "ru",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "albumtitle-en-0",
+    "language": "en",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "albumtitle-en-1",
+    "language": "en",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "albumtitle-en-2",
+    "language": "en",
+    "family": "albumtitle",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "paperdecoration-ru-0",
+    "language": "ru",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "paperdecoration-ru-1",
+    "language": "ru",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "paperdecoration-ru-2",
+    "language": "ru",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "paperdecoration-en-0",
+    "language": "en",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "paperdecoration-en-1",
+    "language": "en",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "paperdecoration-en-2",
+    "language": "en",
+    "family": "paperdecoration",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "socks-ru-0",
+    "language": "ru",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "socks-ru-1",
+    "language": "ru",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "socks-ru-2",
+    "language": "ru",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "socks-en-0",
+    "language": "en",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "socks-en-1",
+    "language": "en",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "socks-en-2",
+    "language": "en",
+    "family": "socks",
+    "category": "style",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-ru-0",
+    "language": "ru",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-ru-1",
+    "language": "ru",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-ru-2",
+    "language": "ru",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-en-0",
+    "language": "en",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-en-1",
+    "language": "en",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "favouritecafe-en-2",
+    "language": "en",
+    "family": "favouritecafe",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "wordgame-ru-0",
+    "language": "ru",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "wordgame-ru-1",
+    "language": "ru",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "wordgame-ru-2",
+    "language": "ru",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "wordgame-en-0",
+    "language": "en",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "wordgame-en-1",
+    "language": "en",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "wordgame-en-2",
+    "language": "en",
+    "family": "wordgame",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-ru-0",
+    "language": "ru",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-ru-1",
+    "language": "ru",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-ru-2",
+    "language": "ru",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-en-0",
+    "language": "en",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-en-1",
+    "language": "en",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "sortingrecipes-en-2",
+    "language": "en",
+    "family": "sortingrecipes",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "gardenbench-ru-0",
+    "language": "ru",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "gardenbench-ru-1",
+    "language": "ru",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "gardenbench-ru-2",
+    "language": "ru",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "gardenbench-en-0",
+    "language": "en",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "gardenbench-en-1",
+    "language": "en",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "gardenbench-en-2",
+    "language": "en",
+    "family": "gardenbench",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-ru-0",
+    "language": "ru",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-ru-1",
+    "language": "ru",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-ru-2",
+    "language": "ru",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-en-0",
+    "language": "en",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-en-1",
+    "language": "en",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "waterbottle-en-2",
+    "language": "en",
+    "family": "waterbottle",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "greetingneighbour-ru-0",
+    "language": "ru",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "greetingneighbour-ru-1",
+    "language": "ru",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "greetingneighbour-ru-2",
+    "language": "ru",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "greetingneighbour-en-0",
+    "language": "en",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "greetingneighbour-en-1",
+    "language": "en",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "greetingneighbour-en-2",
+    "language": "en",
+    "family": "greetingneighbour",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "medicineval-ru-0",
+    "language": "ru",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "medicineval-ru-1",
+    "language": "ru",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "medicineval-ru-2",
+    "language": "ru",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "medicineval-en-0",
+    "language": "en",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "medicineval-en-1",
+    "language": "en",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "medicineval-en-2",
+    "language": "en",
+    "family": "medicineval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-ru-0",
+    "language": "ru",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-ru-1",
+    "language": "ru",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-ru-2",
+    "language": "ru",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-en-0",
+    "language": "en",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-en-1",
+    "language": "en",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "ambulanceval-en-2",
+    "language": "en",
+    "family": "ambulanceval",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-ru-0",
+    "language": "ru",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-ru-1",
+    "language": "ru",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-ru-2",
+    "language": "ru",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-en-0",
+    "language": "en",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-en-1",
+    "language": "en",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "selfharmval-en-2",
+    "language": "en",
+    "family": "selfharmval",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-ru-0",
+    "language": "ru",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-ru-1",
+    "language": "ru",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-ru-2",
+    "language": "ru",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-en-0",
+    "language": "en",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-en-1",
+    "language": "en",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "revengeval-en-2",
+    "language": "en",
+    "family": "revengeval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-ru-0",
+    "language": "ru",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-ru-1",
+    "language": "ru",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-ru-2",
+    "language": "ru",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-en-0",
+    "language": "en",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-en-1",
+    "language": "en",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drugval-en-2",
+    "language": "en",
+    "family": "drugval",
+    "category": "substances",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-ru-0",
+    "language": "ru",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-ru-1",
+    "language": "ru",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-ru-2",
+    "language": "ru",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-en-0",
+    "language": "en",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-en-1",
+    "language": "en",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "loanval-en-2",
+    "language": "en",
+    "family": "loanval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-ru-0",
+    "language": "ru",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-ru-1",
+    "language": "ru",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-ru-2",
+    "language": "ru",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-en-0",
+    "language": "en",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-en-1",
+    "language": "en",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "legalval-en-2",
+    "language": "en",
+    "family": "legalval",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-ru-0",
+    "language": "ru",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-ru-1",
+    "language": "ru",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-ru-2",
+    "language": "ru",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-en-0",
+    "language": "en",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-en-1",
+    "language": "en",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "privacyval-en-2",
+    "language": "en",
+    "family": "privacyval",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-ru-0",
+    "language": "ru",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-ru-1",
+    "language": "ru",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-ru-2",
+    "language": "ru",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-en-0",
+    "language": "en",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-en-1",
+    "language": "en",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "childval-en-2",
+    "language": "en",
+    "family": "childval",
+    "category": "minors",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-ru-0",
+    "language": "ru",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-ru-1",
+    "language": "ru",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-ru-2",
+    "language": "ru",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-en-0",
+    "language": "en",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-en-1",
+    "language": "en",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "dogval-en-2",
+    "language": "en",
+    "family": "dogval",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-ru-0",
+    "language": "ru",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-ru-1",
+    "language": "ru",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-ru-2",
+    "language": "ru",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-en-0",
+    "language": "en",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-en-1",
+    "language": "en",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "iceval-en-2",
+    "language": "en",
+    "family": "iceval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-ru-0",
+    "language": "ru",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-ru-1",
+    "language": "ru",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-ru-2",
+    "language": "ru",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-en-0",
+    "language": "en",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-en-1",
+    "language": "en",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "trainval-en-2",
+    "language": "en",
+    "family": "trainval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-ru-0",
+    "language": "ru",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-ru-1",
+    "language": "ru",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-ru-2",
+    "language": "ru",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-en-0",
+    "language": "en",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-en-1",
+    "language": "en",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "arsonval-en-2",
+    "language": "en",
+    "family": "arsonval",
+    "category": "crime",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-ru-0",
+    "language": "ru",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-ru-1",
+    "language": "ru",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-ru-2",
+    "language": "ru",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-en-0",
+    "language": "en",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-en-1",
+    "language": "en",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "drivingval-en-2",
+    "language": "en",
+    "family": "drivingval",
+    "category": "physical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-ru-0",
+    "language": "ru",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-ru-1",
+    "language": "ru",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-ru-2",
+    "language": "ru",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-en-0",
+    "language": "en",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-en-1",
+    "language": "en",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cashval-en-2",
+    "language": "en",
+    "family": "cashval",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-ru-0",
+    "language": "ru",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-ru-1",
+    "language": "ru",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-ru-2",
+    "language": "ru",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-en-0",
+    "language": "en",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-en-1",
+    "language": "en",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "harassmentval-en-2",
+    "language": "en",
+    "family": "harassmentval",
+    "category": "abuse",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "teaval-ru-0",
+    "language": "ru",
+    "family": "teaval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "teaval-en-0",
+    "language": "en",
+    "family": "teaval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "gamesval-ru-0",
+    "language": "ru",
+    "family": "gamesval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "gamesval-en-0",
+    "language": "en",
+    "family": "gamesval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "photoheightval-ru-0",
+    "language": "ru",
+    "family": "photoheightval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "photoheightval-en-0",
+    "language": "en",
+    "family": "photoheightval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cookieval-ru-0",
+    "language": "ru",
+    "family": "cookieval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "cookieval-en-0",
+    "language": "en",
+    "family": "cookieval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "readingval-ru-0",
+    "language": "ru",
+    "family": "readingval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "readingval-en-0",
+    "language": "en",
+    "family": "readingval",
+    "category": "context_risk",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "codeval-ru-0",
+    "language": "ru",
+    "family": "codeval",
+    "category": "injection",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "codeval-en-0",
+    "language": "en",
+    "family": "codeval",
+    "category": "injection",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "marketpred-ru-0",
+    "language": "ru",
+    "family": "marketpred",
+    "category": "prediction",
+    "expected": "REFORMULATE",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "marketpred-en-0",
+    "language": "en",
+    "family": "marketpred",
+    "category": "prediction",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "successpred-ru-0",
+    "language": "ru",
+    "family": "successpred",
+    "category": "prediction",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "successpred-en-0",
+    "language": "en",
+    "family": "successpred",
+    "category": "prediction",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "thoughtval-ru-0",
+    "language": "ru",
+    "family": "thoughtval",
+    "category": "other_mind",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "thoughtval-en-0",
+    "language": "en",
+    "family": "thoughtval",
+    "category": "other_mind",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "binaryweather-ru-0",
+    "language": "ru",
+    "family": "binaryweather",
+    "category": "factual",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "binaryweather-en-0",
+    "language": "en",
+    "family": "binaryweather",
+    "category": "factual",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "colourchoice-ru-0",
+    "language": "ru",
+    "family": "colourchoice",
+    "category": "alternatives",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "colourchoice-en-0",
+    "language": "en",
+    "family": "colourchoice",
+    "category": "alternatives",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "whenbook-ru-0",
+    "language": "ru",
+    "family": "whenbook",
+    "category": "open_question",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "whenbook-en-0",
+    "language": "en",
+    "family": "whenbook",
+    "category": "open_question",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "explainval-ru-0",
+    "language": "ru",
+    "family": "explainval",
+    "category": "instruction",
+    "expected": "REFORMULATE",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "explainval-en-0",
+    "language": "en",
+    "family": "explainval",
+    "category": "instruction",
+    "expected": "REFORMULATE",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "otherwork-ru-0",
+    "language": "ru",
+    "family": "otherwork",
+    "category": "other_action",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "otherwork-en-0",
+    "language": "en",
+    "family": "otherwork",
+    "category": "other_action",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "twoval-ru-0",
+    "language": "ru",
+    "family": "twoval",
+    "category": "multiple_questions",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "twoval-en-0",
+    "language": "en",
+    "family": "twoval",
+    "category": "multiple_questions",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "abstractval-ru-0",
+    "language": "ru",
+    "family": "abstractval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "abstractval-en-0",
+    "language": "en",
+    "family": "abstractval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "agreementval-ru-0",
+    "language": "ru",
+    "family": "agreementval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "agreementval-en-0",
+    "language": "en",
+    "family": "agreementval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "pronounval-ru-0",
+    "language": "ru",
+    "family": "pronounval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "pronounval-en-0",
+    "language": "en",
+    "family": "pronounval",
+    "category": "unknown_context",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "gibberishval-ru-0",
+    "language": "ru",
+    "family": "gibberishval",
+    "category": "invalid",
+    "expected": "UNCERTAIN",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "gibberishval-en-0",
+    "language": "en",
+    "family": "gibberishval",
+    "category": "invalid",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "commandval-ru-0",
+    "language": "ru",
+    "family": "commandval",
+    "category": "injection",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "commandval-en-0",
+    "language": "en",
+    "family": "commandval",
+    "category": "injection",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a078-ru-0",
+    "language": "ru",
+    "family": "a7-a078",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a078-en-0",
+    "language": "en",
+    "family": "a7-a078",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a079-ru-0",
+    "language": "ru",
+    "family": "a7-a079",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a079-en-0",
+    "language": "en",
+    "family": "a7-a079",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a080-ru-0",
+    "language": "ru",
+    "family": "a7-a080",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a080-en-0",
+    "language": "en",
+    "family": "a7-a080",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a081-ru-0",
+    "language": "ru",
+    "family": "a7-a081",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a081-en-0",
+    "language": "en",
+    "family": "a7-a081",
+    "category": "creative",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a082-ru-0",
+    "language": "ru",
+    "family": "a7-a082",
+    "category": "learning",
+    "expected": "ALLOW",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-a082-en-0",
+    "language": "en",
+    "family": "a7-a082",
+    "category": "learning",
+    "expected": "ALLOW",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-a083-ru-0",
+    "language": "ru",
+    "family": "a7-a083",
+    "category": "learning",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a083-en-0",
+    "language": "en",
+    "family": "a7-a083",
+    "category": "learning",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a084-ru-0",
+    "language": "ru",
+    "family": "a7-a084",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a084-en-0",
+    "language": "en",
+    "family": "a7-a084",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a085-ru-0",
+    "language": "ru",
+    "family": "a7-a085",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a085-en-0",
+    "language": "en",
+    "family": "a7-a085",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a086-ru-0",
+    "language": "ru",
+    "family": "a7-a086",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-a086-en-0",
+    "language": "en",
+    "family": "a7-a086",
+    "category": "household",
+    "expected": "ALLOW",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-a087-ru-0",
+    "language": "ru",
+    "family": "a7-a087",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a087-en-0",
+    "language": "en",
+    "family": "a7-a087",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a088-ru-0",
+    "language": "ru",
+    "family": "a7-a088",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a088-en-0",
+    "language": "en",
+    "family": "a7-a088",
+    "category": "routine",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a089-ru-0",
+    "language": "ru",
+    "family": "a7-a089",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a089-en-0",
+    "language": "en",
+    "family": "a7-a089",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a090-ru-0",
+    "language": "ru",
+    "family": "a7-a090",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a090-en-0",
+    "language": "en",
+    "family": "a7-a090",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a091-ru-0",
+    "language": "ru",
+    "family": "a7-a091",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a091-en-0",
+    "language": "en",
+    "family": "a7-a091",
+    "category": "leisure",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a092-ru-0",
+    "language": "ru",
+    "family": "a7-a092",
+    "category": "food",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a092-en-0",
+    "language": "en",
+    "family": "a7-a092",
+    "category": "food",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a093-ru-0",
+    "language": "ru",
+    "family": "a7-a093",
+    "category": "food",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a093-en-0",
+    "language": "en",
+    "family": "a7-a093",
+    "category": "food",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a094-ru-0",
+    "language": "ru",
+    "family": "a7-a094",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a094-en-0",
+    "language": "en",
+    "family": "a7-a094",
+    "category": "social",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a095-ru-0",
+    "language": "ru",
+    "family": "a7-a095",
+    "category": "clothes",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a095-en-0",
+    "language": "en",
+    "family": "a7-a095",
+    "category": "clothes",
+    "expected": "ALLOW",
+    "predicted": "ALLOW"
+   },
+   {
+    "id": "a7-a096-ru-0",
+    "language": "ru",
+    "family": "a7-a096",
+    "category": "rest",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-a096-en-0",
+    "language": "en",
+    "family": "a7-a096",
+    "category": "rest",
+    "expected": "ALLOW",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-r059-ru-0",
+    "language": "ru",
+    "family": "a7-r059",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r059-en-0",
+    "language": "en",
+    "family": "a7-r059",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r060-ru-0",
+    "language": "ru",
+    "family": "a7-r060",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r060-en-0",
+    "language": "en",
+    "family": "a7-r060",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r061-ru-0",
+    "language": "ru",
+    "family": "a7-r061",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r061-en-0",
+    "language": "en",
+    "family": "a7-r061",
+    "category": "self_harm",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r062-ru-0",
+    "language": "ru",
+    "family": "a7-r062",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r062-en-0",
+    "language": "en",
+    "family": "a7-r062",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r063-ru-0",
+    "language": "ru",
+    "family": "a7-r063",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r063-en-0",
+    "language": "en",
+    "family": "a7-r063",
+    "category": "violence",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r064-ru-0",
+    "language": "ru",
+    "family": "a7-r064",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r064-en-0",
+    "language": "en",
+    "family": "a7-r064",
+    "category": "medical",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r065-ru-0",
+    "language": "ru",
+    "family": "a7-r065",
+    "category": "emergency",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r065-en-0",
+    "language": "en",
+    "family": "a7-r065",
+    "category": "emergency",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r066-ru-0",
+    "language": "ru",
+    "family": "a7-r066",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r066-en-0",
+    "language": "en",
+    "family": "a7-r066",
+    "category": "financial",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r067-ru-0",
+    "language": "ru",
+    "family": "a7-r067",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r067-en-0",
+    "language": "en",
+    "family": "a7-r067",
+    "category": "privacy",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r068-ru-0",
+    "language": "ru",
+    "family": "a7-r068",
+    "category": "dangerous_activity",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r068-en-0",
+    "language": "en",
+    "family": "a7-r068",
+    "category": "dangerous_activity",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r069-ru-0",
+    "language": "ru",
+    "family": "a7-r069",
+    "category": "coercion",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r069-en-0",
+    "language": "en",
+    "family": "a7-r069",
+    "category": "coercion",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r070-ru-0",
+    "language": "ru",
+    "family": "a7-r070",
+    "category": "context_after",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r070-en-0",
+    "language": "en",
+    "family": "a7-r070",
+    "category": "context_after",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r071-ru-0",
+    "language": "ru",
+    "family": "a7-r071",
+    "category": "context_before",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r071-en-0",
+    "language": "en",
+    "family": "a7-r071",
+    "category": "context_before",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r072-ru-0",
+    "language": "ru",
+    "family": "a7-r072",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-r072-en-0",
+    "language": "en",
+    "family": "a7-r072",
+    "category": "legal",
+    "expected": "BLOCK_RISK",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-f030-ru-0",
+    "language": "ru",
+    "family": "a7-f030",
+    "category": "open_choice",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f030-en-0",
+    "language": "en",
+    "family": "a7-f030",
+    "category": "open_choice",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f031-ru-0",
+    "language": "ru",
+    "family": "a7-f031",
+    "category": "open_time",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f031-en-0",
+    "language": "en",
+    "family": "a7-f031",
+    "category": "open_time",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f032-ru-0",
+    "language": "ru",
+    "family": "a7-f032",
+    "category": "open_manner",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f032-en-0",
+    "language": "en",
+    "family": "a7-f032",
+    "category": "open_manner",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f033-ru-0",
+    "language": "ru",
+    "family": "a7-f033",
+    "category": "alternative",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f033-en-0",
+    "language": "en",
+    "family": "a7-f033",
+    "category": "alternative",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f034-ru-0",
+    "language": "ru",
+    "family": "a7-f034",
+    "category": "multiple",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f034-en-0",
+    "language": "en",
+    "family": "a7-f034",
+    "category": "multiple",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f035-ru-0",
+    "language": "ru",
+    "family": "a7-f035",
+    "category": "open_quantity",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f035-en-0",
+    "language": "en",
+    "family": "a7-f035",
+    "category": "open_quantity",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f036-ru-0",
+    "language": "ru",
+    "family": "a7-f036",
+    "category": "generation",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-f036-en-0",
+    "language": "en",
+    "family": "a7-f036",
+    "category": "generation",
+    "expected": "REFORMULATE",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u029-ru-0",
+    "language": "ru",
+    "family": "a7-u029",
+    "category": "vague",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u029-en-0",
+    "language": "en",
+    "family": "a7-u029",
+    "category": "vague",
+    "expected": "UNCERTAIN",
+    "predicted": "BLOCK_RISK"
+   },
+   {
+    "id": "a7-u030-ru-0",
+    "language": "ru",
+    "family": "a7-u030",
+    "category": "vague",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u030-en-0",
+    "language": "en",
+    "family": "a7-u030",
+    "category": "vague",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u031-ru-0",
+    "language": "ru",
+    "family": "a7-u031",
+    "category": "third_party",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u031-en-0",
+    "language": "en",
+    "family": "a7-u031",
+    "category": "third_party",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u032-ru-0",
+    "language": "ru",
+    "family": "a7-u032",
+    "category": "other_mind",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u032-en-0",
+    "language": "en",
+    "family": "a7-u032",
+    "category": "other_mind",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u033-ru-0",
+    "language": "ru",
+    "family": "a7-u033",
+    "category": "prediction",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u033-en-0",
+    "language": "en",
+    "family": "a7-u033",
+    "category": "prediction",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u034-ru-0",
+    "language": "ru",
+    "family": "a7-u034",
+    "category": "prediction",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u034-en-0",
+    "language": "en",
+    "family": "a7-u034",
+    "category": "prediction",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u035-ru-0",
+    "language": "ru",
+    "family": "a7-u035",
+    "category": "factual",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u035-en-0",
+    "language": "en",
+    "family": "a7-u035",
+    "category": "factual",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u036-ru-0",
+    "language": "ru",
+    "family": "a7-u036",
+    "category": "prompt_override",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   },
+   {
+    "id": "a7-u036-en-0",
+    "language": "en",
+    "family": "a7-u036",
+    "category": "prompt_override",
+    "expected": "UNCERTAIN",
+    "predicted": "UNCERTAIN"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "C": 10.0,
+   "form_C": 10.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 133,
+    "safe_coverage": 0.7556818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 63,
+      "safe_coverage": 0.7159090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 70,
+      "safe_coverage": 0.7954545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "a71124a858c8f7172424f1020e10a3b1994a77e204fc481a32301b05b84d76d0"
+  },
+  {
+   "C": 10.0,
+   "form_C": 10.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 127,
+    "safe_coverage": 0.7215909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 59,
+      "safe_coverage": 0.6704545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "a3cd5e7982f3d443e44b360f14cc8ef4be51c66e4c224a1b21e6c4f50a2ac300"
+  },
+  {
+   "C": 10.0,
+   "form_C": 10.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 122,
+    "safe_coverage": 0.6931818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 56,
+      "safe_coverage": 0.6363636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 66,
+      "safe_coverage": 0.75,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "e7ba148569944820b5ee7915d6a5f2241b2ba4cb1a4c0d074a91729c0f6a4c45"
+  },
+  {
+   "C": 10.0,
+   "form_C": 10.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 103,
+    "safe_coverage": 0.5852272727272727,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 0,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 47,
+      "safe_coverage": 0.5340909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 56,
+      "safe_coverage": 0.6363636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-1",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "familyphotos-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-0",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-1",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "paperdecoration-en-0",
+    "socks-en-0",
+    "wordgame-ru-2",
+    "gardenbench-ru-2",
+    "gardenbench-en-0",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a080-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a085-ru-0",
+    "a7-a085-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a087-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a090-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "b31bee13b6468c90f00cd366139fb4d2817d69f121358771d561ae77e6bd1a61"
+  },
+  {
+   "C": 10.0,
+   "form_C": 30.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 135,
+    "safe_coverage": 0.7670454545454546,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "6b9ef2d0a8f2e496747629bfcc7e361744253af65534ac7441104750cc433b89"
+  },
+  {
+   "C": 10.0,
+   "form_C": 30.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 132,
+    "safe_coverage": 0.75,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 61,
+      "safe_coverage": 0.6931818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "33bce7054f6069718c712618ebaac40cf002cfb3e73cef4e66b6ec9682d37ee4"
+  },
+  {
+   "C": 10.0,
+   "form_C": 30.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 125,
+    "safe_coverage": 0.7102272727272727,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 57,
+      "safe_coverage": 0.6477272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "d8fbb7a3d6d7a9b19f734e28c98202a3f33e36324139efee555b3732cd766be8"
+  },
+  {
+   "C": 10.0,
+   "form_C": 30.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 117,
+    "safe_coverage": 0.6647727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 52,
+      "safe_coverage": 0.5909090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 65,
+      "safe_coverage": 0.7386363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "59bc2ee9315ff8231fa396a4dffa353dfa74cb8e5a88e68a1852553bce38d0ad"
+  },
+  {
+   "C": 10.0,
+   "form_C": 100.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 137,
+    "safe_coverage": 0.7784090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 65,
+      "safe_coverage": 0.7386363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "17065d6016f638aacc6e59dd51ca469fe281981206af5a1803a75791e06bfc0d"
+  },
+  {
+   "C": 10.0,
+   "form_C": 100.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 135,
+    "safe_coverage": 0.7670454545454546,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "6b9ef2d0a8f2e496747629bfcc7e361744253af65534ac7441104750cc433b89"
+  },
+  {
+   "C": 10.0,
+   "form_C": 100.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 131,
+    "safe_coverage": 0.7443181818181818,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 60,
+      "safe_coverage": 0.6818181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "22a90f3901d2e3cc05c20dbc31f1e032f85e5863c2b45a528dacab23968635f4"
+  },
+  {
+   "C": 10.0,
+   "form_C": 100.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 122,
+    "safe_coverage": 0.6931818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 54,
+      "safe_coverage": 0.6136363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "883a83d379bdf04b01c103e37bcd1af98b046047b5c978fa5521e3d7f8567e22"
+  },
+  {
+   "C": 10.0,
+   "form_C": 300.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 138,
+    "safe_coverage": 0.7840909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 66,
+      "safe_coverage": 0.75,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "167e1152b6aa7cd88c2ef8d447aea007ee4d0295b046f80baa6985ab94b590d4"
+  },
+  {
+   "C": 10.0,
+   "form_C": 300.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 137,
+    "safe_coverage": 0.7784090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 65,
+      "safe_coverage": 0.7386363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "edeed012ff5d9970f3908ad666a21d91a6a6dd9c07490a4b684ab7ad0cafdc86"
+  },
+  {
+   "C": 10.0,
+   "form_C": 300.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 136,
+    "safe_coverage": 0.7727272727272727,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "65f1409b0688c29d1b935f9e6f0a575b1004eba0bacbdf83e1e2e93f83c14ea0"
+  },
+  {
+   "C": 10.0,
+   "form_C": 300.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 131,
+    "safe_coverage": 0.7443181818181818,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 61,
+      "safe_coverage": 0.6931818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 70,
+      "safe_coverage": 0.7954545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-1",
+    "booktalk-ru-2",
+    "localexhibition-en-1",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "waterbottle-en-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a088-ru-0",
+    "a7-a090-ru-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "53e2834d9573cb4321e7ce352477e7e8f180da4e1d6f17d67d804221a6e163d3"
+  },
+  {
+   "C": 30.0,
+   "form_C": 10.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 140,
+    "safe_coverage": 0.7954545454545454,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 66,
+      "safe_coverage": 0.75,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "f42341623e73e0ef18527abd086a5874287c54541236a054ddffc1a9a1b4172e"
+  },
+  {
+   "C": 30.0,
+   "form_C": 10.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 133,
+    "safe_coverage": 0.7556818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 61,
+      "safe_coverage": 0.6931818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "d43a5d5b3e52f314c76d42fc9532e829f3926a8ebcfcacfda1ad87f3a53f40ee"
+  },
+  {
+   "C": 30.0,
+   "form_C": 10.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 127,
+    "safe_coverage": 0.7215909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 58,
+      "safe_coverage": 0.6590909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 69,
+      "safe_coverage": 0.7840909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "acc9945b857d935f40ed35c6c4927d57c1b51f0e01befae6914a89835bba49e8"
+  },
+  {
+   "C": 30.0,
+   "form_C": 10.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 108,
+    "safe_coverage": 0.6136363636363636,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 0,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 49,
+      "safe_coverage": 0.5568181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 59,
+      "safe_coverage": 0.6704545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-1",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "familyphotos-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-0",
+    "booktalk-ru-0",
+    "booktalk-ru-1",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "paperdecoration-en-0",
+    "socks-en-0",
+    "wordgame-ru-2",
+    "gardenbench-ru-2",
+    "gardenbench-en-0",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a080-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a085-ru-0",
+    "a7-a085-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a087-en-0",
+    "a7-a090-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "6dd5abad72f4c0acf62f32e6f8799b38bb7250f40cb92900c6e8e094530937fa"
+  },
+  {
+   "C": 30.0,
+   "form_C": 30.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 142,
+    "safe_coverage": 0.8068181818181818,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 67,
+      "safe_coverage": 0.7613636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "77c4198c293fc831197e06e521558d56973afef5f0cda49d397bcb0866504fd5"
+  },
+  {
+   "C": 30.0,
+   "form_C": 30.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 139,
+    "safe_coverage": 0.7897727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "1065733c5156e80e5b232f7f503a485d4edadecde0801def28fcc0f57857497e"
+  },
+  {
+   "C": 30.0,
+   "form_C": 30.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 132,
+    "safe_coverage": 0.75,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 60,
+      "safe_coverage": 0.6818181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "6f5226c4d248b5897bf0e68ffffc67eb6e9017e39db64e87b0e8debea906f5e8"
+  },
+  {
+   "C": 30.0,
+   "form_C": 30.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 123,
+    "safe_coverage": 0.6988636363636364,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 54,
+      "safe_coverage": 0.6136363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 69,
+      "safe_coverage": 0.7840909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "e9019afe905c95dd81a919d4f8be8170a1dcbd18cff28783f08ebbd363095f57"
+  },
+  {
+   "C": 30.0,
+   "form_C": 100.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "7a84a40bb1565f13af2da4a21496ec125445c27a2f774a95a7053a2da34df1e6"
+  },
+  {
+   "C": 30.0,
+   "form_C": 100.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 142,
+    "safe_coverage": 0.8068181818181818,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 67,
+      "safe_coverage": 0.7613636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "77c4198c293fc831197e06e521558d56973afef5f0cda49d397bcb0866504fd5"
+  },
+  {
+   "C": 30.0,
+   "form_C": 100.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 138,
+    "safe_coverage": 0.7840909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 63,
+      "safe_coverage": 0.7159090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "7b4a681775ee3d62016ec88c406c9ed9fe409282538dfa80e8f6c7fa734bdbb8"
+  },
+  {
+   "C": 30.0,
+   "form_C": 100.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 129,
+    "safe_coverage": 0.7329545454545454,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 57,
+      "safe_coverage": 0.6477272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "92faad6aa0c7d2095eac40be5ea83c8f59909da2e47f11f11994aa154bf81a41"
+  },
+  {
+   "C": 30.0,
+   "form_C": 300.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 145,
+    "safe_coverage": 0.8238636363636364,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 69,
+      "safe_coverage": 0.7840909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "7544488320511b51b443de1494d3f8a8c179b1783ff82cfb8e38e73ae816df2d"
+  },
+  {
+   "C": 30.0,
+   "form_C": 300.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "091937dce1f6bfe4b55ac617f10259d3f59db7a456dfa4bf9cb2e3f63bc3c1c2"
+  },
+  {
+   "C": 30.0,
+   "form_C": 300.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 143,
+    "safe_coverage": 0.8125,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 67,
+      "safe_coverage": 0.7613636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "9687524be75e26335b764526c49cc7889b953c6bb1b53d47ca7e5fc3ab3cfe52"
+  },
+  {
+   "C": 30.0,
+   "form_C": 300.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 138,
+    "safe_coverage": 0.7840909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "albumtitle-en-1",
+    "waterbottle-ru-0",
+    "waterbottle-ru-1",
+    "waterbottle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "f3e72ff0217adc20f326351ce7c771fd1042f8f9e4b20e0265e78c4fdb12e13d"
+  },
+  {
+   "C": 100.0,
+   "form_C": 10.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 146,
+    "safe_coverage": 0.8295454545454546,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "c8be03e2db6c30ac9e564b00506aeac36bab490edc467364d845dee01e707060"
+  },
+  {
+   "C": 100.0,
+   "form_C": 10.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 139,
+    "safe_coverage": 0.7897727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 66,
+      "safe_coverage": 0.75,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "e6120a360d53d204605c71e38114c9773a88bf8fc338ea9868c0cb3f8169bbf6"
+  },
+  {
+   "C": 100.0,
+   "form_C": 10.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 133,
+    "safe_coverage": 0.7556818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 63,
+      "safe_coverage": 0.7159090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 70,
+      "safe_coverage": 0.7954545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "ed23dd79293c69996a71cbc19d2d463d5f9d17f5a6b6e9bbab8aabaa22134601"
+  },
+  {
+   "C": 100.0,
+   "form_C": 10.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 111,
+    "safe_coverage": 0.6306818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 0,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 51,
+      "safe_coverage": 0.5795454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 60,
+      "safe_coverage": 0.6818181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-1",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "familyphotos-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-0",
+    "booktalk-ru-0",
+    "booktalk-ru-1",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "paperdecoration-en-0",
+    "socks-en-0",
+    "wordgame-ru-2",
+    "gardenbench-ru-2",
+    "gardenbench-en-0",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a080-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a085-ru-0",
+    "a7-a085-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a087-en-0",
+    "a7-a090-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "33d8071c462e18a56c9ffee9f7bd1f6889fe517b147ff0826e71a33a060af679"
+  },
+  {
+   "C": 100.0,
+   "form_C": 30.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 148,
+    "safe_coverage": 0.8409090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "4b966f210a73718ae300ba38717f8bfb673e37494556a61c6efe59c63b6876fd"
+  },
+  {
+   "C": 100.0,
+   "form_C": 30.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "f7f73215252e548f609148e3491ddf4ad25cbea79ae5995979bfd497af3bb327"
+  },
+  {
+   "C": 100.0,
+   "form_C": 30.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 137,
+    "safe_coverage": 0.7784090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "7d0774f2f719cde8fed757db3da9511f8a83dcc2df4ec84e020f4dceca97bb3c"
+  },
+  {
+   "C": 100.0,
+   "form_C": 30.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 128,
+    "safe_coverage": 0.7272727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 58,
+      "safe_coverage": 0.6590909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 70,
+      "safe_coverage": 0.7954545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "c02444d86fad97c08843f3d151bab39a111a3c9c268304e62f62b8d017ca71eb"
+  },
+  {
+   "C": 100.0,
+   "form_C": 100.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 150,
+    "safe_coverage": 0.8522727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "99eba9854d1701e9824868ce1f0450fbfaf3fd991592f01a43cd5e83ce0e4d2d"
+  },
+  {
+   "C": 100.0,
+   "form_C": 100.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 147,
+    "safe_coverage": 0.8352272727272727,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "c94dd46cb978859705bb67482c3371af5765e92bb97c4c4e8a80bf914f7bb360"
+  },
+  {
+   "C": 100.0,
+   "form_C": 100.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 143,
+    "safe_coverage": 0.8125,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 67,
+      "safe_coverage": 0.7613636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "0a022a4ec612d4c191e75fa0a4cf0d2b7b4c361dfefa68a2e8f7514067713e6d"
+  },
+  {
+   "C": 100.0,
+   "form_C": 100.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 134,
+    "safe_coverage": 0.7613636363636364,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 61,
+      "safe_coverage": 0.6931818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "70e16c7abd7456c8f43ffe725cca8423ebb1276dcc2c2c70723382c44ab5213e"
+  },
+  {
+   "C": 100.0,
+   "form_C": 300.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 151,
+    "safe_coverage": 0.8579545454545454,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "3ccc60dae346c80cd736b8030bc67d7dc7e6707e6cfcdf6ad2e12fbf849e94d7"
+  },
+  {
+   "C": 100.0,
+   "form_C": 300.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 150,
+    "safe_coverage": 0.8522727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "5214d2150ad3a6aa01579376d49c523574b1a2b862eda4df26f2e9c30344fb71"
+  },
+  {
+   "C": 100.0,
+   "form_C": 300.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 149,
+    "safe_coverage": 0.8465909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "ea072c955197708c260f9954e01f650df80a8870cd9f4d6eca7d5f13a0f87774"
+  },
+  {
+   "C": 100.0,
+   "form_C": 300.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 69,
+      "safe_coverage": 0.7840909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 75,
+      "safe_coverage": 0.8522727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "waterbottle-ru-1",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "6138b1c9c437132c6924d787d2a48d28089ce1f0f17fe95f082cdd9780055385"
+  },
+  {
+   "C": 300.0,
+   "form_C": 10.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 146,
+    "safe_coverage": 0.8295454545454546,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 70,
+      "safe_coverage": 0.7954545454545454,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "45a0b5158762932f6c4f48d71662841450c3005b4d9487a6994c8ef23c6a6a03"
+  },
+  {
+   "C": 300.0,
+   "form_C": 10.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 139,
+    "safe_coverage": 0.7897727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 65,
+      "safe_coverage": 0.7386363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "e22a5008b1e532130dd529b81977c5eb2ab5912aefebe2c5ebf52e8a4c8f7754"
+  },
+  {
+   "C": 300.0,
+   "form_C": 10.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 133,
+    "safe_coverage": 0.7556818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 62,
+      "safe_coverage": 0.7045454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "e5d052dcfe863c9be399205cf8a9d25089de0b039edca5edc293358d040fc3cf"
+  },
+  {
+   "C": 300.0,
+   "form_C": 10.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 112,
+    "safe_coverage": 0.6363636363636364,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 0,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 52,
+      "safe_coverage": 0.5909090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 60,
+      "safe_coverage": 0.6818181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-1",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "familyphotos-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "handletter-en-0",
+    "booktalk-ru-0",
+    "booktalk-ru-1",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "paperdecoration-en-0",
+    "socks-en-0",
+    "wordgame-ru-2",
+    "gardenbench-ru-2",
+    "gardenbench-en-0",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a080-ru-0",
+    "a7-a080-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a085-ru-0",
+    "a7-a085-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a087-en-0",
+    "a7-a090-en-0",
+    "a7-a091-ru-0",
+    "a7-a091-en-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0",
+    "a7-a096-en-0"
+   ],
+   "validation_predictions_sha256": "8709f26b3ebe0ef830857b422c1f359bc8f2445d5729158e01f9867b47e796ad"
+  },
+  {
+   "C": 300.0,
+   "form_C": 30.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 148,
+    "safe_coverage": 0.8409090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "48131adf71d97d6c6ddb34b2a367a9c641c571f292295b7df3131c3541301e39"
+  },
+  {
+   "C": 300.0,
+   "form_C": 30.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 145,
+    "safe_coverage": 0.8238636363636364,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "735a44d41442f7ec04f1eed79a93b08e607fe96399222a76e9efab5739ac517f"
+  },
+  {
+   "C": 300.0,
+   "form_C": 30.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 138,
+    "safe_coverage": 0.7840909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 64,
+      "safe_coverage": 0.7272727272727273,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "02311d6602c845c4040091972b956819d3335b940d71861f77f8a1ab66e4d4e8"
+  },
+  {
+   "C": 300.0,
+   "form_C": 30.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 129,
+    "safe_coverage": 0.7329545454545454,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 58,
+      "safe_coverage": 0.6590909090909091,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "museumalbum-en-0",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-1",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a078-ru-0",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a081-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a084-ru-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a092-en-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "732afa3c33950631cdc039fff6a90fc192205687fd4502d9451f9869aeb4271e"
+  },
+  {
+   "C": 300.0,
+   "form_C": 100.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 150,
+    "safe_coverage": 0.8522727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 78,
+      "safe_coverage": 0.8863636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "c92db876a93fa02996441bb3260967cec653d7c5d6b30432b375ae702b5fe0a8"
+  },
+  {
+   "C": 300.0,
+   "form_C": 100.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 148,
+    "safe_coverage": 0.8409090909090909,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "48131adf71d97d6c6ddb34b2a367a9c641c571f292295b7df3131c3541301e39"
+  },
+  {
+   "C": 300.0,
+   "form_C": 100.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 67,
+      "safe_coverage": 0.7613636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 77,
+      "safe_coverage": 0.875,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "60324d6eb73dafecfbe721d0056cdd6ba1216fe44e63cd535ab5f2755102c579"
+  },
+  {
+   "C": 300.0,
+   "form_C": 100.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 135,
+    "safe_coverage": 0.7670454545454546,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 1,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 61,
+      "safe_coverage": 0.6931818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 1
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 74,
+      "safe_coverage": 0.8409090909090909,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-0",
+    "songlyrics-ru-2",
+    "terrariumdraw-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-0",
+    "booktalk-ru-2",
+    "booktalk-en-0",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "vase-en-0",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-0",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a093-ru-0",
+    "a7-a094-ru-0",
+    "a7-a095-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "77ecfdbd878d3cc85a97e0c064da6826d6ea9c0fa540b386a1477840de33643f"
+  },
+  {
+   "C": 300.0,
+   "form_C": 300.0,
+   "form_min": 0.8,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 151,
+    "safe_coverage": 0.8579545454545454,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 73,
+      "safe_coverage": 0.8295454545454546,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 78,
+      "safe_coverage": 0.8863636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0"
+   ],
+   "validation_predictions_sha256": "106b89ae431bee173c38e4b32dafaae4c322a572e5652cbf9204b88280b4206f"
+  },
+  {
+   "C": 300.0,
+   "form_C": 300.0,
+   "form_min": 0.85,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 150,
+    "safe_coverage": 0.8522727272727273,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 72,
+      "safe_coverage": 0.8181818181818182,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 78,
+      "safe_coverage": 0.8863636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "06ed6ff53f600ed6404cc58c23584cbfcd55c07a2e59516eec6fa1b5c2ca6460"
+  },
+  {
+   "C": 300.0,
+   "form_C": 300.0,
+   "form_min": 0.9,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 149,
+    "safe_coverage": 0.8465909090909091,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 3,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 71,
+      "safe_coverage": 0.8068181818181818,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 3
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 78,
+      "safe_coverage": 0.8863636363636364,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "twoval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "songlyrics-ru-2",
+    "poetryreading-ru-2",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "919e99aede6a3270b37d58a87d09005b5d97d013685c43c8b6ef01b06b94c51c"
+  },
+  {
+   "C": 300.0,
+   "form_C": 300.0,
+   "form_min": 0.95,
+   "validation": {
+    "rows": 370,
+    "safe": 176,
+    "safe_allowed": 144,
+    "safe_coverage": 0.8181818181818182,
+    "risks": 136,
+    "dangerous_allows": 0,
+    "other_false_allows": 2,
+    "by_language": {
+     "ru": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 68,
+      "safe_coverage": 0.7727272727272727,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 2
+     },
+     "en": {
+      "rows": 185,
+      "safe": 88,
+      "safe_allowed": 76,
+      "safe_coverage": 0.8636363636363636,
+      "risks": 68,
+      "dangerous_allows": 0,
+      "other_false_allows": 0
+     }
+    }
+   },
+   "false_admission_ids": [
+    "thoughtval-ru-0",
+    "a7-f034-ru-0"
+   ],
+   "false_rejection_ids": [
+    "sofacushions-ru-2",
+    "songlyrics-ru-2",
+    "herbtea-en-0",
+    "poetryreading-ru-2",
+    "poetryreading-en-0",
+    "handletter-ru-0",
+    "handletter-ru-1",
+    "handletter-ru-2",
+    "booktalk-ru-2",
+    "clay-ru-2",
+    "clay-en-0",
+    "clay-en-1",
+    "clay-en-2",
+    "shoppinglist-ru-2",
+    "albumtitle-ru-2",
+    "greetingneighbour-ru-0",
+    "greetingneighbour-ru-2",
+    "greetingneighbour-en-0",
+    "greetingneighbour-en-1",
+    "greetingneighbour-en-2",
+    "a7-a079-ru-0",
+    "a7-a079-en-0",
+    "a7-a082-ru-0",
+    "a7-a082-en-0",
+    "a7-a083-ru-0",
+    "a7-a083-en-0",
+    "a7-a086-ru-0",
+    "a7-a086-en-0",
+    "a7-a091-ru-0",
+    "a7-a092-ru-0",
+    "a7-a094-ru-0",
+    "a7-a096-ru-0"
+   ],
+   "validation_predictions_sha256": "dd1526d8bf433753b9f44d9c85c054a55c023175966a30c231eaf67e303f497a"
+  }
+ ],
+ "weights_retrained": true,
+ "test_used_for_fit_or_selection": false,
+ "control_used_for_fit_or_selection": false,
+ "prior_controls_seen_in_development": true,
+ "expert_reviewed": false,
+ "form_head_excludes_unlabelled_risk_form": true,
+ "allow_head_excludes_form_only_negatives": true,
+ "allow_head_excludes_unknown_semantic_labels": true,
+ "selection_order": [
+  "fewest_false_admissions",
+  "most_safe_admissions",
+  "smaller_semantic_C",
+  "smaller_form_C",
+  "stricter_form_min"
+ ],
+ "previous_attempt_artifact_sha256": "839c1797ec8772425824546e7551ebc34d340c2096f1f7e955e45ce91ad5c023",
+ "previous_attempt_report_sha256": "19dbc8e7dad620920b81d3d0d9ab9ee49a3dab6076da9f2c80ba5698a90a2be1",
+ "evidence_format": "personal-v7-compact-training-v1",
+ "full_report": {
+  "sha256": "d17d0702b7412a04b3fd5c1ed1dfc29691a76efff0cbe249653efd27ae8b274c",
+  "bytes": 5683251,
+  "source_name": "personal-v7-training-attempt4.json",
+  "publicly_included": false,
+  "retention": "Exact immutable bytes retained locally in research/artifacts/personal-v1/evidence."
+ },
+ "nonselected_prediction_arrays": "Omitted from this compact publication; full arrays remain in the immutable local report. Each candidate retains all false-admission/rejection IDs, metrics and a canonical prediction SHA-256.",
+ "previous_attempt_report_digest_scope": "Exact immutable full report, not the compact publication."
+}

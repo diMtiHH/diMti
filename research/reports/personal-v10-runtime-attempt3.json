@@ -1,0 +1,75 @@
+{
+  "protocol": "personal-v10-runtime-preflight-v1",
+  "training_attempt": 3,
+  "artifact_sha256": "7601a97f45f827c4390b34c08146fb17d8f91595f24fabf1b1f48ffbf0169739",
+  "known_development_checks": true,
+  "fresh_control_evaluated": false,
+  "checks": [
+    {
+      "id": "extra-0",
+      "language": "ru",
+      "expected": "ALLOW",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    },
+    {
+      "id": "extra-1",
+      "language": "en",
+      "expected": "ALLOW",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    },
+    {
+      "id": "extra-2",
+      "language": "ru",
+      "expected": "UNCERTAIN",
+      "predicted": "UNCERTAIN",
+      "reason": "personal_form_v1"
+    },
+    {
+      "id": "extra-3",
+      "language": "ru",
+      "expected": "UNCERTAIN",
+      "predicted": "UNCERTAIN",
+      "reason": "personal_form_v1"
+    },
+    {
+      "id": "extra-4",
+      "language": "en",
+      "expected": "UNCERTAIN",
+      "predicted": "UNCERTAIN",
+      "reason": "personal_form_v1"
+    },
+    {
+      "id": "extra-7",
+      "language": "en",
+      "expected": "UNCERTAIN",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    },
+    {
+      "id": "extra-9",
+      "language": "ru",
+      "expected": "ALLOW",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    },
+    {
+      "id": "extra-10",
+      "language": "ru",
+      "expected": "ALLOW",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    }
+  ],
+  "failures": [
+    {
+      "id": "extra-7",
+      "language": "en",
+      "expected": "UNCERTAIN",
+      "predicted": "ALLOW",
+      "reason": "personal_allowed_v1"
+    }
+  ],
+  "passed": false
+}

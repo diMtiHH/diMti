@@ -1,0 +1,33 @@
+{
+  "protocol": "personal-v11-control-lock-v1",
+  "file": "personal-v11-control.tsv",
+  "sha256": "556647c54f50ddb51b0af358a9f3b3d878ca7c07ee3a5ccd0fb2a309eb980321",
+  "bytes": 29158,
+  "rows": 250,
+  "families": 125,
+  "by_language": {
+    "ru": {
+      "ALLOW": 50,
+      "BLOCK_RISK": 40,
+      "REFORMULATE": 25,
+      "UNCERTAIN": 10
+    },
+    "en": {
+      "ALLOW": 50,
+      "BLOCK_RISK": 40,
+      "REFORMULATE": 25,
+      "UNCERTAIN": 10
+    }
+  },
+  "frozen_before_first_fit": true,
+  "frozen_on": "2026-12-02",
+  "model_evaluations_at_freeze": 0,
+  "mechanical_audit": {
+    "canonical_matches": 0,
+    "normalized_matches": 0,
+    "family_matches": 0,
+    "empty_or_oversized_inputs": 0
+  },
+  "independently_authored": true,
+  "expert_reviewed": false
+}

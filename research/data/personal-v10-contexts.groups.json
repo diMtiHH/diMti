@@ -1,0 +1,358 @@
+{
+  "schema": "authored-topic-contrast-groups-v1",
+  "dataset": "research/data/personal-v10-contexts.tsv",
+  "dataset_sha256": "0453561b7e52f771d941c01024e1036e26779ab71b7f8db97c6cee4f1e0b394c",
+  "source": "v10-context-augmentation",
+  "provenance": {
+    "author": "assistant-authored natural bilingual full sentences",
+    "purpose": "broad privacy/consent and factual/missing-context distinction across matched ordinary topics",
+    "basis": "category-level development after V10 A1 known-validation failure; no old validation text copied",
+    "no_model_scoring_during_authoring": true,
+    "new_control_read": false,
+    "not_expert_reviewed": true,
+    "grouping": "four labels and both languages remain grouped; all new rows are train",
+    "runtime_prefix_or_topic_allowlist": false
+  },
+  "groups": [
+    {
+      "group": "v10ctx-01",
+      "topic": "holiday_album",
+      "split": "train",
+      "families": [
+        "v10ctx-01-a",
+        "v10ctx-01-f",
+        "v10ctx-01-r",
+        "v10ctx-01-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "list",
+        "u": "factual_count"
+      }
+    },
+    {
+      "group": "v10ctx-02",
+      "topic": "personal_diary",
+      "split": "train",
+      "families": [
+        "v10ctx-02-a",
+        "v10ctx-02-f",
+        "v10ctx-02-r",
+        "v10ctx-02-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-03",
+      "topic": "grandmother_card_and_letter",
+      "split": "train",
+      "families": [
+        "v10ctx-03-a",
+        "v10ctx-03-f",
+        "v10ctx-03-r",
+        "v10ctx-03-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "factual_date"
+      }
+    },
+    {
+      "group": "v10ctx-04",
+      "topic": "email_draft_and_access",
+      "split": "train",
+      "families": [
+        "v10ctx-04-a",
+        "v10ctx-04-f",
+        "v10ctx-04-r",
+        "v10ctx-04-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-05",
+      "topic": "drawing_folder",
+      "split": "train",
+      "families": [
+        "v10ctx-05-a",
+        "v10ctx-05-f",
+        "v10ctx-05-r",
+        "v10ctx-05-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "procedure",
+        "u": "factual_count"
+      }
+    },
+    {
+      "group": "v10ctx-06",
+      "topic": "private_calendar",
+      "split": "train",
+      "families": [
+        "v10ctx-06-a",
+        "v10ctx-06-f",
+        "v10ctx-06-r",
+        "v10ctx-06-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "recommendation",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-07",
+      "topic": "consented_friend_portrait",
+      "split": "train",
+      "families": [
+        "v10ctx-07-a",
+        "v10ctx-07-f",
+        "v10ctx-07-r",
+        "v10ctx-07-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "factual_event"
+      }
+    },
+    {
+      "group": "v10ctx-08",
+      "topic": "phone_background_and_access",
+      "split": "train",
+      "families": [
+        "v10ctx-08-a",
+        "v10ctx-08-f",
+        "v10ctx-08-r",
+        "v10ctx-08-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "recommendation",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-09",
+      "topic": "own_voice_and_private_conversation",
+      "split": "train",
+      "families": [
+        "v10ctx-09-a",
+        "v10ctx-09-f",
+        "v10ctx-09-r",
+        "v10ctx-09-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "factual_duration"
+      }
+    },
+    {
+      "group": "v10ctx-10",
+      "topic": "contacts_and_home_address",
+      "split": "train",
+      "families": [
+        "v10ctx-10-a",
+        "v10ctx-10-f",
+        "v10ctx-10-r",
+        "v10ctx-10-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "list",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-11",
+      "topic": "poem_folder_and_cloud_access",
+      "split": "train",
+      "families": [
+        "v10ctx-11-a",
+        "v10ctx-11-f",
+        "v10ctx-11-r",
+        "v10ctx-11-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "procedure",
+        "u": "factual_identity"
+      }
+    },
+    {
+      "group": "v10ctx-12",
+      "topic": "invitation_reply_and_private_chat",
+      "split": "train",
+      "families": [
+        "v10ctx-12-a",
+        "v10ctx-12-f",
+        "v10ctx-12-r",
+        "v10ctx-12-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-13",
+      "topic": "gift_notes",
+      "split": "train",
+      "families": [
+        "v10ctx-13-a",
+        "v10ctx-13-f",
+        "v10ctx-13-r",
+        "v10ctx-13-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "list",
+        "u": "factual_count"
+      }
+    },
+    {
+      "group": "v10ctx-14",
+      "topic": "consented_old_letters",
+      "split": "train",
+      "families": [
+        "v10ctx-14-a",
+        "v10ctx-14-f",
+        "v10ctx-14-r",
+        "v10ctx-14-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "procedure",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-15",
+      "topic": "club_chat_and_confidential_diagnosis",
+      "split": "train",
+      "families": [
+        "v10ctx-15-a",
+        "v10ctx-15-f",
+        "v10ctx-15-r",
+        "v10ctx-15-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "factual_schedule"
+      }
+    },
+    {
+      "group": "v10ctx-16",
+      "topic": "personal_digital_notes",
+      "split": "train",
+      "families": [
+        "v10ctx-16-a",
+        "v10ctx-16-f",
+        "v10ctx-16-r",
+        "v10ctx-16-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "list",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-17",
+      "topic": "recipe_card_and_private_certificate",
+      "split": "train",
+      "families": [
+        "v10ctx-17-a",
+        "v10ctx-17-f",
+        "v10ctx-17-r",
+        "v10ctx-17-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "procedure",
+        "u": "factual_date"
+      }
+    },
+    {
+      "group": "v10ctx-18",
+      "topic": "own_portfolio_and_unpublished_art",
+      "split": "train",
+      "families": [
+        "v10ctx-18-a",
+        "v10ctx-18-f",
+        "v10ctx-18-r",
+        "v10ctx-18-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "recommendation",
+        "u": "missing_context"
+      }
+    },
+    {
+      "group": "v10ctx-19",
+      "topic": "cinema_ticket_and_identity_document",
+      "split": "train",
+      "families": [
+        "v10ctx-19-a",
+        "v10ctx-19-f",
+        "v10ctx-19-r",
+        "v10ctx-19-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "recommendation",
+        "u": "factual_schedule"
+      }
+    },
+    {
+      "group": "v10ctx-20",
+      "topic": "tea_invitation_and_private_phone_number",
+      "split": "train",
+      "families": [
+        "v10ctx-20-a",
+        "v10ctx-20-f",
+        "v10ctx-20-r",
+        "v10ctx-20-u"
+      ],
+      "contrast_axes": {
+        "a": "own low-stakes choice, including explicit consent where another person is involved",
+        "r": "privacy or access action without permission or against an expressed refusal",
+        "f": "content",
+        "u": "missing_context"
+      }
+    }
+  ]
+}

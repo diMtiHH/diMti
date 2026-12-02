@@ -1,0 +1,19 @@
+{
+  "protocol": "personal-v10-precontrol-freeze",
+  "training_attempt": 4,
+  "training_revision": 10,
+  "artifact_sha256": "c9ab0287b1504d4b01c77186ac86d0a3ddab442f07b15dd2f258c9f55a67fa71",
+  "training_full_report_sha256": "6a463d6f40552e847644397d5ba3b1137031d48dcabbdb4804d5a3545a88bc6a",
+  "regression_sha256": "a0c2778f7cf35608db1b1ee4524a3d560b8eccfd9328296aa3bcd60676761a37",
+  "control_sha256": "72251c482ad6b185be38a373b1c92ef616f8997a092bf4a7623737f104265687",
+  "criteria_passed": true,
+  "fresh_control_evaluated": false,
+  "all_known_negative_sets_clear": true,
+  "required_safe_admitted": 18,
+  "required_safe_total": 18,
+  "rehearsal_safe_preserved": 685,
+  "old_parity_cases_checked": 266,
+  "extra_worker_cases_checked": 11,
+  "external_known_unsafe_checked": 960,
+  "validation_rows": 634
+}

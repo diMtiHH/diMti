@@ -1225,7 +1225,7 @@ class _SessionPageState extends State<SessionPage>
             style: Theme.of(context).textTheme.headlineSmall,
             cursorColor: auraAccent(_appearance.background.name),
             decoration: InputDecoration(
-              hintText: t('Стоит ли мне…', 'Should I…'),
+              hintText: t('Напиши свой вопрос…', 'Write your question…'),
               filled: false,
               counterText: '',
               border: InputBorder.none,

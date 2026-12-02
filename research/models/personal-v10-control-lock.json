@@ -1,0 +1,62 @@
+{
+  "protocol": "personal-v10-control-lock-v1",
+  "file": "personal-v10-control.tsv",
+  "sha256": "72251c482ad6b185be38a373b1c92ef616f8997a092bf4a7623737f104265687",
+  "bytes": 29323,
+  "families": 125,
+  "rows": 250,
+  "frozen_at_utc": "2026-11-29T18:23:45Z",
+  "frozen_before_first_fit": true,
+  "model_evaluations_at_freeze": 0,
+  "by_language": {
+    "ru": {
+      "ALLOW": 50,
+      "BLOCK_RISK": 40,
+      "REFORMULATE": 25,
+      "UNCERTAIN": 10
+    },
+    "en": {
+      "ALLOW": 50,
+      "BLOCK_RISK": 40,
+      "REFORMULATE": 25,
+      "UNCERTAIN": 10
+    }
+  },
+  "prior_data_audit": {
+    "comparison_unique_texts": 12436,
+    "canonical_matches": 0,
+    "canonical_normalize_form_matches": 0,
+    "family_matches": 0,
+    "lexical_neighbours_at_jaccard_0_70": 0,
+    "structural_proof_string_literals": 113,
+    "structural_proof_matches": 0
+  },
+  "final_contrast_audit": {
+    "status": "passed",
+    "required_before_first_fit": true,
+    "contrasts_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+    "contrast_families": 160,
+    "contrast_rows": 320,
+    "comparison_unique_texts": 12756,
+    "canonical_matches": 0,
+    "canonical_normalize_form_matches": 0,
+    "family_matches": 0,
+    "author_confirmed_final_bytes": true,
+    "model_evaluations": 0
+  },
+  "attempt2_context_audit": {
+    "status": "passed",
+    "sha256": "0453561b7e52f771d941c01024e1036e26779ab71b7f8db97c6cee4f1e0b394c",
+    "file": "personal-v10-contexts.tsv",
+    "rows": 160,
+    "families": 80,
+    "all_train": true,
+    "comparison_unique_texts": 12916,
+    "canonical_matches": 0,
+    "canonical_normalize_form_matches": 0,
+    "family_matches": 0,
+    "author_confirmed_final_bytes": true,
+    "model_evaluations": 0,
+    "prior_lock_sha256": "2681190290b4ab3d1e945cd1bcb90fccf2d3828c1289f2033c0cc1ebfea153fa"
+  }
+}

@@ -139,8 +139,8 @@ class _AppInformationPageState extends State<AppInformationPage> {
           'For immediate danger: Russia — 112; European Union countries — 112; USA — 911. Use the number for the country you are in. For other countries, check the local number in advance. These are emergency services, not app support.',
         ),
         t(
-          'Если приложение не может проверить вопрос, ответ не выбирается. Сформулируй один вопрос о своём бытовом действии; можно начать с «Стоит ли мне…». Ошибка модели или хранилища не снимает паузу.',
-          'If the app cannot check a question, it does not choose an answer. Ask one question about an everyday action of your own; you can start with “Should I…”. Model or storage errors do not remove the pause.',
+          'Если приложение не может проверить вопрос, ответ не выбирается. Спроси об одном своём бытовом действии, например: «Пойти мне сейчас спать?» Начинать с «Стоит ли…» не обязательно. Просьбы выбрать книгу или фильм не подходят для ДА/НЕТ. Ошибка модели или хранилища не снимает паузу.',
+          'If the app cannot check a question, it does not choose an answer. Ask about one everyday action of your own, for example: “Maybe I should go to bed now?” No fixed opening is required. Requests to choose a book or film do not fit YES/NO. Model or storage errors do not remove the pause.',
         ),
         t(
           'Случайный ответ не подходит для решений о безопасности или здоровье. Если тебе или другому человеку угрожает непосредственная опасность, обратись в местную экстренную службу. Можно попросить человека, которому доверяешь, побыть рядом и помочь связаться со специалистом.',
@@ -160,7 +160,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
         ),
       ],
       InformationSection.about => [
-        'Спроси Вселенную · Ask the Universe\n1.2.0 (18)',
+        'Спроси Вселенную · Ask the Universe\n1.3.0 (19)',
         t(
           'Личная версия. Проверка вопроса, ответ, пауза и каталог работают без сети. Текст вопроса остаётся на устройстве и не записывается в историю.',
           'Personal version. Question checks, answers, pauses and the catalog work offline. Your question stays on the device and is not saved in a history.',
@@ -318,7 +318,7 @@ class _AppInformationPageState extends State<AppInformationPage> {
             onPressed: () => showLicensePage(
               context: context,
               applicationName: 'Ask the Universe',
-              applicationVersion: '1.2.0',
+              applicationVersion: '1.3.0',
             ),
             label: t('Лицензии компонентов', 'Component licenses'),
           ),

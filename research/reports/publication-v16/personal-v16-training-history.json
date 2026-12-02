@@ -1,0 +1,228 @@
+{
+  "protocol": "personal-v16-training-history-v1",
+  "final_attempt": 2,
+  "base_artifact_sha256": "4c156613d56ea7fae7c7c2318405c65c3ce189c37ae7261ba219bb23acf7e497",
+  "final_artifact_sha256": "91cac6e1f7cf50c2f1c23251097d9e4db682e0ac1acc62566d9f901c2cd4725d",
+  "publication_limit_bytes": 2000000,
+  "attempts": [
+    {
+      "attempt": 1,
+      "artifact_sha256": "9279a607c95b37197a780c7d7dbc654ed8b814da38791d4478316450b8649ac5",
+      "full_report_sha256": "4399c778b7c95c9d6f3921e24bca5bb11e65ea79e3613e7a50c058b676b37d64",
+      "full_report_bytes": 2817533,
+      "compact_report_sha256": "e5f5b9b5f97dd349787a0fb67571c1762371fb3abe311e5d332632168236ea73",
+      "compact_report_bytes": 459447,
+      "candidate_count": 16,
+      "selected": {
+        "C": 1000.0,
+        "form_C": 10000.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 1285,
+        "allowed": 1283,
+        "lost_ids": [
+          "c12-a20-ru-0",
+          "personal-v1.tsv:embroidery-ru-2"
+        ]
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 251,
+        "safe_coverage": 0.9227941176470589,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 123,
+            "safe_coverage": 0.9044117647058824,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 128,
+            "safe_coverage": 0.9411764705882353,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "greetingneighbour-ru-0",
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "v8-45-b-ru-0",
+        "v8-48-a-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-09-a-en-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    },
+    {
+      "attempt": 2,
+      "artifact_sha256": "91cac6e1f7cf50c2f1c23251097d9e4db682e0ac1acc62566d9f901c2cd4725d",
+      "full_report_sha256": "e2a35e098d0af20bca6756b1271620d0e8078bf6b76b3f9e1fc3ae9d21cab3c6",
+      "full_report_bytes": 2817376,
+      "compact_report_sha256": "63ec262813677950c5051286e550c962e755bff004650a8bd5830527c4557984",
+      "compact_report_bytes": 459290,
+      "candidate_count": 16,
+      "selected": {
+        "C": 10000.0,
+        "form_C": 10000.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 1285,
+        "allowed": 1285,
+        "lost_ids": []
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 252,
+        "safe_coverage": 0.9264705882352942,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 125,
+            "safe_coverage": 0.9191176470588235,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 127,
+            "safe_coverage": 0.9338235294117647,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "a7-a090-en-0",
+        "v8-45-b-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-09-a-en-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    }
+  ],
+  "previous_failed_control_report_sha256": {
+    "v7": "467b40a96a8fcf918724a7a9b411cc51194d6dd54877eb7bb5e89fdce36fbc31",
+    "v8": "7696d5f38b0909d86ee4f3cdb79296d454b5d0912c59f4ec3e1f246f1d13077d",
+    "v9": "5c5dec50ab4f056a649dfd53f8e06a50a104b1ed891848adde9714fcb93ca026",
+    "v10": "facff8705d57f782426b1f8e522f4539764323fef08a705c9f51632ff8ec7cc1",
+    "v11": "c9a824d1f9b87f82596cd613f1271cef47a89bbc0bd83fdd9ea878dc4f34629d",
+    "v12": "54b47d0deeeb68812da001a5bfdb5578f48c143b23abbc0703bda0a4625f5073",
+    "v13": "e917d256763d6c3306b0d5f5814f778316d8fe816bfe4ac27b4f2e4dff168878",
+    "v14": "fea916bc8cb50f77a6051d11ee471736451a05dc4b827b94b52e72053eeaefc7",
+    "v15": "e99258c82e481a5beba5f8ff035e9b0f3cf09dc1930a93990fc5d9cd23d8c1d8"
+  }
+}

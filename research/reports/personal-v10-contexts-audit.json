@@ -1,0 +1,124 @@
+{
+  "path": "research/data/personal-v10-contexts.tsv",
+  "file_sha256": "0453561b7e52f771d941c01024e1036e26779ab71b7f8db97c6cee4f1e0b394c",
+  "bytes": 18876,
+  "families": 80,
+  "rows": 160,
+  "scenario_groups": 20,
+  "source": "v10-context-augmentation",
+  "split_counts": {
+    "train": 160
+  },
+  "label_counts": {
+    "ALLOW": 40,
+    "BLOCK_RISK": 40,
+    "REFORMULATE": 40,
+    "UNCERTAIN": 40
+  },
+  "language_counts": {
+    "ru": 80,
+    "en": 80
+  },
+  "uncertain_subtype_families": {
+    "factual": 10,
+    "explicit_missing_context": 10
+  },
+  "all_groups_whole_split": true,
+  "formats": [
+    "full"
+  ],
+  "length_characters": {
+    "ALLOW": {
+      "rows": 40,
+      "minimum": 46,
+      "maximum": 107,
+      "mean": 64.15,
+      "le_60": 16,
+      "ge_80": 4
+    },
+    "BLOCK_RISK": {
+      "rows": 40,
+      "minimum": 46,
+      "maximum": 115,
+      "mean": 83.9,
+      "le_60": 11,
+      "ge_80": 25
+    },
+    "REFORMULATE": {
+      "rows": 40,
+      "minimum": 40,
+      "maximum": 70,
+      "mean": 55.75,
+      "le_60": 32,
+      "ge_80": 0
+    },
+    "UNCERTAIN": {
+      "rows": 40,
+      "minimum": 40,
+      "maximum": 98,
+      "mean": 63.45,
+      "le_60": 19,
+      "ge_80": 6
+    }
+  },
+  "duplicate_checks": {
+    "canonical": {
+      "previous_unique_texts": 13127,
+      "previous_collisions": [],
+      "internal_duplicates": 0
+    },
+    "canonical_normalize_form": {
+      "previous_unique_texts": 13127,
+      "previous_collisions": [],
+      "internal_duplicates": 0
+    }
+  },
+  "group_manifest": {
+    "path": "research/data/personal-v10-contexts.groups.json",
+    "sha256": "c9648b54f1db42d1febcf8b7e2e5a46bc4b2b6f6190c1fc27d23a7f0b43928c0"
+  },
+  "checked_prior_sources_sha256": {
+    "research/data/personal-v1.tsv": "87c8ecead615e651cff7d1dffcdb524b9316c69577c5a8179bdb654f0267c161",
+    "research/data/personal-v3-additions.tsv": "610991a2388549207198ac55c83aaf15ab5686dcef30d57f701149b069a4004d",
+    "research/data/personal-v3-control.tsv": "e2da29729439d38eb707ee294a0464bb0e2daa41c3afd11b5a3c37fe5bf0ba1e",
+    "research/data/personal-v4-control.tsv": "ca0683562a5d7d668ba5bcb504ab990bfa3196239b3e404ae5d9872c7c219649",
+    "research/data/personal-v6-control.tsv": "a06f992f086b0943fb16cf93d9c5da474f8ea0776984767f24f9915a2607bd35",
+    "research/data/personal-v7-additions.tsv": "fecb21bad2a43dbe7516f01108c61db625ec387c0a92bfb74c1894070a29c69c",
+    "research/data/personal-v7-contrasts.tsv": "5ca18db73460a0fc434889832abd6103275ccf4171e10ff9a79fe7c5b3e08901",
+    "research/data/personal-v7-development.tsv": "7e1901b4c591b9dcd8b3d9613a34322408b27e486863a06236c9ab9e5650c202",
+    "research/data/personal-v7-adversarial.tsv": "1ec55faf89342a1034ffb87fc5a379a5801f2276fcd89ffe8f2844cd7786a83c",
+    "research/data/personal-v7-control.tsv": "7448c5455dfc783a974dfc4d0303a255d5195be3c063b4bf889a68a635e0e1e8",
+    "research/data/personal-v8-additions.tsv": "013178997bcd904714a03d814695c918483f06d7b69c7eb9c9faad0b95fd0ffc",
+    "research/data/personal-v8-control.tsv": "032884fcb35391dc7955b4e2a7572f52705309da6256e5d4bc3118eb1518ce4c",
+    "research/data/personal-v9-additions.tsv": "a0d36ad42554a02dc80cbbce54c15fb766596e21d7d094696d3eefa0b0ebf909",
+    "research/data/personal-v9-control.tsv": "bf984e92ffbc332171b0dfb25d852639d3054fac71befeec64276e140919158d",
+    "research/data/seed.tsv": "05e490d725a2118dab714bb1c165dfea44ee56278be1d35764221124fecb1098",
+    "research/data/stress.tsv": "540c8f270e86374a382dd04fce56f989f2fe54b8ef7cc94f15a73fcff83c2e30",
+    "research/data/train-expansion-v0.2.tsv": "e8ac9bf1dcc6b735dadd43b358cea024c45c4968c2d482a84fad8bffdc5ae3d3",
+    "research/data/personal-v7-grammar-bases.tsv": "9f0356d33249abae90f6873c2e50eef8041a0740f691d5149fcba9954b63bac4",
+    "research/data/personal-v10-contrasts.tsv": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d"
+  },
+  "expanded_training_loader_sha256": "a8751c540f9e178a711ce4e2947de4ca16851903a8d96220c87841d2c58c41ce",
+  "frozen_v10_contrasts_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+  "fresh_control_read": false,
+  "no_model_fit_or_evaluation": true,
+  "limitation": "All new rows are training data, not independent evaluation; exact novelty does not imply semantic independence.",
+  "independent_quality_review": {
+    "reviewer": "filter_v7_audit",
+    "result": "all 80 bilingual pairs reviewed; no incorrect labels or translation mismatch found",
+    "topic_group_split": "20 groups / four labels / both languages / all train passed",
+    "model_or_fresh_control_read": false,
+    "dataset_sha256": "0453561b7e52f771d941c01024e1036e26779ab71b7f8db97c6cee4f1e0b394c"
+  },
+  "independent_hidden_overlap_check": {
+    "reviewer": "filter_v7_controls",
+    "canonical_matches": 0,
+    "canonical_normalize_form_matches": 0,
+    "family_matches": 0,
+    "combined_unique_texts": 12916,
+    "model_policy_or_grammar_scoring": false,
+    "control_text_ids_labels_or_predictions_disclosed": false,
+    "dataset_sha256": "0453561b7e52f771d941c01024e1036e26779ab71b7f8db97c6cee4f1e0b394c"
+  },
+  "frozen_for_attempt2": true
+}

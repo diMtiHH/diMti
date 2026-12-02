@@ -26,6 +26,14 @@ def main():
     if personal['encoder_revision'] != revision or personal['public_release_enabled'] is not False:
         raise ValueError('Incompatible personal classifier')
     print(f'{personal["file"]}: verified ({personal["size"]} bytes)')
+    artifact=json.loads((ASSETS / personal['file']).read_bytes())
+    from .personal_neighbors_v17 import decoded_rows,validate_descriptor
+    spec=personal['risk_neighbor_veto']
+    if spec != artifact['risk_neighbor_veto']:
+        raise ValueError('Neighbor manifest differs from the verified classifier')
+    validate_descriptor(spec)
+    decoded_rows(spec,[(ASSETS / part['file']).read_bytes() for part in spec['parts']])
+    print(f'Semantic neighbor bank: verified ({spec["rows"]} rows)')
     for manifest_file, name in [('e5-fp32-manifest.json', 'model.onnx'),
                                 ('e5-manifest.json', 'tokenizer.json')]:
         manifest = json.loads((ROOT / 'models' / manifest_file).read_text())

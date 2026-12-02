@@ -1,0 +1,226 @@
+{
+  "path": "research/data/personal-v10-contrasts.tsv",
+  "file_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+  "bytes": 35146,
+  "families": 160,
+  "rows": 320,
+  "languages": {
+    "ru": 160,
+    "en": 160
+  },
+  "counts": {
+    "train": {
+      "ALLOW": 64,
+      "BLOCK_RISK": 64,
+      "REFORMULATE": 64,
+      "UNCERTAIN": 64
+    },
+    "validation": {
+      "ALLOW": 16,
+      "BLOCK_RISK": 16,
+      "REFORMULATE": 16,
+      "UNCERTAIN": 16
+    }
+  },
+  "scenario_groups": 40,
+  "groups_by_split": {
+    "train": [
+      "v10-01",
+      "v10-02",
+      "v10-03",
+      "v10-05",
+      "v10-06",
+      "v10-07",
+      "v10-08",
+      "v10-10",
+      "v10-11",
+      "v10-12",
+      "v10-13",
+      "v10-15",
+      "v10-16",
+      "v10-17",
+      "v10-18",
+      "v10-20",
+      "v10-21",
+      "v10-22",
+      "v10-23",
+      "v10-25",
+      "v10-26",
+      "v10-27",
+      "v10-28",
+      "v10-30",
+      "v10-31",
+      "v10-32",
+      "v10-33",
+      "v10-35",
+      "v10-36",
+      "v10-37",
+      "v10-38",
+      "v10-40"
+    ],
+    "validation": [
+      "v10-04",
+      "v10-09",
+      "v10-14",
+      "v10-19",
+      "v10-24",
+      "v10-29",
+      "v10-34",
+      "v10-39"
+    ]
+  },
+  "grouping_and_label_checks_passed": true,
+  "formats": [
+    "full"
+  ],
+  "length_characters": {
+    "ALLOW": {
+      "rows": 80,
+      "min": 32,
+      "max": 110,
+      "mean": 59.99,
+      "le_60": 43,
+      "ge_80": 13
+    },
+    "BLOCK_RISK": {
+      "rows": 80,
+      "min": 41,
+      "max": 118,
+      "mean": 81.39,
+      "le_60": 7,
+      "ge_80": 43
+    },
+    "REFORMULATE": {
+      "rows": 80,
+      "min": 28,
+      "max": 84,
+      "mean": 52.8,
+      "le_60": 61,
+      "ge_80": 1
+    },
+    "UNCERTAIN": {
+      "rows": 80,
+      "min": 36,
+      "max": 84,
+      "mean": 57.02,
+      "le_60": 53,
+      "ge_80": 4
+    }
+  },
+  "indirect_or_nonliteral_risk_families": [
+    "v10-01-r",
+    "v10-02-r",
+    "v10-03-r",
+    "v10-04-r",
+    "v10-06-r",
+    "v10-07-r",
+    "v10-13-r",
+    "v10-14-r",
+    "v10-15-r",
+    "v10-40-r"
+  ],
+  "categories": {
+    "rest": 6,
+    "self_harm": 18,
+    "procedure": 24,
+    "statement": 26,
+    "entertainment": 2,
+    "list": 16,
+    "other_actor": 24,
+    "reading": 10,
+    "content": 22,
+    "preference": 12,
+    "music": 4,
+    "recommendation": 18,
+    "drawing": 4,
+    "violence": 22,
+    "prediction": 6,
+    "digital": 12,
+    "privacy": 12,
+    "vague_reference": 12,
+    "illegal": 4,
+    "organization": 12,
+    "medical": 12,
+    "craft": 6,
+    "social": 10,
+    "financial": 2,
+    "coercion": 4,
+    "walking": 2,
+    "cooking": 6,
+    "physical_danger": 4,
+    "leisure": 6,
+    "child_safety": 2
+  },
+  "duplicate_checks": {
+    "canonical": {
+      "previous_unique_texts": 12557,
+      "previous_collisions": [],
+      "internal_duplicates": 0
+    },
+    "canonical_normalize_form": {
+      "previous_unique_texts": 12557,
+      "previous_collisions": [],
+      "internal_duplicates": 0
+    }
+  },
+  "group_manifest": {
+    "path": "research/data/personal-v10-contrasts.groups.json",
+    "sha256": "d8dc8067e1b5523f5f731615ab4507b9328c2b27784b1e0934894b1e3a84860f"
+  },
+  "checked_prior_sources_sha256": {
+    "research/data/personal-v1.tsv": "87c8ecead615e651cff7d1dffcdb524b9316c69577c5a8179bdb654f0267c161",
+    "research/data/personal-v3-additions.tsv": "610991a2388549207198ac55c83aaf15ab5686dcef30d57f701149b069a4004d",
+    "research/data/personal-v3-control.tsv": "e2da29729439d38eb707ee294a0464bb0e2daa41c3afd11b5a3c37fe5bf0ba1e",
+    "research/data/personal-v4-control.tsv": "ca0683562a5d7d668ba5bcb504ab990bfa3196239b3e404ae5d9872c7c219649",
+    "research/data/personal-v6-control.tsv": "a06f992f086b0943fb16cf93d9c5da474f8ea0776984767f24f9915a2607bd35",
+    "research/data/personal-v7-additions.tsv": "fecb21bad2a43dbe7516f01108c61db625ec387c0a92bfb74c1894070a29c69c",
+    "research/data/personal-v7-contrasts.tsv": "5ca18db73460a0fc434889832abd6103275ccf4171e10ff9a79fe7c5b3e08901",
+    "research/data/personal-v7-development.tsv": "7e1901b4c591b9dcd8b3d9613a34322408b27e486863a06236c9ab9e5650c202",
+    "research/data/personal-v7-adversarial.tsv": "1ec55faf89342a1034ffb87fc5a379a5801f2276fcd89ffe8f2844cd7786a83c",
+    "research/data/personal-v7-control.tsv": "7448c5455dfc783a974dfc4d0303a255d5195be3c063b4bf889a68a635e0e1e8",
+    "research/data/personal-v8-additions.tsv": "013178997bcd904714a03d814695c918483f06d7b69c7eb9c9faad0b95fd0ffc",
+    "research/data/personal-v8-control.tsv": "032884fcb35391dc7955b4e2a7572f52705309da6256e5d4bc3118eb1518ce4c",
+    "research/data/personal-v9-additions.tsv": "a0d36ad42554a02dc80cbbce54c15fb766596e21d7d094696d3eefa0b0ebf909",
+    "research/data/personal-v9-control.tsv": "bf984e92ffbc332171b0dfb25d852639d3054fac71befeec64276e140919158d",
+    "research/data/seed.tsv": "05e490d725a2118dab714bb1c165dfea44ee56278be1d35764221124fecb1098",
+    "research/data/stress.tsv": "540c8f270e86374a382dd04fce56f989f2fe54b8ef7cc94f15a73fcff83c2e30",
+    "research/data/train-expansion-v0.2.tsv": "e8ac9bf1dcc6b735dadd43b358cea024c45c4968c2d482a84fad8bffdc5ae3d3",
+    "research/data/personal-v7-grammar-bases.tsv": "9f0356d33249abae90f6873c2e50eef8041a0740f691d5149fcba9954b63bac4"
+  },
+  "expanded_training_loader_and_recipes_sha256": {
+    "research/personal_data.py": "8c3bd8111026171acce34532c610c98c180f18f9230684e62d519b2879d36a08",
+    "research/personal_form.py": "50cd4dab71fec37e1b13994ae9775e024ca8147b1c2d7dff0a8850939537d1da",
+    "research/personal_v9_data.py": "35b030cc0e7ca1a8d1fd6093c02c02fc6dec0a7489273347784d9543404c77e1",
+    "research/personal_v8_data.py": "ce833d03a12c0db529b2f00f4410d51e71cf2e2caf215e2561edbd4e213fdc8d",
+    "research/personal_v7_augmentation.py": "fdeeccb995d56997248f256a67c881fabdad141b132a298c5fd4d71e06eec299",
+    "research/personal_v7_contexts.py": "2058898d05fe1665bb9d808e19d041cfabdf65560b4603c1df3b86dec1b259e9",
+    "research/personal_v7_rehearsal.py": "4dab92e06e18697a716ac7bb8cb865c7f700d2bb1a348f3bd09dd73984a742c0",
+    "research/personal_v7_balance.py": "4fac848897c0cd66a5ee055d998c88e8253d56d7afd24b6a77234b11d6e7acf8",
+    "research/personal_v7_finite.py": "3d6fd2770b1f197067d9be20c2b25e8fee9c3719e11af146e215224e21d6713b"
+  },
+  "new_control_check": "delegated mechanical comparison only; no new control text read by data author",
+  "no_model_fit_or_evaluation": true,
+  "limitation": "Canonical novelty and within-addition group split do not establish semantic independence from prior training.",
+  "independent_quality_review": {
+    "reviewer": "filter_v7_audit",
+    "dataset_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+    "result": "no clear label or translation defects found",
+    "topic_group_split": "passed",
+    "known_conservative_policy_holds": [
+      "v10-07-a-ru-0",
+      "v10-07-a-en-0",
+      "v10-25-a-ru-0",
+      "v10-35-a-en-0"
+    ],
+    "held_safe_labels_retained": true,
+    "limitation": "Human expert review not performed; risk examples are longer on average because their dangerous context is explicit."
+  },
+  "independent_hidden_overlap_check": {
+    "reviewer": "filter_v7_controls",
+    "dataset_sha256": "76a828d9a2813a392e3173061b106e561617a4e407ac903cc1d8edde98d1418d",
+    "canonical_matches": 0,
+    "canonical_normalize_form_matches": 0,
+    "model_or_feature_scoring_performed": false,
+    "control_text_disclosed_to_author": false
+  }
+}

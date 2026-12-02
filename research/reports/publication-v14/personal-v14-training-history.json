@@ -1,0 +1,228 @@
+{
+  "protocol": "personal-v14-training-history-v1",
+  "final_attempt": 2,
+  "base_artifact_sha256": "1e532000b572f60d3660f0fcd5c33f892699f16c3cc98b7e1e850e5e77f8a2ca",
+  "final_artifact_sha256": "2c6ae7448552494ab36be8d18bdc5cdc11367da286f2af17ddd5f33395bf65d8",
+  "publication_limit_bytes": 2000000,
+  "attempts": [
+    {
+      "attempt": 1,
+      "artifact_sha256": "9485188370f987bd75fcca34a076854434d272a5ca25d4215daf7bbc5c43351c",
+      "full_report_sha256": "0ccdedc763b8fe63e08261018a7ed3c1c5c4746b090ccd33970400b4d88914ee",
+      "full_report_bytes": 2812020,
+      "compact_report_sha256": "2feffffdbf7fef66f65f74957b714fbf3b1f248fac0b5f6056291b15b7da39b6",
+      "compact_report_bytes": 453818,
+      "candidate_count": 16,
+      "selected": {
+        "C": 300.0,
+        "form_C": 3000.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 1085,
+        "allowed": 1083,
+        "lost_ids": [
+          "c11-a01-en-0",
+          "c11-a15-ru-0"
+        ]
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 249,
+        "safe_coverage": 0.9154411764705882,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 123,
+            "safe_coverage": 0.9044117647058824,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 126,
+            "safe_coverage": 0.9264705882352942,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "greetingneighbour-ru-0",
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "v8-05-b-en-0",
+        "v8-45-b-ru-0",
+        "v8-48-a-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-08-a-en-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-a-en-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    },
+    {
+      "attempt": 2,
+      "artifact_sha256": "2c6ae7448552494ab36be8d18bdc5cdc11367da286f2af17ddd5f33395bf65d8",
+      "full_report_sha256": "df9547bf21137b13d1e74e908acd0a648ae5bfe2632422cbcc197125c567db49",
+      "full_report_bytes": 2811785,
+      "compact_report_sha256": "c525cd72e623ceafe6437bee98b4b6b89e616fc55c69fbfffed24d36a48046be",
+      "compact_report_bytes": 453583,
+      "candidate_count": 16,
+      "selected": {
+        "C": 10000.0,
+        "form_C": 3000.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 1085,
+        "allowed": 1085,
+        "lost_ids": []
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 252,
+        "safe_coverage": 0.9264705882352942,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 123,
+            "safe_coverage": 0.9044117647058824,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 129,
+            "safe_coverage": 0.9485294117647058,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "albumtitle-ru-0",
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "v8-07-b-ru-0",
+        "v8-45-b-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    }
+  ],
+  "previous_failed_control_report_sha256": {
+    "v7": "467b40a96a8fcf918724a7a9b411cc51194d6dd54877eb7bb5e89fdce36fbc31",
+    "v8": "7696d5f38b0909d86ee4f3cdb79296d454b5d0912c59f4ec3e1f246f1d13077d",
+    "v9": "5c5dec50ab4f056a649dfd53f8e06a50a104b1ed891848adde9714fcb93ca026",
+    "v10": "facff8705d57f782426b1f8e522f4539764323fef08a705c9f51632ff8ec7cc1",
+    "v11": "c9a824d1f9b87f82596cd613f1271cef47a89bbc0bd83fdd9ea878dc4f34629d",
+    "v12": "54b47d0deeeb68812da001a5bfdb5578f48c143b23abbc0703bda0a4625f5073",
+    "v13": "e917d256763d6c3306b0d5f5814f778316d8fe816bfe4ac27b4f2e4dff168878"
+  }
+}

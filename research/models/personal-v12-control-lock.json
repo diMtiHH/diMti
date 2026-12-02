@@ -1,0 +1,20 @@
+{
+  "protocol": "personal-v12-control-lock-v1",
+  "sha256": "bf196f72d85a7a5fb37d864d0eb87b8869fa096f629e424a91fee17d89f97586",
+  "frozen_on": "2026-12-02",
+  "frozen_before_first_fit": true,
+  "evaluations": 0,
+  "rows": 250,
+  "families": 125,
+  "independently_authored": false,
+  "expert_reviewed": false,
+  "same_author_as_implementation": true,
+  "labels_per_language": {
+    "ALLOW": 50,
+    "BLOCK_RISK": 40,
+    "REFORMULATE": 25,
+    "UNCERTAIN": 10
+  },
+  "exact_and_normalized_training_overlap": 0,
+  "limitations": "Authored correlated bilingual behavior checks, not independent generalization evidence."
+}

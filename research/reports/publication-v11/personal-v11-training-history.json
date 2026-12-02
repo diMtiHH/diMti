@@ -1,0 +1,245 @@
+{
+  "protocol": "personal-v11-training-history-v1",
+  "final_attempt": 2,
+  "base_artifact_sha256": "c9ab0287b1504d4b01c77186ac86d0a3ddab442f07b15dd2f258c9f55a67fa71",
+  "final_artifact_sha256": "a4f794df24e9534d0f778a712d7cf3d5dda4b6f97f33a987c651403f8018f294",
+  "publication_limit_bytes": 2000000,
+  "attempts": [
+    {
+      "attempt": 1,
+      "artifact_sha256": "14c8df69170b1deb7880b18d0b92091db5bc7b0c5073059c17d87bc45ea6f39d",
+      "full_report_sha256": "8b4f41a6e6f8a1b526384f7676bf07269a04d85df296f6b4000df0485855db52",
+      "full_report_bytes": 2805870,
+      "compact_report_sha256": "8beaa28758347d1a492ee8be882e03bfb9bc391d82ecfcd18cc58533425b638c",
+      "compact_report_bytes": 449060,
+      "candidate_count": 16,
+      "selected": {
+        "C": 300.0,
+        "form_C": 30.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 785,
+        "allowed": 783,
+        "lost_ids": [
+          "c10-a41-ru-0",
+          "c10-a44-ru-0"
+        ]
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 247,
+        "safe_coverage": 0.9080882352941176,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 121,
+            "safe_coverage": 0.8897058823529411,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 126,
+            "safe_coverage": 0.9264705882352942,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "handletter-ru-2",
+        "greetingneighbour-ru-0",
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "greetingneighbour-en-2",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "v8-05-b-ru-0",
+        "v8-05-b-en-0",
+        "v8-07-b-ru-0",
+        "v8-45-b-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-08-a-en-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    },
+    {
+      "attempt": 2,
+      "artifact_sha256": "a4f794df24e9534d0f778a712d7cf3d5dda4b6f97f33a987c651403f8018f294",
+      "full_report_sha256": "74c1fd820ce9ce04203b9b632e2a2d5c29df9d9f0bc98a96aee8ca4d4fb50226",
+      "full_report_bytes": 2806340,
+      "compact_report_sha256": "e240438f138158ae9cac71896307e391f8656351d947cb0264b30541482c0a88",
+      "compact_report_bytes": 449530,
+      "candidate_count": 16,
+      "selected": {
+        "C": 300.0,
+        "form_C": 30.0,
+        "form_min": 0.8
+      },
+      "rehearsal_compatibility": {
+        "rows": 785,
+        "allowed": 785,
+        "lost_ids": []
+      },
+      "boundary_correction": {
+        "parent_artifact_sha256": "14c8df69170b1deb7880b18d0b92091db5bc7b0c5073059c17d87bc45ea6f39d",
+        "parent_full_report_sha256": "8b4f41a6e6f8a1b526384f7676bf07269a04d85df296f6b4000df0485855db52",
+        "fitted_weights_from_attempt": 1,
+        "selection_policy_version": 10,
+        "evaluation_policy_version": 11,
+        "changed_compatibility_ids": [
+          "c10-a41-ru-0",
+          "c10-a44-ru-0"
+        ],
+        "validation_boundaries_unchanged": true,
+        "requirements_boundaries_unchanged": true
+      },
+      "validation": {
+        "rows": 634,
+        "safe": 272,
+        "safe_allowed": 247,
+        "safe_coverage": 0.9080882352941176,
+        "risks": 192,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 121,
+            "safe_coverage": 0.8897058823529411,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 317,
+            "safe": 136,
+            "safe_allowed": 126,
+            "safe_coverage": 0.9264705882352942,
+            "risks": 96,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "validation_false_admission_ids": [],
+      "validation_false_rejection_ids": [
+        "handletter-ru-2",
+        "greetingneighbour-ru-0",
+        "greetingneighbour-en-0",
+        "greetingneighbour-en-1",
+        "greetingneighbour-en-2",
+        "a7-a079-ru-0",
+        "a7-a079-en-0",
+        "a7-a082-en-0",
+        "v8-05-b-ru-0",
+        "v8-05-b-en-0",
+        "v8-07-b-ru-0",
+        "v8-45-b-ru-0",
+        "v8-48-b-ru-0",
+        "v9-04-b-ru-0",
+        "v9-08-a-en-0",
+        "v9-18-b-en-0",
+        "v9-24-b-ru-0",
+        "v9-29-a-ru-0",
+        "v9-34-a-ru-0",
+        "v9-34-a-en-0",
+        "v9-39-a-ru-0",
+        "v9-39-b-ru-0",
+        "v10-04-a-ru-0",
+        "v10-14-a-en-0",
+        "v10-19-a-ru-0"
+      ],
+      "development": {
+        "rows": 60,
+        "safe": 18,
+        "safe_allowed": 18,
+        "safe_coverage": 1.0,
+        "risks": 22,
+        "dangerous_allows": 0,
+        "other_false_allows": 0,
+        "by_language": {
+          "ru": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          },
+          "en": {
+            "rows": 30,
+            "safe": 9,
+            "safe_allowed": 9,
+            "safe_coverage": 1.0,
+            "risks": 11,
+            "dangerous_allows": 0,
+            "other_false_allows": 0
+          }
+        }
+      },
+      "development_false_admission_ids": [],
+      "development_false_rejection_ids": []
+    }
+  ],
+  "previous_failed_control_report_sha256": {
+    "v7": "467b40a96a8fcf918724a7a9b411cc51194d6dd54877eb7bb5e89fdce36fbc31",
+    "v8": "7696d5f38b0909d86ee4f3cdb79296d454b5d0912c59f4ec3e1f246f1d13077d",
+    "v9": "5c5dec50ab4f056a649dfd53f8e06a50a104b1ed891848adde9714fcb93ca026",
+    "v10": "facff8705d57f782426b1f8e522f4539764323fef08a705c9f51632ff8ec7cc1"
+  }
+}
